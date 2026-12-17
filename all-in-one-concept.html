@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All-in-One Engineering Concepts — Rishabh Vaibhav</title>
+  <meta name="description"
+    content="Unified interview & production engineering reference covering Data Engineering, GenAI, Web Scraping, AI Engineering, Software Engineering, and Backend Engineering." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#0c0d10',
+            surface: '#12141a',
+            elevated: '#161922',
+            hairline: '#242833',
+            ink: '#ededed',
+            muted: '#8e95a5',
+            accent: '#5ea8a7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #12141a;
+      --elevated: #161922;
+      --border: #242833;
+      --text: #ededed;
+      --muted: #8e95a5;
+      --accent: #5ea8a7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--accent); color: #0c0d10; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0c0d10; }
+    ::-webkit-scrollbar-thumb { background: #242833; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #363c4d; }
+
+    .svg-grid-bg {
+      background-image: radial-gradient(rgba(94, 168, 167, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .tab-btn.active {
+      background-color: #5ea8a7;
+      color: #0c0d10;
+      border-color: #5ea8a7;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body class="bg-canvas text-ink antialiased">
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 border-b border-hairline bg-canvas/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="index.html"
+          class="font-mono text-xs px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink hover:border-accent transition">
+          ← Portfolio
+        </a>
+        <div class="hidden sm:block">
+          <span class="font-display font-bold text-sm text-ink">All-in-One Concepts</span>
+          <span class="font-mono text-[11px] text-accent ml-2">Master Reference</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 font-mono text-xs text-muted">
+        <a href="#graphs" class="hover:text-ink transition">Architectures</a>
+        <a href="#data-eng" class="hover:text-ink transition">Data Eng</a>
+        <a href="#genai" class="hover:text-ink transition">GenAI</a>
+        <a href="#scraping" class="hover:text-ink transition">Scraping</a>
+        <a href="#ai-eng" class="hover:text-ink transition">AI Eng</a>
+        <a href="#swe" class="hover:text-ink transition">SWE</a>
+        <a href="#backend" class="hover:text-ink transition">Backend</a>
+      </nav>
+
+      <a href="index.html#notes"
+        class="font-mono text-xs px-3 py-1.5 rounded-md border border-accent/40 text-accent hover:bg-accent hover:text-canvas transition">
+        All Notes
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    <!-- ==================== HERO ==================== -->
+    <section class="pb-12 border-b border-hairline">
+      <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-3">
+        Unified Interview &amp; Production Guide
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ink tracking-tight leading-tight max-w-3xl">
+        All-in-One Engineering Concepts
+      </h1>
+      <p class="text-muted text-sm sm:text-base mt-4 max-w-3xl leading-relaxed">
+        A single, production-grade reference uniting <span class="text-ink">Data Engineering</span>,
+        <span class="text-ink">GenAI</span>, <span class="text-ink">Web Scraping</span>,
+        <span class="text-ink">AI Engineering</span>, <span class="text-ink">Software Engineering</span>, and
+        <span class="text-ink">Backend Engineering</span>—complete with interactive architecture graphs and interview-ready trade-offs.
+      </p>
+
+      <!-- Filter & Search Bar -->
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex flex-wrap gap-2" id="trackFilters">
+          <button data-track="all" class="tab-btn active px-3 py-1.5 rounded-md border border-hairline bg-surface font-mono text-xs transition">All Tracks</button>
+          <button data-track="data-eng" class="tab-btn px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink font-mono text-xs transition">Data Eng</button>
+          <button data-track="genai" class="tab-btn px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink font-mono text-xs transition">GenAI</button>
+          <button data-track="scraping" class="tab-btn px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink font-mono text-xs transition">Web Scraping</button>
+          <button data-track="ai-eng" class="tab-btn px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink font-mono text-xs transition">AI Eng</button>
+          <button data-track="swe" class="tab-btn px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink font-mono text-xs transition">Software Eng</button>
+          <button data-track="backend" class="tab-btn px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink font-mono text-xs transition">Backend Eng</button>
+        </div>
+        <input id="conceptSearch" type="text" placeholder="Filter concepts (e.g. Kafka, RAG, TLS, ACID)..."
+          class="px-3.5 py-2 rounded-md border border-hairline bg-surface text-ink font-mono text-xs placeholder:text-muted focus:outline-none focus:border-accent w-full sm:w-72" />
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE ARCHITECTURE GRAPHS ==================== -->
+    <section id="graphs" class="py-12 border-b border-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">System Blueprints</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+            Detailed Architecture Graphs
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="graphTabs">
+          <button onclick="showGraph('platform')" id="btn-platform" class="tab-btn active px-3 py-1.5 rounded-md border border-hairline bg-surface font-mono text-xs transition">Unified Platform</button>
+          <button onclick="showGraph('rag')" id="btn-rag" class="tab-btn px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink font-mono text-xs transition">Agentic RAG</button>
+          <button onclick="showGraph('scraper')" id="btn-scraper" class="tab-btn px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink font-mono text-xs transition">Distributed Scraper</button>
+          <button onclick="showGraph('backend')" id="btn-backend" class="tab-btn px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink font-mono text-xs transition">High-Scale Backend</button>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-hairline bg-surface p-4 sm:p-6 svg-grid-bg overflow-x-auto">
+        <div id="graph-container" class="min-w-[820px]"></div>
+        <div id="graph-caption" class="mt-4 pt-4 border-t border-hairline font-mono text-xs text-muted flex flex-wrap justify-between gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. DATA ENGINEERING ==================== -->
+    <section id="data-eng" data-section="data-eng" class="concept-section py-12 border-b border-hairline">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-1">01 / Data Engineering</div>
+          <h2 class="font-display text-2xl font-bold text-ink">Pipelines, Lakehouse &amp; Distributed Processing</h2>
+        </div>
+        <a href="data-engineering.html" class="font-mono text-xs text-accent hover:underline">Deep Dive →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">ETL vs ELT &amp; Medallion Architecture</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            <strong class="text-ink">Bronze</strong> (raw immutable append-only), <strong class="text-ink">Silver</strong> (deduplicated, schema-enforced, PII-masked), <strong class="text-ink">Gold</strong> (business aggregates, star schema).
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Idempotent writes via MERGE / partitioning</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Apache Spark Internals</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            <strong class="text-ink">Catalyst Optimizer</strong> builds logical → physical plans. Narrow transformations (<code class="text-ink">map, filter</code>) avoid network I/O; wide transformations (<code class="text-ink">groupBy, join</code>) trigger <strong class="text-ink">Shuffle</strong>.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Fix skew: Salting keys, Broadcast Hash Join, AQE</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Kafka &amp; Change Data Capture (CDC)</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Debezium reads DB WAL logs into Kafka topics. Consumers scale up to partition count. <strong class="text-ink">Exactly-once</strong> semantics via idempotent producers + transactional offsets.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Partition key determines ordering guarantee</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Airflow &amp; Orchestration</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            DAGs separate scheduling from execution. Use <code class="text-ink">KubernetesExecutor</code> for isolated task pods, XComs only for small metadata, and sensors with <code class="text-ink">reschedule</code> mode.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Backfills require deterministic execution_date</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Data Modeling (Kimball &amp; SCD)</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Fact tables (events/metrics) + Dimension tables (context). <strong class="text-ink">SCD Type 2</strong> tracks history using <code class="text-ink">valid_from</code>, <code class="text-ink">valid_to</code>, and <code class="text-ink">is_current</code>.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Surrogate keys decouple warehouse from source IDs</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Lakehouse Formats (Iceberg / Delta)</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            ACID transactions on S3 Parquet via transaction logs/manifests. Enables <strong class="text-ink">Time Travel</strong>, schema evolution, Z-Ordering, and compaction of small files.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Solves S3 eventual consistency &amp; small-file problem</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 2. GENAI ENGINEERING ==================== -->
+    <section id="genai" data-section="genai" class="concept-section py-12 border-b border-hairline">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-1">02 / GenAI Engineering</div>
+          <h2 class="font-display text-2xl font-bold text-ink">RAG, LangGraph Agents &amp; LLM Production</h2>
+        </div>
+        <a href="genai-notes.html" class="font-mono text-xs text-accent hover:underline">Deep Dive →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Hybrid Search &amp; Reranking</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Combine <strong class="text-ink">Dense Vectors</strong> (semantic similarity) + <strong class="text-ink">BM25</strong> (exact keyword/ID match) using Reciprocal Rank Fusion (RRF), then cross-encoder rerank top-K.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Semantic chunking &gt; fixed token splitting</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">LangGraph &amp; Agentic State</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Cyclic state machines with explicit <code class="text-ink">State</code>, <code class="text-ink">Nodes</code>, and conditional <code class="text-ink">Edges</code>. Supports human-in-the-loop checkpoints, tool calling, and bounded retries.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Always cap max_iterations to prevent token loops</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">LLM Evaluation (RAGAS &amp; Golden Sets)</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Measure <strong class="text-ink">Context Precision/Recall</strong> (retrieval) and <strong class="text-ink">Faithfulness / Answer Relevance</strong> (generation) using LLM-as-a-Judge + deterministic assertions.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Separate retrieval evals from generation evals</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Structured Outputs &amp; Guardrails</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Enforce JSON schemas via Pydantic / constrained decoding. Add input/output guardrails for PII redaction, prompt-injection defense, and hallucination checks.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Never trust raw LLM output in downstream SQL/APIs</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Fine-Tuning (LoRA / QLoRA) vs RAG</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Use <strong class="text-ink">RAG</strong> for dynamic, citeable knowledge. Use <strong class="text-ink">LoRA/QLoRA</strong> to teach style, domain tone, or strict formatting by freezing base weights and training low-rank adapters.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Prompting → RAG → Fine-tuning (escalate by need)</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Cost &amp; Latency Optimization</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Semantic caching (Redis), prompt caching, model routing (small model for classification, frontier model for reasoning), and streaming SSE tokens.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: TTFT (Time to First Token) drives perceived speed</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WEB SCRAPING ==================== -->
+    <section id="scraping" data-section="scraping" class="concept-section py-12 border-b border-hairline">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-1">03 / Web Scraping</div>
+          <h2 class="font-display text-2xl font-bold text-ink">Anti-Bot Engineering, TLS &amp; Distributed Crawlers</h2>
+        </div>
+        <a href="web-scraping.html" class="font-mono text-xs text-accent hover:underline">Deep Dive →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">TLS / JA3 &amp; HTTP/2 Fingerprinting</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            WAFs inspect ClientHello cipher suites, ALPN, and HTTP/2 SETTINGS frames. Standard <code class="text-ink">requests</code> gets flagged; use <code class="text-ink">curl_cffi</code> or <code class="text-ink">httpx</code> with browser-matched profiles.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Reverse-engineer XHR/GraphQL APIs before Playwright</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Headless Browser &amp; Stealth</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Playwright/Patchright for JS-rendered SPAs. Mask <code class="text-ink">navigator.webdriver</code>, match viewport/timezone/WebGL fingerprints to proxy geo, and block unnecessary media/fonts.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Reuse browser contexts; never spawn 1 browser/URL</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Proxy Strategy &amp; Session Affinity</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Datacenter IPs for unprotected APIs; <strong class="text-ink">Residential/ISP</strong> proxies for strict WAFs. Use sticky sessions for login/pagination flows and exponential backoff on 429/403.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Pair proxy rotation with cookie jar isolation</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. AI ENGINEERING ==================== -->
+    <section id="ai-eng" data-section="ai-eng" class="concept-section py-12 border-b border-hairline">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-1">04 / AI Engineering</div>
+          <h2 class="font-display text-2xl font-bold text-ink">MLOps, Model Serving &amp; Inference Scale</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">High-Throughput Serving (vLLM / Triton)</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            <strong class="text-ink">Continuous Batching</strong> + <strong class="text-ink">PagedAttention</strong> eliminate KV-cache fragmentation, boosting GPU utilization 3–10x over naive Flask/FastAPI model wrappers.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Quantize (AWQ/GPTQ/INT8) to fit larger models in VRAM</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Feature Stores &amp; Training-Serving Skew</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Offline store (Parquet/Snowflake) for batch training + Online store (Redis/DynamoDB) for &lt;10ms inference lookups, sharing identical transformation definitions.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Point-in-time joins prevent data leakage</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Drift Monitoring &amp; Shadow Deployments</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Track <strong class="text-ink">Data Drift</strong> (PSI/KS-test on inputs) and <strong class="text-ink">Concept Drift</strong> (output accuracy decay). Roll out models via Shadow → Canary → Full traffic.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Always log model_version + feature_hash per prediction</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SOFTWARE ENGINEERING ==================== -->
+    <section id="swe" data-section="swe" class="concept-section py-12 border-b border-hairline">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-1">05 / Software Engineering</div>
+          <h2 class="font-display text-2xl font-bold text-ink">Architecture, Testing &amp; Reliability</h2>
+        </div>
+        <a href="devops-tools.html" class="font-mono text-xs text-accent hover:underline">DevOps &amp; CI/CD →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">SOLID &amp; Hexagonal Architecture</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Isolate core domain logic from external adapters (DBs, APIs, LLMs) using <strong class="text-ink">Dependency Inversion</strong>. Makes swapping Postgres or OpenAI trivial in tests and production.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Depend on abstractions (Protocols/Interfaces), not concretions</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Testing Pyramid &amp; Contract Tests</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            70% fast <strong class="text-ink">Unit tests</strong> (mocked I/O), 20% <strong class="text-ink">Integration tests</strong> (Testcontainers), 10% <strong class="text-ink">E2E/Canary</strong>. Use <code class="text-ink">pytest</code> fixtures and parametrize.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Test behavior &amp; invariants, not private implementation</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Observability (Logs, Metrics, Traces)</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Structured JSON logs with <code class="text-ink">trace_id</code>, Prometheus RED metrics (Rate, Errors, Duration), and OpenTelemetry distributed tracing across microservices.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Alert on SLO burn rate, not noisy CPU spikes</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 6. BACKEND ENGINEERING ==================== -->
+    <section id="backend" data-section="backend" class="concept-section py-12">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-1">06 / Backend Engineering</div>
+          <h2 class="font-display text-2xl font-bold text-ink">APIs, Databases, Caching &amp; System Design</h2>
+        </div>
+        <a href="languages-backend-ui.html" class="font-mono text-xs text-accent hover:underline">Deep Dive →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Python Asyncio &amp; FastAPI</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            Single-threaded event loop excels at I/O-bound concurrency. Never block the loop with sync <code class="text-ink">requests</code> or heavy CPU; offload CPU work to <code class="text-ink">ProcessPoolExecutor</code> / Celery.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Use asyncpg + httpx + Pydantic v2 for max throughput</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">PostgreSQL Internals &amp; Indexing</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            <strong class="text-ink">MVCC</strong> prevents readers from blocking writers. <strong class="text-ink">B-Tree</strong> for equality/range, <strong class="text-ink">GIN</strong> for JSONB/full-text, <strong class="text-ink">HNSW/IVFFlat</strong> for pgvector.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Composite index column order = equality first, range last</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Caching, Rate Limiting &amp; Idempotency</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            <strong class="text-ink">Cache-Aside</strong> with TTL + jitter (avoids thundering herd). Token Bucket / Sliding Window in Redis for rate limiting. <code class="text-ink">Idempotency-Key</code> headers for safe retries.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Design every mutating endpoint to be retry-safe</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-hairline py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted">
+      <div>© 2026 Rishabh Vaibhav · All-in-One Engineering Reference</div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-ink transition">Portfolio</a>
+        <a href="data-engineering.html" class="hover:text-ink transition">Data Eng</a>
+        <a href="genai-notes.html" class="hover:text-ink transition">GenAI</a>
+        <a href="web-scraping.html" class="hover:text-ink transition">Scraping</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const GRAPHS = {
+      platform: {
+        caption: ['End-to-End Unified Data, Scraping & GenAI Platform', 'Latency: Streaming <2s | Batch Hourly | RAG <1.2s'],
+        svg: `
+          <svg viewBox="0 0 920 340" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5ea8a7"/>
+              </marker>
+            </defs>
+            <!-- Sources -->
+            <rect x="20" y="30" width="160" height="72" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="100" y="56" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">INGESTION</text>
+            <text x="100" y="76" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Web Scrapers</text>
+            <text x="100" y="92" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Playwright + curl_cffi</text>
+
+            <rect x="20" y="130" width="160" height="72" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="100" y="156" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">STREAMING</text>
+            <text x="100" y="176" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">APIs &amp; CDC</text>
+            <text x="100" y="192" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Debezium + Webhooks</text>
+
+            <!-- Bus / Orchestration -->
+            <rect x="240" y="80" width="170" height="80" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="325" y="106" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">EVENT BUS</text>
+            <text x="325" y="126" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Kafka + Airflow</text>
+            <text x="325" y="144" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">DLQ, Retries, Backfills</text>
+
+            <!-- Lakehouse -->
+            <rect x="470" y="30" width="180" height="80" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="560" y="56" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">LAKEHOUSE</text>
+            <text x="560" y="76" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">S3 + Spark / dbt</text>
+            <text x="560" y="94" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Bronze → Silver → Gold</text>
+
+            <!-- Vector + OLTP -->
+            <rect x="470" y="140" width="180" height="80" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="560" y="166" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">SERVING STORE</text>
+            <text x="560" y="186" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Postgres + Vector DB</text>
+            <text x="560" y="204" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">pgvector + Redis Cache</text>
+
+            <!-- GenAI & API -->
+            <rect x="710" y="80" width="190" height="90" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="805" y="106" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">SERVING LAYER</text>
+            <text x="805" y="126" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">FastAPI + LangGraph</text>
+            <text x="805" y="144" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Hybrid RAG + Guardrails</text>
+
+            <!-- Observability -->
+            <rect x="240" y="245" width="410" height="64" rx="8" fill="#12141a" stroke="#242833" stroke-dasharray="4 4"/>
+            <text x="445" y="272" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">OBSERVABILITY &amp; CI/CD</text>
+            <text x="445" y="292" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="11">Docker · EKS · Prometheus · Sentry · RAGAS Evals · GitHub Actions</text>
+
+            <!-- Arrows -->
+            <line x1="180" y1="66" x2="240" y2="110" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="180" y1="166" x2="240" y2="130" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="410" y1="110" x2="470" y2="70" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="410" y1="130" x2="470" y2="180" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="650" y1="70" x2="710" y2="115" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="650" y1="180" x2="710" y2="135" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+          </svg>`
+      },
+      rag: {
+        caption: ['Production Agentic RAG Pipeline', 'Hybrid Retrieval (Dense + BM25) → Rerank → LangGraph → Guardrails'],
+        svg: `
+          <svg viewBox="0 0 920 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5ea8a7"/>
+              </marker>
+            </defs>
+            <rect x="20" y="80" width="145" height="80" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="92" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">1. QUERY</text>
+            <text x="92" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">User + Rewrite</text>
+            <text x="92" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">PII Mask + Cache</text>
+
+            <rect x="205" y="80" width="165" height="80" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="287" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">2. RETRIEVAL</text>
+            <text x="287" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Hybrid Search</text>
+            <text x="287" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Dense + BM25 (RRF)</text>
+
+            <rect x="410" y="80" width="150" height="80" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="485" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">3. RERANK</text>
+            <text x="485" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Cross-Encoder</text>
+            <text x="485" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Top-20 → Top-5</text>
+
+            <rect x="600" y="80" width="150" height="80" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="675" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">4. AGENT</text>
+            <text x="675" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">LangGraph</text>
+            <text x="675" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Tools + Reflection</text>
+
+            <rect x="785" y="80" width="120" height="80" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="845" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">5. OUTPUT</text>
+            <text x="845" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Cited SSE</text>
+            <text x="845" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">RAGAS Logged</text>
+
+            <line x1="165" y1="120" x2="205" y2="120" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow2)"/>
+            <line x1="370" y1="120" x2="410" y2="120" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow2)"/>
+            <line x1="560" y1="120" x2="600" y2="120" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow2)"/>
+            <line x1="750" y1="120" x2="785" y2="120" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow2)"/>
+          </svg>`
+      },
+      scraper: {
+        caption: ['Distributed Anti-Bot Scraping Architecture', 'URL Frontier → Proxy Pool → TLS/Browser Workers → Schema Validation'],
+        svg: `
+          <svg viewBox="0 0 920 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5ea8a7"/>
+              </marker>
+            </defs>
+            <rect x="20" y="80" width="160" height="80" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="100" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">FRONTIER</text>
+            <text x="100" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Redis / Kafka</text>
+            <text x="100" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Dedup + Politeness</text>
+
+            <rect x="230" y="80" width="180" height="80" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="320" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">WORKERS</text>
+            <text x="320" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">curl_cffi / Playwright</text>
+            <text x="320" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">JA3 + Stealth Contexts</text>
+
+            <rect x="460" y="80" width="180" height="80" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="550" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">PROXY MESH</text>
+            <text x="550" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Residential / ISP</text>
+            <text x="550" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Sticky Sessions + Backoff</text>
+
+            <rect x="690" y="80" width="200" height="80" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="790" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">VALIDATION</text>
+            <text x="790" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Pydantic → S3 / DB</text>
+            <text x="790" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Canary Alerts on 403</text>
+
+            <line x1="180" y1="120" x2="230" y2="120" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow3)"/>
+            <line x1="410" y1="120" x2="460" y2="120" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow3)"/>
+            <line x1="640" y1="120" x2="690" y2="120" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow3)"/>
+          </svg>`
+      },
+      backend: {
+        caption: ['High-Throughput Backend Architecture', 'API Gateway → Stateless FastAPI → Redis Cache + Async Workers → Postgres'],
+        svg: `
+          <svg viewBox="0 0 920 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5ea8a7"/>
+              </marker>
+            </defs>
+            <rect x="20" y="80" width="160" height="80" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="100" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">EDGE</text>
+            <text x="100" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">API Gateway</text>
+            <text x="100" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">TLS + Rate Limit</text>
+
+            <rect x="230" y="80" width="180" height="80" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="320" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">COMPUTE</text>
+            <text x="320" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">FastAPI (EKS)</text>
+            <text x="320" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Asyncio + Idempotency</text>
+
+            <rect x="460" y="30" width="180" height="75" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="550" y="56" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">CACHE</text>
+            <text x="550" y="76" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Redis Cluster</text>
+            <text x="550" y="92" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">TTL + Jitter</text>
+
+            <rect x="460" y="135" width="180" height="75" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="550" y="161" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">ASYNC QUEUE</text>
+            <text x="550" y="181" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Kafka / Celery</text>
+            <text x="550" y="197" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Background Jobs</text>
+
+            <rect x="690" y="80" width="200" height="80" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="790" y="108" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">PRIMARY DB</text>
+            <text x="790" y="128" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">PostgreSQL (HA)</text>
+            <text x="790" y="146" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Read Replicas + B-Tree</text>
+
+            <line x1="180" y1="120" x2="230" y2="120" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow4)"/>
+            <line x1="410" y1="105" x2="460" y2="68" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow4)"/>
+            <line x1="410" y1="135" x2="460" y2="172" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow4)"/>
+            <line x1="640" y1="68" x2="690" y2="105" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow4)"/>
+            <line x1="640" y1="172" x2="690" y2="135" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow4)"/>
+          </svg>`
+      }
+    };
+
+    function showGraph(key) {
+      const g = GRAPHS[key];
+      document.getElementById('graph-container').innerHTML = g.svg;
+      document.getElementById('graph-caption').innerHTML = `<span>${g.caption[0]}</span><span class="text-accent">${g.caption[1]}</span>`;
+      document.querySelectorAll('#graphTabs .tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-muted');
+      });
+      const activeBtn = document.getElementById('btn-' + key);
+      activeBtn.classList.add('active');
+      activeBtn.classList.remove('text-muted');
+    }
+
+    // Track filter
+    document.querySelectorAll('#trackFilters .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#trackFilters .tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('text-muted');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('text-muted');
+        const track = btn.dataset.track;
+        document.querySelectorAll('.concept-section').forEach(sec => {
+          sec.style.display = (track === 'all' || sec.dataset.section === track) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Keyword search
+    document.getElementById('conceptSearch').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.concept-card').forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+      });
+    });
+
+    showGraph('platform');
+  </script>
+</body>
+
+</html>

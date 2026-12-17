@@ -729,9 +729,88 @@
             }
         }
     </style>
+
+  <!-- Unified Portfolio Theme -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style id="unified-portfolio-theme">
+    :root {
+      --bg: #0c0d10 !important;
+      --surface: #12141a !important;
+      --elevated: #161922 !important;
+      --border: #242833 !important;
+      --text: #ededed !important;
+      --muted: #8e95a5 !important;
+      --accent: #5ea8a7 !important;
+    }
+    body {
+      background-color: #0c0d10 !important;
+      color: #ededed !important;
+      font-family: 'Inter', sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif !important;
+      color: #ededed !important;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+    pre, code {
+      background-color: #161922 !important;
+      border-color: #242833 !important;
+      color: #ededed !important;
+    }
+    .unified-nav {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: rgba(12, 13, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #242833;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+    .unified-nav a {
+      color: #8e95a5;
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .unified-nav a:hover, .unified-nav a.active {
+      color: #5ea8a7;
+    }
+    .unified-nav-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #242833;
+      background: #12141a;
+      color: #ededed !important;
+    }
+    .unified-nav-btn:hover {
+      border-color: #5ea8a7;
+    }
+  </style>
+
 </head>
 
 <body>
+
+  <header class="unified-nav">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="index.html" class="unified-nav-btn">← Portfolio</a>
+      <span style="color:#ededed;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;">DevOps & Tools</span>
+    </div>
+    <nav style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+      <a href="all-in-one-concept.html" class="">All-in-One</a> <a href="data-engineering.html" class="">Data Eng</a> <a href="genai-notes.html" class="">GenAI</a> <a href="web-scraping.html" class="">Scraping</a> <a href="database-cloud.html" class="">DB & Cloud</a> <a href="devops-tools.html" class="active">DevOps</a> <a href="languages-backend-ui.html" class="">Backend/UI</a>
+    </nav>
+  </header>
+
 
     <div class="ambient-bg"></div>
 
