@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rishabh Vaibhav — Gen AI Data Engineer</title>
-  <meta name="description" content="Rishabh Vaibhav — Gen AI Data Engineer with 4+ years of experience in production ETL pipelines, large-scale web scraping, anti-bot engineering, and agentic AI systems." />
+  <meta name="description"
+    content="Rishabh Vaibhav — Gen AI Data Engineer with 4+ years of experience in production ETL pipelines, large-scale web scraping, anti-bot engineering, and agentic AI systems." />
 
   <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -69,13 +73,16 @@
       width: 7px;
       height: 7px;
     }
+
     ::-webkit-scrollbar-track {
       background: #0c0d10;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #242833;
       border-radius: 4px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #363c4d;
     }
@@ -86,6 +93,7 @@
       transform: translateY(14px);
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
@@ -151,6 +159,7 @@
       cursor: pointer;
       pointer-events: auto;
     }
+
     .deck-mode .arch-card[data-pos="prev"]:hover {
       opacity: 0.62;
       border-color: #5ea8a7;
@@ -163,6 +172,7 @@
       cursor: pointer;
       pointer-events: auto;
     }
+
     .deck-mode .arch-card[data-pos="next"]:hover {
       opacity: 0.62;
       border-color: #5ea8a7;
@@ -224,6 +234,7 @@
     .dock-pill {
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
+
     .dock-pill[aria-selected="true"] {
       background-color: rgba(94, 168, 167, 0.14);
       border-color: var(--accent);
@@ -263,6 +274,7 @@
       opacity: 0;
       transition: transform 0.28s ease, opacity 0.28s ease;
     }
+
     #toast.show {
       transform: translateY(0);
       opacity: 1;
@@ -270,9 +282,12 @@
 
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
-      .flow-line, .flow-line-slow {
+
+      .flow-line,
+      .flow-line-slow {
         animation: none;
       }
+
       .reveal {
         opacity: 1;
         transform: none;
@@ -287,23 +302,31 @@
         background: #ffffff !important;
         color: #111318 !important;
       }
-      header, .no-print, #taskbar-controls, #mobile-menu {
+
+      header,
+      .no-print,
+      #taskbar-controls,
+      #mobile-menu {
         display: none !important;
       }
+
       .reveal {
         opacity: 1 !important;
         transform: none !important;
       }
+
       .deck-viewport {
         overflow: visible !important;
         padding: 0 !important;
       }
+
       .deck-stage {
         min-height: auto !important;
         display: flex !important;
         flex-direction: column !important;
         gap: 24px !important;
       }
+
       .arch-card {
         position: relative !important;
         left: auto !important;
@@ -317,19 +340,28 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
+
       .blueprint-frame {
         background: #f8fafc !important;
         border-color: #cbd5e1 !important;
       }
-      .text-ink, h1, h2, h3, h4 {
+
+      .text-ink,
+      h1,
+      h2,
+      h3,
+      h4 {
         color: #0f172a !important;
       }
+
       .text-muted {
         color: #475569 !important;
       }
+
       svg text {
         fill: #0f172a !important;
       }
+
       svg rect {
         fill: #ffffff !important;
         stroke: #64748b !important;
@@ -337,13 +369,15 @@
     }
   </style>
 </head>
+
 <body class="bg-canvas text-ink">
 
   <!-- ==================== STICKY HEADER ==================== -->
   <header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-hairline">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-3 group">
-        <span class="font-mono text-xs tracking-widest uppercase px-2 py-1 border border-hairline rounded bg-surface text-accent group-hover:border-accent transition">RV</span>
+        <span
+          class="font-mono text-xs tracking-widest uppercase px-2 py-1 border border-hairline rounded bg-surface text-accent group-hover:border-accent transition">RV</span>
         <span class="font-display font-semibold text-sm tracking-tight text-ink">Rishabh Vaibhav</span>
       </a>
 
@@ -357,25 +391,34 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-mono border border-hairline bg-surface text-ink hover:border-accent hover:text-accent transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+        <button onclick="window.print()"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-mono border border-hairline bg-surface text-ink hover:border-accent hover:text-accent transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
           Save PDF
         </button>
-        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-md border border-hairline bg-surface text-ink">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu"
+          class="md:hidden p-2 rounded-md border border-hairline bg-surface text-ink">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-surface px-5 py-4 space-y-2 text-xs font-mono">
+    <div id="mobile-menu"
+      class="hidden md:hidden border-t border-hairline bg-surface px-5 py-4 space-y-2 text-xs font-mono">
       <a href="#overview" class="mobile-link block py-2 text-muted hover:text-ink">Overview</a>
       <a href="#architectures" class="mobile-link block py-2 text-muted hover:text-ink">Architectures (06)</a>
       <a href="#experience" class="mobile-link block py-2 text-muted hover:text-ink">Experience</a>
       <a href="#skills" class="mobile-link block py-2 text-muted hover:text-ink">Skills</a>
       <a href="#education" class="mobile-link block py-2 text-muted hover:text-ink">Education</a>
       <a href="#contact" class="mobile-link block py-2 text-muted hover:text-ink">Contact</a>
-      <button onclick="window.print()" class="w-full mt-2 py-2 rounded border border-hairline text-accent">Save PDF</button>
+      <button onclick="window.print()" class="w-full mt-2 py-2 rounded border border-hairline text-accent">Save
+        PDF</button>
     </div>
   </header>
 
@@ -395,7 +438,8 @@
           <span>Azure Certified (AZ-204)</span>
         </div>
 
-        <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight leading-[1.04] text-ink mb-4">
+        <h1
+          class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight leading-[1.04] text-ink mb-4">
           Rishabh Vaibhav
         </h1>
         <p class="font-display text-lg sm:text-2xl text-accent font-medium mb-7">
@@ -403,20 +447,31 @@
         </p>
 
         <p class="text-muted text-base sm:text-[17px] leading-relaxed max-w-3xl mb-10">
-          Gen AI Data Engineer with 4+ years of experience building production ETL pipelines, large-scale scrapers and agentic AI systems. Scraped <span class="text-ink">200+ regulatory websites</span> and <span class="text-ink">20+ marketplace, social media, review and news platforms</span>, with anti-bot bypass (Cloudflare, Akamai, DataDome), CAPTCHA solving and proxy rotation. Builds PySpark pipelines on AWS and Azure with Airflow, SQL, Azure SQL, PostgreSQL, ClickHouse and Neo4j, plus RAG, multi-agent and LLM classification systems with LangChain, LangGraph, Azure OpenAI, OpenAI, Gemini and AWS Bedrock. Delivered <span class="text-ink">1TB+ monthly data processing</span> and <span class="text-ink">12+ automated pipelines</span> for Google, AuditBoard, Bank of America and Airbus.
+          Gen AI Data Engineer with 4+ years of experience building production ETL pipelines, large-scale scrapers and
+          agentic AI systems. Scraped <span class="text-ink">200+ regulatory websites</span> and <span
+            class="text-ink">20+ marketplace, social media, review and news platforms</span>, with anti-bot bypass
+          (Cloudflare, Akamai, DataDome), CAPTCHA solving and proxy rotation. Builds PySpark pipelines on AWS and Azure
+          with Airflow, SQL, Azure SQL, PostgreSQL, ClickHouse and Neo4j, plus RAG, multi-agent and LLM classification
+          systems with LangChain, LangGraph, Azure OpenAI, OpenAI, Gemini and AWS Bedrock. Delivered <span
+            class="text-ink">1TB+ monthly data processing</span> and <span class="text-ink">12+ automated
+            pipelines</span> for Google, AuditBoard, Bank of America and Airbus.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 mb-14 no-print">
-          <a href="#architectures" class="px-5 py-2.5 rounded-md bg-accent text-canvas font-display font-semibold text-sm hover:opacity-90 transition">
+          <a href="#architectures"
+            class="px-5 py-2.5 rounded-md bg-accent text-canvas font-display font-semibold text-sm hover:opacity-90 transition">
             Inspect System Architectures
           </a>
-          <a href="mailto:rishabhvaibhav7@gmail.com" class="px-5 py-2.5 rounded-md border border-hairline bg-surface text-ink font-mono text-xs hover:border-accent transition">
+          <a href="mailto:rishabhvaibhav7@gmail.com"
+            class="px-5 py-2.5 rounded-md border border-hairline bg-surface text-ink font-mono text-xs hover:border-accent transition">
             rishabhvaibhav7@gmail.com
           </a>
-          <a href="https://www.linkedin.com/in/rishabh-vaibhav" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-md border border-hairline text-muted font-mono text-xs hover:text-ink hover:border-accent transition">
+          <a href="https://www.linkedin.com/in/rishabh-vaibhav" target="_blank" rel="noopener"
+            class="px-4 py-2.5 rounded-md border border-hairline text-muted font-mono text-xs hover:text-ink hover:border-accent transition">
             LinkedIn ↗
           </a>
-          <a href="https://github.com/rishabhvaibhav" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-md border border-hairline text-muted font-mono text-xs hover:text-ink hover:border-accent transition">
+          <a href="https://github.com/rishabhvaibhav" target="_blank" rel="noopener"
+            class="px-4 py-2.5 rounded-md border border-hairline text-muted font-mono text-xs hover:text-ink hover:border-accent transition">
             GitHub ↗
           </a>
         </div>
@@ -449,15 +504,20 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <!-- Left Narrative (5 cols) -->
           <div class="lg:col-span-5 reveal">
-            <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-3">01 / Engineering Trajectory</div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-3">01 / Engineering Trajectory
+            </div>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-5">
               From batch ETL to autonomous agentic acquisition.
             </h2>
             <p class="text-sm text-muted leading-relaxed mb-4">
-              My career progressed linearly across four layers of data engineering: batch geospatial ETL for Airbus, large-scale API and browser scraping for Google and AuditBoard, multi-modal PDF/OCR extraction for Bank of America, and LLM-driven schema mapping and multi-agent browsers at Zocket.
+              My career progressed linearly across four layers of data engineering: batch geospatial ETL for Airbus,
+              large-scale API and browser scraping for Google and AuditBoard, multi-modal PDF/OCR extraction for Bank of
+              America, and LLM-driven schema mapping and multi-agent browsers at Zocket.
             </p>
             <p class="text-sm text-muted leading-relaxed">
-              Every system is designed around three invariants: <span class="text-ink">resilient acquisition</span> against anti-bot defenses, <span class="text-ink">deterministic schema contracts</span> with versioned lineage, and <span class="text-ink">verifiable AI evaluation</span> to eliminate hallucinations.
+              Every system is designed around three invariants: <span class="text-ink">resilient acquisition</span>
+              against anti-bot defenses, <span class="text-ink">deterministic schema contracts</span> with versioned
+              lineage, and <span class="text-ink">verifiable AI evaluation</span> to eliminate hallucinations.
             </p>
           </div>
 
@@ -522,16 +582,19 @@
               Production Architectures
             </h2>
             <p class="text-sm text-muted mt-2 max-w-2xl">
-              Six end-to-end production blueprints arranged as a swipeable card deck. Switch cards using the taskbar dock below, peeking side cards, swipe gestures, or arrow keys.
+              Six end-to-end production blueprints arranged as a swipeable card deck. Switch cards using the taskbar
+              dock below, peeking side cards, swipe gestures, or arrow keys.
             </p>
           </div>
 
           <!-- Deck View / List View Toggle -->
           <div class="inline-flex items-center p-1 rounded-lg border border-hairline bg-surface self-start no-print">
-            <button id="btn-deck-view" class="px-3 py-1.5 rounded text-xs font-mono bg-accent/15 text-ink border border-accent/60 transition">
+            <button id="btn-deck-view"
+              class="px-3 py-1.5 rounded text-xs font-mono bg-accent/15 text-ink border border-accent/60 transition">
               Deck View
             </button>
-            <button id="btn-list-view" class="px-3 py-1.5 rounded text-xs font-mono text-muted hover:text-ink border border-transparent transition">
+            <button id="btn-list-view"
+              class="px-3 py-1.5 rounded text-xs font-mono text-muted hover:text-ink border border-transparent transition">
               List View
             </button>
           </div>
@@ -548,16 +611,22 @@
       <!-- Mobile-Style Bottom Taskbar App-Switcher Dock -->
       <div id="taskbar-controls" class="max-w-4xl mx-auto px-5 sm:px-8 mt-4 no-print">
         <div class="taskbar-dock rounded-xl p-2 flex items-center justify-between gap-2">
-          <button id="deck-prev" aria-label="Previous Architecture" class="p-2 rounded-lg border border-hairline text-muted hover:text-ink hover:border-accent transition shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <button id="deck-prev" aria-label="Previous Architecture"
+            class="p-2 rounded-lg border border-hairline text-muted hover:text-ink hover:border-accent transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
           </button>
 
           <div id="taskbar-pills" class="flex items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar" role="tablist">
             <!-- Pills generated by JS -->
           </div>
 
-          <button id="deck-next" aria-label="Next Architecture" class="p-2 rounded-lg border border-hairline text-muted hover:text-ink hover:border-accent transition shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <button id="deck-next" aria-label="Next Architecture"
+            class="p-2 rounded-lg border border-hairline text-muted hover:text-ink hover:border-accent transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
           </button>
         </div>
         <div class="flex items-center justify-between text-[11px] font-mono text-muted mt-2.5 px-1">
@@ -579,7 +648,9 @@
                 Experience &amp; Key Projects
               </h2>
               <p class="text-sm text-muted leading-relaxed">
-                Chronological ledger of production engineering roles across Zocket, AzimuthGRC, GlobalLogic (Google &amp; AuditBoard), and ALTEN India (Airbus), followed by independent agentic and mobile extraction systems.
+                Chronological ledger of production engineering roles across Zocket, AzimuthGRC, GlobalLogic (Google
+                &amp; AuditBoard), and ALTEN India (Airbus), followed by independent agentic and mobile extraction
+                systems.
               </p>
             </div>
           </div>
@@ -594,16 +665,30 @@
                 <span class="font-mono text-xs text-accent">Sep 2026 – Nov 2026</span>
               </div>
               <div class="font-mono text-xs text-muted mb-4">SDE II · Product: BrandOS · Chennai, India</div>
-              <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2.5">Project: BrandOS — Brand Intelligence Data Platform (Web Scraping, Agentic AI)</div>
+              <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2.5">Project: BrandOS — Brand
+                Intelligence Data Platform (Web Scraping, Agentic AI)</div>
               <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
-                <li>Built web scrapers for 20+ platforms (Amazon, Flipkart, Myntra, Meesho, Google Maps store reviews, Play Store, App Store, Trustpilot, X/Twitter, Instagram, LinkedIn, Reddit, YouTube) into one unified schema using Playwright, httpx and lxml.</li>
-                <li>Replaced paid Apify and Firecrawl actors with in-house X/Twitter and Instagram scrapers capturing posts, nested comments and engagement metrics, significantly reducing third-party scraping costs.</li>
-                <li>Built anti-bot detection bypass for Akamai and Cloudflare using real Chrome profiles, TLS fingerprint impersonation (<code class="font-mono text-xs text-ink">curl_cffi</code>), session management and Bright Data proxy failover; built an in-house proxy service classifying residential vs. datacenter IPs.</li>
-                <li>Built incremental Amazon and Flipkart product and review crawlers using JSON-LD snapshots and newest-first pagination; unchanged products cost one page load per rerun.</li>
-                <li>Built ETL ingesting 20+ sources per brand: raw data lands in S3, PySpark and pandas clean it, and an LLM maps each platform's output to a common schema and generates load queries for ClickHouse and a Neo4j knowledge graph.</li>
-                <li>Classified data points with LLMs (OpenAI, Gemini) into a 16-layer taxonomy, with RAG pipelines for enrichment; delivered sentiment analysis, competitor comparison and campaign post generation.</li>
-                <li>Deployed Apache Airflow 3.2 on AWS EKS (Helm, KubernetesExecutor, git-sync); wrote DAGs for S3 Parquet to ClickHouse loads and social media ETL in a bronze/silver/gold medallion model.</li>
-                <li>Ran scrapers on Hetzner Linux servers; shipped a FastAPI crawling service with Docker and CI/CD (GitLab, GitHub Actions, SonarQube) to AWS (ECR, S3, IAM); added pytest suites, canary checks and Sentry monitoring.</li>
+                <li>Built web scrapers for 20+ platforms (Amazon, Flipkart, Myntra, Meesho, Google Maps store reviews,
+                  Play Store, App Store, Trustpilot, X/Twitter, Instagram, LinkedIn, Reddit, YouTube) into one unified
+                  schema using Playwright, httpx and lxml.</li>
+                <li>Replaced paid Apify and Firecrawl actors with in-house X/Twitter and Instagram scrapers capturing
+                  posts, nested comments and engagement metrics, significantly reducing third-party scraping costs.</li>
+                <li>Built anti-bot detection bypass for Akamai and Cloudflare using real Chrome profiles, TLS
+                  fingerprint impersonation (<code class="font-mono text-xs text-ink">curl_cffi</code>), session
+                  management and Bright Data proxy failover; built an in-house proxy service classifying residential vs.
+                  datacenter IPs.</li>
+                <li>Built incremental Amazon and Flipkart product and review crawlers using JSON-LD snapshots and
+                  newest-first pagination; unchanged products cost one page load per rerun.</li>
+                <li>Built ETL ingesting 20+ sources per brand: raw data lands in S3, PySpark and pandas clean it, and an
+                  LLM maps each platform's output to a common schema and generates load queries for ClickHouse and a
+                  Neo4j knowledge graph.</li>
+                <li>Classified data points with LLMs (OpenAI, Gemini) into a 16-layer taxonomy, with RAG pipelines for
+                  enrichment; delivered sentiment analysis, competitor comparison and campaign post generation.</li>
+                <li>Deployed Apache Airflow 3.2 on AWS EKS (Helm, KubernetesExecutor, git-sync); wrote DAGs for S3
+                  Parquet to ClickHouse loads and social media ETL in a bronze/silver/gold medallion model.</li>
+                <li>Ran scrapers on Hetzner Linux servers; shipped a FastAPI crawling service with Docker and CI/CD
+                  (GitLab, GitHub Actions, SonarQube) to AWS (ECR, S3, IAM); added pytest suites, canary checks and
+                  Sentry monitoring.</li>
               </ul>
             </article>
 
@@ -613,16 +698,26 @@
                 <h3 class="font-display text-xl font-bold text-ink">AzimuthGRC</h3>
                 <span class="font-mono text-xs text-accent">Mar 2026 – Aug 2026</span>
               </div>
-              <div class="font-mono text-xs text-muted mb-4">Data Engineer II · Client: Bank of America · GRC &amp; Compliance · Gurugram, India</div>
-              <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2.5">Project: Global Statutes &amp; Regulations Data Pipeline (Web Scraping, Document Extraction, RAG)</div>
+              <div class="font-mono text-xs text-muted mb-4">Data Engineer II · Client: Bank of America · GRC &amp;
+                Compliance · Gurugram, India</div>
+              <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2.5">Project: Global Statutes &amp;
+                Regulations Data Pipeline (Web Scraping, Document Extraction, RAG)</div>
               <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
-                <li>Built an end-to-end PySpark ETL and scraping pipeline ingesting statutes and regulations from legal websites across multiple global jurisdictions, loading into Azure SQL with Pydantic schema validation.</li>
-                <li>Extracted data from regulatory PDFs of 300+ pages using PyMuPDF, RapidOCR and Unstructured, preserving section, subsection and clause hierarchy for RAG-based retrieval.</li>
-                <li>Used Tesseract OCR and LlamaIndex to clean old, handwritten and scanned PDFs that PyMuPDF could not read.</li>
-                <li>Designed regulatory document data models and Delta versioning to track revisions over time, maintaining a full audit trail for compliance reporting.</li>
-                <li>Wrote complex SQL for validation, deduplication and transformation; scheduled recurring loads with Airflow DAGs and Unix shell scripts.</li>
-                <li>Built a lawyer-facing UI that consolidates regulations from disparate websites and PDFs into one view, replacing manual cross-site review.</li>
-                <li>Fed curated data into Val, a RAG-based multi-country compliance chatbot; used GitHub Copilot and Cursor to accelerate development.</li>
+                <li>Built an end-to-end PySpark ETL and scraping pipeline ingesting statutes and regulations from legal
+                  websites across multiple global jurisdictions, loading into Azure SQL with Pydantic schema validation.
+                </li>
+                <li>Extracted data from regulatory PDFs of 300+ pages using PyMuPDF, RapidOCR and Unstructured,
+                  preserving section, subsection and clause hierarchy for RAG-based retrieval.</li>
+                <li>Used Tesseract OCR and LlamaIndex to clean old, handwritten and scanned PDFs that PyMuPDF could not
+                  read.</li>
+                <li>Designed regulatory document data models and Delta versioning to track revisions over time,
+                  maintaining a full audit trail for compliance reporting.</li>
+                <li>Wrote complex SQL for validation, deduplication and transformation; scheduled recurring loads with
+                  Airflow DAGs and Unix shell scripts.</li>
+                <li>Built a lawyer-facing UI that consolidates regulations from disparate websites and PDFs into one
+                  view, replacing manual cross-site review.</li>
+                <li>Fed curated data into Val, a RAG-based multi-country compliance chatbot; used GitHub Copilot and
+                  Cursor to accelerate development.</li>
               </ul>
             </article>
 
@@ -632,42 +727,67 @@
                 <h3 class="font-display text-xl font-bold text-ink">GlobalLogic</h3>
                 <span class="font-mono text-xs text-accent">Oct 2024 – Mar 2026</span>
               </div>
-              <div class="font-mono text-xs text-muted mb-5">Data Engineer · Clients: Google (Hyderabad) &amp; AuditBoard (Gurugram)</div>
+              <div class="font-mono text-xs text-muted mb-5">Data Engineer · Clients: Google (Hyderabad) &amp;
+                AuditBoard (Gurugram)</div>
 
               <!-- Sub-block A: Google Schemes -->
               <div class="mb-6">
-                <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2">Client: Google — Government Schemes Data Pipeline (LLM-Powered, Web Scraping)</div>
+                <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2">Client: Google — Government
+                  Schemes Data Pipeline (LLM-Powered, Web Scraping)</div>
                 <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
-                  <li>Built LLM-powered scrapers for government schemes, NSE and BSE listings and IPO data (running continuously), news, government documents and traffic regulations using BeautifulSoup, Requests, Selenium and Playwright, with anti-bot handling and proxy rotation.</li>
-                  <li>Reverse engineered website APIs by collecting page slugs first and then calling the API directly, which was faster and more stable than browser scraping.</li>
-                  <li>Built 12+ automated ETL pipelines in Python with Pydantic schema validation and deduplication, improving processing speed by 40%; handled crawl loops and duplicate pages.</li>
-                  <li>Integrated LangChain with the internal LLM (Duckie) for entity extraction and enrichment, reducing error rate from 8% to 0.5%.</li>
-                  <li>Stored 1M+ enriched records in a Knowledge Graph with optimized indexing, improving downstream query performance by 60%; published records to Knowledge Panel for LLM-based retrieval.</li>
-                  <li>Fine-tuned a Google AI model with LoRA on source data to improve factual accuracy across government scheme entities; monitored pipeline health with CI/CD workflows and automated alerting (90% less unplanned downtime).</li>
+                  <li>Built LLM-powered scrapers for government schemes, NSE and BSE listings and IPO data (running
+                    continuously), news, government documents and traffic regulations using BeautifulSoup, Requests,
+                    Selenium and Playwright, with anti-bot handling and proxy rotation.</li>
+                  <li>Reverse engineered website APIs by collecting page slugs first and then calling the API directly,
+                    which was faster and more stable than browser scraping.</li>
+                  <li>Built 12+ automated ETL pipelines in Python with Pydantic schema validation and deduplication,
+                    improving processing speed by 40%; handled crawl loops and duplicate pages.</li>
+                  <li>Integrated LangChain with the internal LLM (Duckie) for entity extraction and enrichment, reducing
+                    error rate from 8% to 0.5%.</li>
+                  <li>Stored 1M+ enriched records in a Knowledge Graph with optimized indexing, improving downstream
+                    query performance by 60%; published records to Knowledge Panel for LLM-based retrieval.</li>
+                  <li>Fine-tuned a Google AI model with LoRA on source data to improve factual accuracy across
+                    government scheme entities; monitored pipeline health with CI/CD workflows and automated alerting
+                    (90% less unplanned downtime).</li>
                 </ul>
               </div>
 
               <!-- Sub-block B: Google Search CAC Insights -->
               <div class="mb-6 p-4 rounded-lg border border-hairline bg-surface">
-                <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2">Client: Google — Search CAC Insights (Centralized Metadata Platform)</div>
+                <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2">Client: Google — Search CAC
+                  Insights (Centralized Metadata Platform)</div>
                 <ul class="space-y-1.5 text-sm text-muted list-disc pl-4 marker:text-accent">
-                  <li>Centralized metadata repository tracking 25+ BD teams, 100+ organizations and $50M+ spend across data pipelines.</li>
-                  <li>Administered 150+ process names, pipeline metadata and feed locations, enabling collaboration for 50+ stakeholders across data engineering and analytics teams.</li>
-                  <li>Implemented metadata management and data-quality practices, including lineage tracking and schema contracts; analyzed 200+ data feeds and generated automated summaries for executive decisions.</li>
+                  <li>Centralized metadata repository tracking 25+ BD teams, 100+ organizations and $50M+ spend across
+                    data pipelines.</li>
+                  <li>Administered 150+ process names, pipeline metadata and feed locations, enabling collaboration for
+                    50+ stakeholders across data engineering and analytics teams.</li>
+                  <li>Implemented metadata management and data-quality practices, including lineage tracking and schema
+                    contracts; analyzed 200+ data feeds and generated automated summaries for executive decisions.</li>
                 </ul>
               </div>
 
               <!-- Sub-block C: AuditBoard -->
               <div>
-                <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2">Client: AuditBoard — Regulatory Data Scraper Engine (AI Powered, Agentic Chatbot)</div>
+                <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2">Client: AuditBoard — Regulatory
+                  Data Scraper Engine (AI Powered, Agentic Chatbot)</div>
                 <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
-                  <li>Built a RAG-ready pipeline scraping 200+ regulatory websites (UK, US, global) with BFS/DFS crawling using Requests, BeautifulSoup, Playwright and Selenium.</li>
-                  <li>Built anti-bot bypass for Cloudflare, Akamai and DataDome, CAPTCHA solving (reverse engineering and third-party services) and a self-built rotating proxy system that cut proxy cost.</li>
-                  <li>Built ETL covering extraction, cleaning and Pydantic validation: raw JSON in S3 with versioning, cleaned data in Azure SQL and Amazon RDS PostgreSQL; maintained 98% schema compliance across 1TB+ monthly data.</li>
-                  <li>Rebuilt parent-child document hierarchy (title, section, subsection, clause) with hash IDs using BFS/DFS; built PySpark jobs and partitioned Parquet outputs for downstream queries.</li>
-                  <li>Used Azure OpenAI and LangChain for clause classification (<em>shall, will, must</em>) with obligation-strength weighting, citation and section extraction for client CSV reports, and semantic tagging, reducing false positives by 65%.</li>
-                  <li>Built a jurisdiction-aware regulatory chatbot with a state filter to stop cross-state answers, and a multi-agent QA harness scoring answers against source sections (9.5+ pass threshold).</li>
-                  <li>Led a team of 5; built a Flet desktop UI monitoring 400+ scrapers; orchestrated 200+ workflows via n8n and Airflow with retry logic, removing 320+ hours/month of manual work; managed code on GitLab with SonarQube and Docker build checks.</li>
+                  <li>Built a RAG-ready pipeline scraping 200+ regulatory websites (UK, US, global) with BFS/DFS
+                    crawling using Requests, BeautifulSoup, Playwright and Selenium.</li>
+                  <li>Built anti-bot bypass for Cloudflare, Akamai and DataDome, CAPTCHA solving (reverse engineering
+                    and third-party services) and a self-built rotating proxy system that cut proxy cost.</li>
+                  <li>Built ETL covering extraction, cleaning and Pydantic validation: raw JSON in S3 with versioning,
+                    cleaned data in Azure SQL and Amazon RDS PostgreSQL; maintained 98% schema compliance across 1TB+
+                    monthly data.</li>
+                  <li>Rebuilt parent-child document hierarchy (title, section, subsection, clause) with hash IDs using
+                    BFS/DFS; built PySpark jobs and partitioned Parquet outputs for downstream queries.</li>
+                  <li>Used Azure OpenAI and LangChain for clause classification (<em>shall, will, must</em>) with
+                    obligation-strength weighting, citation and section extraction for client CSV reports, and semantic
+                    tagging, reducing false positives by 65%.</li>
+                  <li>Built a jurisdiction-aware regulatory chatbot with a state filter to stop cross-state answers, and
+                    a multi-agent QA harness scoring answers against source sections (9.5+ pass threshold).</li>
+                  <li>Led a team of 5; built a Flet desktop UI monitoring 400+ scrapers; orchestrated 200+ workflows via
+                    n8n and Airflow with retry logic, removing 320+ hours/month of manual work; managed code on GitLab
+                    with SonarQube and Docker build checks.</li>
                 </ul>
               </div>
             </article>
@@ -679,30 +799,45 @@
                 <span class="font-mono text-xs text-accent">Jul 2022 – Oct 2024</span>
               </div>
               <div class="font-mono text-xs text-muted mb-4">Data Engineer · Client: Airbus · Bangalore, India</div>
-              <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2.5">Project: Flight Delay Root-Cause Analytics Platform (PySpark, Databricks)</div>
+              <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2.5">Project: Flight Delay Root-Cause
+                Analytics Platform (PySpark, Databricks)</div>
               <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
-                <li>Built an end-to-end ETL pipeline on Databricks (PySpark) integrating flight operations data with weather data via REST APIs for root-cause analysis of flight delays across multiple airlines.</li>
-                <li>Processed the historical flight and weather dataset as an initial bulk load, then moved to incremental weekly ingestion, cutting processing time and compute cost.</li>
-                <li>Engineered geospatial logic using latitude/longitude to reconstruct each flight's route and correlate point-by-point weather conditions (storm, fog, wind) along the path.</li>
-                <li>Classified each flight's delay as weather-related or mechanical/operational, handling missing values with mean/median imputation per the client's no-data-loss requirement.</li>
-                <li>Pushed cleaned, classified data into SQL and built a Django interactive dashboard with dropdown filters, geospatial route maps, delay hotspots and weather overlays; optimized caching and queries for 200+ concurrent users.</li>
+                <li>Built an end-to-end ETL pipeline on Databricks (PySpark) integrating flight operations data with
+                  weather data via REST APIs for root-cause analysis of flight delays across multiple airlines.</li>
+                <li>Processed the historical flight and weather dataset as an initial bulk load, then moved to
+                  incremental weekly ingestion, cutting processing time and compute cost.</li>
+                <li>Engineered geospatial logic using latitude/longitude to reconstruct each flight's route and
+                  correlate point-by-point weather conditions (storm, fog, wind) along the path.</li>
+                <li>Classified each flight's delay as weather-related or mechanical/operational, handling missing values
+                  with mean/median imputation per the client's no-data-loss requirement.</li>
+                <li>Pushed cleaned, classified data into SQL and built a Django interactive dashboard with dropdown
+                  filters, geospatial route maps, delay hotspots and weather overlays; optimized caching and queries for
+                  200+ concurrent users.</li>
               </ul>
             </article>
 
             <!-- 5. Key Independent Projects -->
             <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
               <div class="p-5 rounded-lg border border-hairline bg-surface">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">Independent Project · Agentic AI</div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">Independent Project ·
+                  Agentic AI</div>
                 <h4 class="font-display text-base font-bold text-ink mb-2">AI Multi-Agent Browser for Web Scraping</h4>
                 <p class="text-xs text-muted leading-relaxed">
-                  Multi-agent AI browser accepting a natural-language task and configurable data limit (<code class="font-mono text-ink">0</code> = unlimited). Coordinates Navigation, Extraction, and Validation agents under a Supervisor agent to handle dynamic JS and pagination without manual selectors, outputting deduplicated JSON/DB records with retry logic.
+                  Multi-agent AI browser accepting a natural-language task and configurable data limit (<code
+                    class="font-mono text-ink">0</code> = unlimited). Coordinates Navigation, Extraction, and Validation
+                  agents under a Supervisor agent to handle dynamic JS and pagination without manual selectors,
+                  outputting deduplicated JSON/DB records with retry logic.
                 </p>
               </div>
               <div class="p-5 rounded-lg border border-hairline bg-surface">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">Independent Project · Extraction</div>
-                <h4 class="font-display text-base font-bold text-ink mb-2">Mobile App &amp; Dynamic Web Data Extraction</h4>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">Independent Project ·
+                  Extraction</div>
+                <h4 class="font-display text-base font-bold text-ink mb-2">Mobile App &amp; Dynamic Web Data Extraction
+                </h4>
                 <p class="text-xs text-muted leading-relaxed">
-                  Built mobile app extraction using Appium and dynamic JS-heavy web extraction using Selenium, Firecrawl, and Crawl4AI for AJAX-loaded content. Implemented Redis caching, request deduplication, and structured error logging for faster runs and simplified debugging.
+                  Built mobile app extraction using Appium and dynamic JS-heavy web extraction using Selenium,
+                  Firecrawl, and Crawl4AI for AJAX-loaded content. Implemented Redis caching, request deduplication, and
+                  structured error logging for faster runs and simplified debugging.
                 </p>
               </div>
             </div>
@@ -716,7 +851,8 @@
     <section id="skills" class="py-16 sm:py-24 border-b border-hairline">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="mb-10 reveal">
-          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">04 / Technical Capabilities</div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">04 / Technical Capabilities
+          </div>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
             Skills Ledger
           </h2>
@@ -726,63 +862,79 @@
           <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
             <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Web Scraping &amp; Data Acquisition</div>
             <div class="md:col-span-8 text-sm text-muted leading-relaxed">
-              Web Scraping, Web Crawling, Data Extraction, Playwright, Selenium, Scrapy, BeautifulSoup, Requests, httpx, lxml, XPath, CSS Selectors, asyncio, Crawl4AI, Firecrawl, Apify, Appium, BFS/DFS Crawling, Incremental Crawling, API Reverse Engineering, Anti-Bot Detection Bypass (Cloudflare, Akamai, DataDome), CAPTCHA Solving &amp; Reverse Engineering, Proxy Rotation, Bright Data, TLS/Browser Fingerprinting (curl_cffi), Headless Browsers, OCR (Tesseract, RapidOCR)
+              Web Scraping, Web Crawling, Data Extraction, Playwright, Selenium, Scrapy, BeautifulSoup, Requests, httpx,
+              lxml, XPath, CSS Selectors, asyncio, Crawl4AI, Firecrawl, Apify, Appium, BFS/DFS Crawling, Incremental
+              Crawling, API Reverse Engineering, Anti-Bot Detection Bypass (Cloudflare, Akamai, DataDome), CAPTCHA
+              Solving &amp; Reverse Engineering, Proxy Rotation, Bright Data, TLS/Browser Fingerprinting (curl_cffi),
+              Headless Browsers, OCR (Tesseract, RapidOCR)
             </div>
           </div>
 
           <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
             <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Data Engineering</div>
             <div class="md:col-span-8 text-sm text-muted leading-relaxed">
-              PySpark, Apache Spark, Spark SQL, Databricks, Apache Airflow, n8n, ETL/ELT Pipelines, Data Modeling, Data Quality, Schema Validation, Pydantic, Incremental Ingestion, Deduplication, Medallion Architecture, Parquet, Delta Lake (Delta Versioning), pandas, NumPy, Advanced SQL, Query Optimization
+              PySpark, Apache Spark, Spark SQL, Databricks, Apache Airflow, n8n, ETL/ELT Pipelines, Data Modeling, Data
+              Quality, Schema Validation, Pydantic, Incremental Ingestion, Deduplication, Medallion Architecture,
+              Parquet, Delta Lake (Delta Versioning), pandas, NumPy, Advanced SQL, Query Optimization
             </div>
           </div>
 
           <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
             <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Gen AI &amp; Agentic AI</div>
             <div class="md:col-span-8 text-sm text-muted leading-relaxed">
-              Agentic AI, Multi-Agent Systems, Supervisor Agent Pattern, LangGraph, LangChain, LlamaIndex, RAG, Re-ranking, Guardrails, LLM Evaluation, Hallucination Control, Prompt Engineering, Structured Outputs, Azure OpenAI, OpenAI API, Google Gemini, AWS Bedrock, LLM Classification, Entity Extraction, LoRA, QLoRA Fine-Tuning, vLLM, Ollama, MLflow, Hugging Face, Vector Embeddings, Semantic Search, Vector Databases (FAISS, pgvector), Knowledge Graph (Neo4j)
+              Agentic AI, Multi-Agent Systems, Supervisor Agent Pattern, LangGraph, LangChain, LlamaIndex, RAG,
+              Re-ranking, Guardrails, LLM Evaluation, Hallucination Control, Prompt Engineering, Structured Outputs,
+              Azure OpenAI, OpenAI API, Google Gemini, AWS Bedrock, LLM Classification, Entity Extraction, LoRA, QLoRA
+              Fine-Tuning, vLLM, Ollama, MLflow, Hugging Face, Vector Embeddings, Semantic Search, Vector Databases
+              (FAISS, pgvector), Knowledge Graph (Neo4j)
             </div>
           </div>
 
           <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
             <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Databases &amp; Cloud</div>
             <div class="md:col-span-8 text-sm text-muted leading-relaxed">
-              SQL, Azure SQL, PostgreSQL, AWS RDS, ClickHouse, Neo4j, Redis, AWS (S3, EKS, ECR, IAM, EC2, Bedrock), Azure (OpenAI, SQL Database, VM), GCP (BigQuery, Cloud Storage)
+              SQL, Azure SQL, PostgreSQL, AWS RDS, ClickHouse, Neo4j, Redis, AWS (S3, EKS, ECR, IAM, EC2, Bedrock),
+              Azure (OpenAI, SQL Database, VM), GCP (BigQuery, Cloud Storage)
             </div>
           </div>
 
           <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
             <div class="md:col-span-4 font-mono text-xs font-medium text-ink">DevOps &amp; Tools</div>
             <div class="md:col-span-8 text-sm text-muted leading-relaxed">
-              Docker, Kubernetes, Helm, Linux (Hetzner), Git, GitLab CI/CD, GitHub Actions, SonarQube, pytest, Sentry, GitHub Copilot, Cursor, Claude
+              Docker, Kubernetes, Helm, Linux (Hetzner), Git, GitLab CI/CD, GitHub Actions, SonarQube, pytest, Sentry,
+              GitHub Copilot, Cursor, Claude
             </div>
           </div>
 
           <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
             <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Languages, Backend &amp; UI</div>
             <div class="md:col-span-8 text-sm text-muted leading-relaxed">
-              Python, SQL, Shell Scripting, Django, FastAPI, REST APIs, Streamlit, Flet, Grafana, Geospatial Map Visualizations
+              Python, SQL, Shell Scripting, Django, FastAPI, REST APIs, Streamlit, Flet, Grafana, Geospatial Map
+              Visualizations
             </div>
           </div>
 
           <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
             <div class="md:col-span-4 font-mono text-xs font-medium text-accent">Working Knowledge (Data)</div>
             <div class="md:col-span-8 text-sm text-muted leading-relaxed">
-              Kafka, Spark Structured Streaming, dbt, Snowflake, Redshift, Dimensional Modeling, Great Expectations, Terraform, AWS Glue, EMR, Athena, Azure Data Factory, Hive, Hadoop, Scala
+              Kafka, Spark Structured Streaming, dbt, Snowflake, Redshift, Dimensional Modeling, Great Expectations,
+              Terraform, AWS Glue, EMR, Athena, Azure Data Factory, Hive, Hadoop, Scala
             </div>
           </div>
 
           <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
             <div class="md:col-span-4 font-mono text-xs font-medium text-accent">Working Knowledge (Gen AI)</div>
             <div class="md:col-span-8 text-sm text-muted leading-relaxed">
-              CrewAI, AutoGen, MCP, Function Calling, Hybrid Search, RAGAS, LangSmith, Langfuse, Pinecone, Qdrant, Weaviate, ChromaDB, PEFT
+              CrewAI, AutoGen, MCP, Function Calling, Hybrid Search, RAGAS, LangSmith, Langfuse, Pinecone, Qdrant,
+              Weaviate, ChromaDB, PEFT
             </div>
           </div>
 
           <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
             <div class="md:col-span-4 font-mono text-xs font-medium text-accent">Working Knowledge (Scraping)</div>
             <div class="md:col-span-8 text-sm text-muted leading-relaxed">
-              Puppeteer, Selenium Grid, undetected-chromedriver, Nodriver, mitmproxy, HAR Analysis, JavaScript Deobfuscation, Rate Limiting, Distributed Crawling
+              Puppeteer, Selenium Grid, undetected-chromedriver, Nodriver, mitmproxy, HAR Analysis, JavaScript
+              Deobfuscation, Rate Limiting, Distributed Crawling
             </div>
           </div>
         </div>
@@ -822,13 +974,16 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
-            <a href="mailto:rishabhvaibhav7@gmail.com" class="px-4 py-2.5 rounded-md bg-surface border border-hairline text-ink hover:border-accent transition">
+            <a href="mailto:rishabhvaibhav7@gmail.com"
+              class="px-4 py-2.5 rounded-md bg-surface border border-hairline text-ink hover:border-accent transition">
               rishabhvaibhav7@gmail.com
             </a>
-            <button onclick="copyEmail()" class="px-3.5 py-2.5 rounded-md border border-hairline text-muted hover:text-ink hover:border-accent transition no-print">
+            <button onclick="copyEmail()"
+              class="px-3.5 py-2.5 rounded-md border border-hairline text-muted hover:text-ink hover:border-accent transition no-print">
               Copy Email
             </button>
-            <a href="tel:+917061864929" class="px-4 py-2.5 rounded-md border border-hairline text-muted hover:text-ink hover:border-accent transition">
+            <a href="tel:+917061864929"
+              class="px-4 py-2.5 rounded-md border border-hairline text-muted hover:text-ink hover:border-accent transition">
               +91 7061864929
             </a>
           </div>
@@ -837,8 +992,10 @@
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-muted">
           <div>© 2026 Rishabh Vaibhav</div>
           <div class="flex items-center gap-5">
-            <a href="https://www.linkedin.com/in/rishabh-vaibhav" target="_blank" rel="noopener" class="hover:text-ink transition">linkedin.com/in/rishabh-vaibhav ↗</a>
-            <a href="https://github.com/rishabhvaibhav" target="_blank" rel="noopener" class="hover:text-ink transition">github.com/rishabhvaibhav ↗</a>
+            <a href="https://www.linkedin.com/in/rishabh-vaibhav" target="_blank" rel="noopener"
+              class="hover:text-ink transition">linkedin.com/in/rishabh-vaibhav ↗</a>
+            <a href="https://github.com/rishabhvaibhav" target="_blank" rel="noopener"
+              class="hover:text-ink transition">github.com/rishabhvaibhav ↗</a>
           </div>
         </div>
       </div>
@@ -846,7 +1003,8 @@
   </main>
 
   <!-- Subtle Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md bg-surface border border-accent text-xs font-mono text-ink pointer-events-none">
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md bg-surface border border-accent text-xs font-mono text-ink pointer-events-none">
     Email copied to clipboard
   </div>
 
@@ -868,7 +1026,7 @@
         toast.classList.add('show');
         clearTimeout(window.__t);
         window.__t = setTimeout(() => toast.classList.remove('show'), 2200);
-      } catch (e) {}
+      } catch (e) { }
       document.body.removeChild(ta);
     }
 
@@ -1481,4 +1639,5 @@
     window.addEventListener('load', buildDeck);
   </script>
 </body>
+
 </html>
