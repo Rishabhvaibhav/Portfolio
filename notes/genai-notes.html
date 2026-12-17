@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web Scraping & Data Acquisition — Animated Visual Study Guide</title>
+    <title>Gen AI & Agentic AI — Animated Visual Study Guide</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -49,6 +49,14 @@
                 radial-gradient(circle at 50% 85%, rgba(34, 211, 238, .05) 0%, transparent 50%);
         }
 
+        .glass {
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+        }
+
         .grad-text {
             background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
             -webkit-background-clip: text;
@@ -73,7 +81,7 @@
             background: #334155;
         }
 
-        /* Header */
+        /* ---------- Header ---------- */
         header.top {
             position: sticky;
             top: 0;
@@ -131,7 +139,7 @@
             border: 1px solid rgba(34, 211, 238, .25);
         }
 
-        /* Hero */
+        /* ---------- Hero ---------- */
         .hero {
             max-width: 1400px;
             margin: 0 auto;
@@ -203,7 +211,7 @@
             letter-spacing: .06em;
         }
 
-        /* Tabs */
+        /* ---------- Tabs ---------- */
         .tabs-wrap {
             max-width: 1400px;
             margin: 0 auto;
@@ -243,7 +251,7 @@
             box-shadow: 0 0 20px rgba(34, 211, 238, .12);
         }
 
-        /* Workspace */
+        /* ---------- Workspace ---------- */
         .workspace-wrap {
             max-width: 1400px;
             margin: 0 auto;
@@ -363,7 +371,7 @@
             border-left: 1px solid #334155;
         }
 
-        /* SVG Stage */
+        /* ---------- SVG Stage ---------- */
         .stage {
             position: relative;
             height: 600px;
@@ -437,7 +445,7 @@
             color: #64748b;
         }
 
-        /* Inspector */
+        /* ---------- Inspector ---------- */
         .inspector {
             border-left: 1px solid rgba(148, 163, 184, .12);
             background: rgba(2, 6, 16, .7);
@@ -576,7 +584,7 @@
             color: #67e8f9;
         }
 
-        /* SVG node/edge styles */
+        /* ---------- SVG node/edge styles ---------- */
         .fc-node {
             cursor: pointer;
             transition: opacity .25s ease;
@@ -609,7 +617,7 @@
             opacity: 1;
         }
 
-        /* Recap */
+        /* ---------- Recap ---------- */
         .recap-wrap {
             max-width: 1400px;
             margin: 0 auto;
@@ -803,45 +811,45 @@
 
   <header class="unified-nav">
     <div style="display:flex;align-items:center;gap:12px;">
-      <a href="index.html" class="unified-nav-btn">← Portfolio</a>
-      <span style="color:#ededed;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;">Web Scraping</span>
+      <a href="../index.html" class="unified-nav-btn">← Portfolio</a>
+      <span style="color:#ededed;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;">GenAI & Agents</span>
     </div>
     <nav style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
-      <a href="all-in-one-concept.html" class="">All-in-One</a> <a href="data-engineering.html" class="">Data Eng</a> <a href="genai-notes.html" class="">GenAI</a> <a href="web-scraping.html" class="active">Scraping</a> <a href="database-cloud.html" class="">DB & Cloud</a> <a href="devops-tools.html" class="">DevOps</a> <a href="languages-backend-ui.html" class="">Backend/UI</a>
+      <a href="all-in-one-concept.html" class="">All-in-One</a> <a href="data-engineering.html" class="">Data Eng</a> <a href="genai-notes.html" class="active">GenAI</a> <a href="web-scraping.html" class="">Scraping</a> <a href="database-cloud.html" class="">DB & Cloud</a> <a href="devops-tools.html" class="">DevOps</a> <a href="languages-backend-ui.html" class="">Backend/UI</a>
     </nav>
   </header>
 
 
     <div class="ambient-bg"></div>
 
-    <!-- Header -->
+    <!-- ================= HEADER ================= -->
     <header class="top">
         <div class="top-inner">
             <a class="brand" href="#top">
-                <div class="brand-mark">WS</div>
-                <span class="brand-text">Web Scraping & Acquisition · Animated Guide</span>
+                <div class="brand-mark">AI</div>
+                <span class="brand-text">Gen AI · Agentic AI Study Guide</span>
             </a>
-            <span class="top-badge">10 Animated Topics</span>
+            <span class="top-badge">15 Animated Topics</span>
         </div>
     </header>
 
-    <!-- Hero -->
+    <!-- ================= HERO ================= -->
     <section class="hero" id="top">
         <div class="hero-tag">Interview Preparation · Explained Like a Teacher</div>
-        <h1>Web Scraping &amp; Data Acquisition,<br><span class="grad-text">animated and explained.</span></h1>
+        <h1>Every Gen AI &amp; Agentic AI topic,<br><span class="grad-text">animated and explained.</span></h1>
         <p>
-            From simple HTTP requests to Playwright, Scrapy, anti-bot bypass, CAPTCHA solving, proxy rotation, and OCR.
-            <strong style="color:#e2e8f0;">Click any node</strong> to inspect the tech stack, read a plain-English
-            explanation,
-            and trace upstream/downstream data flow.
+            Each diagram below is a live flowchart. Glowing packets trace how data moves through the system.
+            <strong style="color:#e2e8f0;">Click any node</strong> to see its simple-English explanation, the exact tech
+            stack,
+            and its upstream/downstream lineage. Read it like a class — one topic at a time.
         </p>
         <div class="hero-stats">
             <div class="stat">
-                <div class="stat-num">10</div>
+                <div class="stat-num">15</div>
                 <div class="stat-lbl">Animated Diagrams</div>
             </div>
             <div class="stat">
-                <div class="stat-num">60+</div>
+                <div class="stat-num">90+</div>
                 <div class="stat-lbl">Clickable Nodes</div>
             </div>
             <div class="stat">
@@ -855,14 +863,16 @@
         </div>
     </section>
 
-    <!-- Tabs -->
+    <!-- ================= TABS ================= -->
     <div class="tabs-wrap">
         <div class="tabs" id="tabs"></div>
     </div>
 
-    <!-- Workspace -->
+    <!-- ================= WORKSPACE ================= -->
     <div class="workspace-wrap">
         <div class="workspace">
+
+            <!-- Stage -->
             <div class="stage-col">
                 <div class="stage-topbar">
                     <div style="min-width:0;">
@@ -936,154 +946,165 @@
 
                     <div class="legend">
                         <div class="legend-box">
-                            <span class="legend-item"><span class="dot" style="background:#22d3ee"></span>Target /
-                                HTTP</span>
-                            <span class="legend-item"><span class="dot" style="background:#a78bfa"></span>Parser /
-                                Browser</span>
-                            <span class="legend-item"><span class="dot" style="background:#34d399"></span>Storage /
-                                Output</span>
-                            <span class="legend-item"><span class="dot" style="background:#fbbf24"></span>Orchestrator /
-                                Anti-Bot</span>
+                            <span class="legend-item"><span class="dot" style="background:#22d3ee"></span>Input /
+                                Tool</span>
+                            <span class="legend-item"><span class="dot" style="background:#a78bfa"></span>AI /
+                                LLM</span>
+                            <span class="legend-item"><span class="dot" style="background:#34d399"></span>Storage</span>
+                            <span class="legend-item"><span class="dot"
+                                    style="background:#fbbf24"></span>Orchestrator</span>
                         </div>
                         <div class="hint">Drag to pan · Click a node to inspect</div>
                     </div>
                 </div>
             </div>
 
+            <!-- Inspector -->
             <aside class="inspector" id="inspector"></aside>
         </div>
     </div>
 
-    <!-- Recap -->
+    <!-- ================= RECAP ================= -->
     <section class="recap-wrap">
         <div class="recap-card">
             <h2>📋 Last-Minute <span class="grad-text">Recap</span></h2>
-            <p>One-line answers for every Web Scraping & Data Acquisition skill — perfect for the final 10 minutes
-                before your interview.</p>
+            <p>One-line answers for every topic — perfect for the final 10 minutes before your interview.</p>
             <table class="recap">
                 <thead>
                     <tr>
-                        <th>Skill</th>
+                        <th>Topic</th>
                         <th>One-line answer</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Web Scraping</td>
-                        <td>Extracting specific structured data from web pages.</td>
+                        <td>Agentic AI</td>
+                        <td>An LLM that can plan, call tools, observe results, and loop until a goal is met.</td>
                     </tr>
                     <tr>
-                        <td>Web Crawling</td>
-                        <td>Automatically discovering and navigating links across a website.</td>
+                        <td>Multi-Agent</td>
+                        <td>Several specialised agents collaborating, each with its own tools and prompt.</td>
                     </tr>
                     <tr>
-                        <td>Data Extraction</td>
-                        <td>Pulling structured fields (text, prices, links) from raw HTML/JSON.</td>
+                        <td>Supervisor pattern</td>
+                        <td>A central LLM that routes tasks to specialists and synthesises their results.</td>
                     </tr>
                     <tr>
-                        <td>Playwright</td>
-                        <td>Modern browser automation supporting Chromium, Firefox, WebKit with auto-waiting.</td>
-                    </tr>
-                    <tr>
-                        <td>Selenium</td>
-                        <td>Classic browser automation via WebDriver; slower but widely supported.</td>
-                    </tr>
-                    <tr>
-                        <td>Scrapy</td>
-                        <td>Fast asynchronous crawling framework with spiders, pipelines, and middlewares.</td>
-                    </tr>
-                    <tr>
-                        <td>BeautifulSoup</td>
-                        <td>Python HTML parser for navigating the DOM tree easily.</td>
-                    </tr>
-                    <tr>
-                        <td>Requests</td>
-                        <td>Synchronous HTTP library — simple, blocking calls.</td>
-                    </tr>
-                    <tr>
-                        <td>httpx</td>
-                        <td>Modern HTTP client with sync + async support and HTTP/2.</td>
-                    </tr>
-                    <tr>
-                        <td>lxml</td>
-                        <td>Fast C-based XML/HTML parser; supports XPath natively.</td>
-                    </tr>
-                    <tr>
-                        <td>XPath</td>
-                        <td>Query language for navigating XML/HTML nodes by path and predicates.</td>
-                    </tr>
-                    <tr>
-                        <td>CSS Selectors</td>
-                        <td>Patterns like <code>.price</code> or <code>div#main &gt; a</code> to select elements.</td>
-                    </tr>
-                    <tr>
-                        <td>asyncio</td>
-                        <td>Python event loop for concurrent I/O without threads.</td>
-                    </tr>
-                    <tr>
-                        <td>Crawl4AI</td>
-                        <td>LLM-friendly crawler that converts web pages into clean Markdown.</td>
-                    </tr>
-                    <tr>
-                        <td>Firecrawl</td>
-                        <td>Managed API that crawls, scrapes, and returns LLM-ready structured data.</td>
-                    </tr>
-                    <tr>
-                        <td>Apify</td>
-                        <td>Cloud platform of pre-built scrapers ("Actors") and proxy infrastructure.</td>
-                    </tr>
-                    <tr>
-                        <td>Appium</td>
-                        <td>Mobile automation framework for iOS/Android apps (like Selenium for mobile).</td>
-                    </tr>
-                    <tr>
-                        <td>BFS/DFS Crawling</td>
-                        <td>Breadth-first (level by level) vs depth-first (follow one branch deep) link traversal.</td>
-                    </tr>
-                    <tr>
-                        <td>Incremental Crawling</td>
-                        <td>Only re-crawl changed/new pages using hashes, ETags, or timestamps.</td>
-                    </tr>
-                    <tr>
-                        <td>API Reverse Engineering</td>
-                        <td>Inspecting network calls to find hidden JSON endpoints and call them directly.</td>
-                    </tr>
-                    <tr>
-                        <td>Anti-Bot Bypass</td>
-                        <td>Evading Cloudflare, Akamai, DataDome via stealth browsers, TLS spoofing, and proxies.</td>
-                    </tr>
-                    <tr>
-                        <td>CAPTCHA Solving</td>
-                        <td>Using human farms, ML models, or token replay to pass challenges.</td>
-                    </tr>
-                    <tr>
-                        <td>CAPTCHA Reverse Eng</td>
-                        <td>Extracting site keys and submitting tokens via the provider's JS API.</td>
-                    </tr>
-                    <tr>
-                        <td>Proxy Rotation</td>
-                        <td>Switching IPs per request to avoid rate limits and bans.</td>
-                    </tr>
-                    <tr>
-                        <td>Bright Data</td>
-                        <td>Enterprise proxy network with residential, datacenter, and scraping APIs.</td>
-                    </tr>
-                    <tr>
-                        <td>TLS Fingerprinting</td>
-                        <td>Matching browser JA3/JA4 TLS signatures using <code>curl_cffi</code>.</td>
-                    </tr>
-                    <tr>
-                        <td>Headless Browsers</td>
-                        <td>Chrome/Firefox running without a visible UI — fast but detectable unless stealth-patched.
+                        <td>LangGraph</td>
+                        <td>Graph-based orchestration for stateful agents: nodes, conditional edges, and checkpoints.
                         </td>
                     </tr>
                     <tr>
-                        <td>OCR (Tesseract)</td>
-                        <td>Open-source OCR engine converting images/scanned PDFs to text.</td>
+                        <td>LangChain</td>
+                        <td>Standard components (prompts, models, retrievers, tools) glued into chains.</td>
                     </tr>
                     <tr>
-                        <td>OCR (RapidOCR)</td>
-                        <td>Fast ONNX-based OCR alternative supporting many languages and layouts.</td>
+                        <td>LlamaIndex</td>
+                        <td>Data framework specialised for RAG: ingestion, indexing, and query engines.</td>
+                    </tr>
+                    <tr>
+                        <td>RAG</td>
+                        <td>Retrieve relevant chunks → add to prompt → generate a grounded answer.</td>
+                    </tr>
+                    <tr>
+                        <td>Re-ranking</td>
+                        <td>A cross-encoder re-scores retrieved chunks to keep only the truly relevant ones.</td>
+                    </tr>
+                    <tr>
+                        <td>Guardrails</td>
+                        <td>Checks at input, retrieval, and output to block injection, PII, and hallucinations.</td>
+                    </tr>
+                    <tr>
+                        <td>Hallucination control</td>
+                        <td>Grounded prompts, citation enforcement, self-consistency, and confidence thresholds.</td>
+                    </tr>
+                    <tr>
+                        <td>Prompt engineering</td>
+                        <td>Zero-shot, few-shot, chain-of-thought, ReAct, and role prompting.</td>
+                    </tr>
+                    <tr>
+                        <td>Structured outputs</td>
+                        <td>Force the model to fill a JSON schema so code can parse it reliably.</td>
+                    </tr>
+                    <tr>
+                        <td>Azure OpenAI</td>
+                        <td>OpenAI models inside Azure with private networking, RBAC, and compliance.</td>
+                    </tr>
+                    <tr>
+                        <td>OpenAI API</td>
+                        <td>Direct chat completions, function calling, JSON mode, and embeddings endpoints.</td>
+                    </tr>
+                    <tr>
+                        <td>Google Gemini</td>
+                        <td>Google's multimodal model family: text, image, audio, and video in one model.</td>
+                    </tr>
+                    <tr>
+                        <td>AWS Bedrock</td>
+                        <td>Managed multi-model API with built-in Knowledge Bases, guardrails, and agents.</td>
+                    </tr>
+                    <tr>
+                        <td>Classification</td>
+                        <td>Use the LLM to assign one label from a fixed set to a piece of text.</td>
+                    </tr>
+                    <tr>
+                        <td>Entity extraction</td>
+                        <td>Pull out names, dates, and organisations as structured spans.</td>
+                    </tr>
+                    <tr>
+                        <td>LoRA</td>
+                        <td>Fine-tune only small adapter matrices while freezing the base model.</td>
+                    </tr>
+                    <tr>
+                        <td>QLoRA</td>
+                        <td>LoRA + 4-bit quantised base, enabling fine-tuning on a single consumer GPU.</td>
+                    </tr>
+                    <tr>
+                        <td>vLLM</td>
+                        <td>High-throughput serving with continuous batching and PagedAttention.</td>
+                    </tr>
+                    <tr>
+                        <td>Ollama</td>
+                        <td>One-command local LLM runner for prototyping on a laptop.</td>
+                    </tr>
+                    <tr>
+                        <td>MLflow</td>
+                        <td>Experiment tracking, prompt versioning, and tracing for LLM apps.</td>
+                    </tr>
+                    <tr>
+                        <td>Hugging Face</td>
+                        <td>The hub for downloading and sharing models, datasets, and demos.</td>
+                    </tr>
+                    <tr>
+                        <td>Vector embeddings</td>
+                        <td>Numeric representations of meaning — similar texts have similar vectors.</td>
+                    </tr>
+                    <tr>
+                        <td>Semantic search</td>
+                        <td>Search by meaning using vector similarity instead of keyword matching.</td>
+                    </tr>
+                    <tr>
+                        <td>FAISS</td>
+                        <td>Meta's library for billion-scale similarity search (IVF, HNSW, PQ).</td>
+                    </tr>
+                    <tr>
+                        <td>pgvector</td>
+                        <td>Postgres extension adding vector storage and similarity search to a relational DB.</td>
+                    </tr>
+                    <tr>
+                        <td>Knowledge Graph</td>
+                        <td>Facts stored as nodes and edges — great for multi-hop reasoning.</td>
+                    </tr>
+                    <tr>
+                        <td>Neo4j</td>
+                        <td>The leading graph database, queried with Cypher.</td>
+                    </tr>
+                    <tr>
+                        <td>GraphRAG</td>
+                        <td>RAG over a knowledge graph — combines structured traversal with semantic retrieval.</td>
+                    </tr>
+                    <tr>
+                        <td>LLM evaluation</td>
+                        <td>Measure faithfulness, relevance, and correctness with RAGAS and LLM-as-judge.</td>
                     </tr>
                 </tbody>
             </table>
@@ -1091,9 +1112,10 @@
     </section>
 
     <footer class="foot">
-        Web Scraping &amp; Data Acquisition — Animated Study Guide · Click nodes, trace lineage, teach it back. 🎓
+        Gen AI &amp; Agentic AI — Animated Study Guide · Click nodes, trace lineage, teach it back. 🎓
     </footer>
 
+    <!-- ================= JAVASCRIPT ================= -->
     <script>
         /* ============================================================
            CATEGORY STYLES
@@ -1104,381 +1126,584 @@
             ingest: { stroke: '#22d3ee', fill: '#0b192c', dot: '#22d3ee', filter: 'url(#glow-cyan)', cls: 'ingest' },
             store: { stroke: '#34d399', fill: '#091f1d', dot: '#34d399', filter: 'url(#glow-green)', cls: 'store' },
         };
-        const CAT_LABEL = { ops: 'ORCHESTRATOR / DEFENSE', ai: 'PARSER / ENGINE', ingest: 'TARGET / HTTP', store: 'STORAGE / OUTPUT' };
+        const CAT_LABEL = { ops: 'ORCHESTRATOR', ai: 'AI / LLM', ingest: 'INPUT / TOOL', store: 'STORAGE' };
 
         /* ============================================================
-           ALL 10 DIAGRAMS
+           ALL 15 DIAGRAMS
            ============================================================ */
         const DIAGRAMS = {
 
-            /* 1. Scraping vs Crawling vs Extraction */
-            basics: {
-                tab: '1 · Scrape vs Crawl',
-                title: 'Scraping, Crawling & Extraction — The Basics',
-                badge: 'Discover → Fetch → Extract',
-                sub: 'Crawling discovers URLs, scraping fetches pages, extraction pulls structured fields. BFS/DFS and incremental crawling control the traversal.',
+            /* ---------- 1. AGENTIC LOOP ---------- */
+            agentic: {
+                tab: '1 · Agentic Loop',
+                title: 'Agentic AI — The Reasoning Loop',
+                badge: 'Plan → Act → Observe → Reflect',
+                sub: 'An agent is an LLM with tools, memory, and a loop. It keeps working until the goal is met.',
                 nodes: [
                     {
-                        id: 'seed', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Seed URLs', s: 'Starting points',
-                        d: 'The first URLs you give the crawler. Everything else is discovered from these.', tech: ['URL queue', 'Frontier']
+                        id: 'goal', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'User Goal', s: 'Plain-English objective',
+                        d: 'The user describes what they want in normal language. The goal is the anchor everything else points back to.', tech: ['Natural language', 'Goal state']
                     },
                     {
-                        id: 'crawl', x: 310, y: 160, w: 170, h: 64, cat: 'ai', t: 'Web Crawler', s: 'BFS / DFS traversal',
-                        d: 'Finds links on each page and decides what to visit next. BFS goes level-by-level; DFS goes deep down one branch.', tech: ['BFS', 'DFS', 'Link extractor']
+                        id: 'plan', x: 330, y: 160, w: 170, h: 68, cat: 'ai', t: 'Planner (LLM)', s: 'Break goal into steps',
+                        d: 'The LLM reads the goal and writes a short plan: first search, then calculate, then summarise. It decides the next action.', tech: ['LLM', 'Chain-of-Thought', 'ReAct']
                     },
                     {
-                        id: 'incr', x: 310, y: 440, w: 170, h: 64, cat: 'ai', t: 'Incremental Crawl', s: 'Only changed pages',
-                        d: 'Avoid re-fetching unchanged pages by comparing ETag, Last-Modified, or content hashes.', tech: ['ETag', 'Hash', 'Timestamp']
+                        id: 'mem', x: 330, y: 440, w: 160, h: 64, cat: 'store', t: 'Memory', s: 'Scratchpad + long-term',
+                        d: 'Short-term memory holds the current conversation. Long-term memory (usually a vector store) remembers facts across sessions.', tech: ['Conversation buffer', 'Vector store']
                     },
                     {
-                        id: 'fetch', x: 530, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Fetch Page', s: 'HTTP / Browser',
-                        d: 'Download the HTML, JSON, or render it in a headless browser for JS-heavy sites.', tech: ['httpx', 'Playwright']
+                        id: 'tool', x: 570, y: 440, w: 160, h: 64, cat: 'ingest', t: 'Tool Call', s: 'API / DB / search',
+                        d: 'The agent calls an external function — a weather API, a database query, a calculator. This is how it touches the real world.', tech: ['Function calling', 'APIs', 'Code interpreter']
                     },
                     {
-                        id: 'extract', x: 730, y: 300, w: 170, h: 64, cat: 'ai', t: 'Data Extraction', s: 'DOM → fields',
-                        d: 'Parse HTML using CSS selectors or XPath to pull out titles, prices, links, and text.', tech: ['BeautifulSoup', 'lxml', 'XPath']
+                        id: 'obs', x: 570, y: 160, w: 160, h: 64, cat: 'ingest', t: 'Observation', s: 'Tool result returns',
+                        d: 'The tool sends back a result. The agent reads it and adds it to memory before deciding what to do next.', tech: ['Tool output', 'State update']
                     },
                     {
-                        id: 'out', x: 940, y: 300, w: 150, h: 60, cat: 'store', t: 'Structured Output', s: 'JSON / DB',
-                        d: 'Clean records are written to JSON, CSV, Parquet, or a database.', tech: ['JSON', 'CSV', 'Parquet']
+                        id: 'reflect', x: 790, y: 300, w: 170, h: 68, cat: 'ai', t: 'Reflect / Check', s: 'Is the goal met?',
+                        d: 'The LLM checks its work. If the goal is met, it finishes. If not, it loops back to the planner with the new information.', tech: ['Self-critique', 'Stopping condition']
+                    },
+                    {
+                        id: 'answer', x: 980, y: 300, w: 150, h: 64, cat: 'ops', t: 'Final Answer', s: 'Delivered to user',
+                        d: 'The agent returns a grounded answer, often with citations to the tool outputs it used.', tech: ['Response', 'Citations']
                     },
                 ],
-                edges: [['seed', 'crawl'], ['crawl', 'incr'], ['crawl', 'fetch'], ['incr', 'fetch'], ['fetch', 'extract'], ['extract', 'out']]
+                edges: [['goal', 'plan'], ['plan', 'mem'], ['mem', 'tool'], ['tool', 'obs'], ['obs', 'reflect'], ['reflect', 'plan'], ['reflect', 'answer']]
             },
 
-            /* 2. HTTP & Parsing Stack */
-            httpstack: {
-                tab: '2 · HTTP + Parsing',
-                title: 'HTTP Clients & HTML Parsing Stack',
-                badge: 'Requests · httpx · asyncio → BS4 / lxml',
-                sub: 'Fetch raw HTML with Requests or async httpx, then parse it with BeautifulSoup, lxml, XPath, or CSS selectors.',
+            /* ---------- 2. SUPERVISOR ---------- */
+            supervisor: {
+                tab: '2 · Supervisor',
+                title: 'Supervisor Agent Pattern',
+                badge: 'Manager + Specialists',
+                sub: 'A central LLM routes each task to the right specialist and stitches the results together.',
                 nodes: [
                     {
-                        id: 'url', x: 110, y: 300, w: 140, h: 60, cat: 'ingest', t: 'Target URL', s: 'Page to fetch',
-                        d: 'The URL you want to download.', tech: ['http(s)']
+                        id: 'user', x: 110, y: 300, w: 150, h: 64, cat: 'ops', t: 'User Request', s: 'Incoming question',
+                        d: 'The user asks something that needs more than one skill — for example, research this and write a report.', tech: ['Chat', 'API request']
                     },
                     {
-                        id: 'req', x: 290, y: 180, w: 160, h: 64, cat: 'ingest', t: 'Requests', s: 'Sync · simple',
-                        d: 'Simple blocking HTTP client. Great for small scripts and sequential scraping.', tech: ['requests.get', 'Session']
+                        id: 'sup', x: 340, y: 300, w: 180, h: 72, cat: 'ai', t: 'Supervisor Agent', s: 'Route + synthesise',
+                        d: 'The supervisor does not do the work itself. It reads the request, decides which specialist should handle it, and later combines their outputs.', tech: ['LLM router', 'LangGraph', 'State machine']
                     },
                     {
-                        id: 'httpx', x: 290, y: 420, w: 160, h: 64, cat: 'ingest', t: 'httpx + asyncio', s: 'Async · HTTP/2',
-                        d: 'Async client for high concurrency. Fetch hundreds of pages in parallel with asyncio.gather.', tech: ['httpx.AsyncClient', 'asyncio']
+                        id: 'res', x: 620, y: 130, w: 165, h: 64, cat: 'ingest', t: 'Researcher Agent', s: 'Web + docs',
+                        d: 'Specialist for search and retrieval. It has its own tools and a focused prompt.', tech: ['Search tool', 'RAG', 'Citations']
                     },
                     {
-                        id: 'html', x: 500, y: 300, w: 150, h: 64, cat: 'store', t: 'Raw HTML', s: 'Response body',
-                        d: 'The downloaded HTML or JSON payload.', tech: ['HTML', 'JSON']
+                        id: 'code', x: 620, y: 250, w: 165, h: 64, cat: 'ingest', t: 'Coder Agent', s: 'Write + run code',
+                        d: 'Specialist for writing and executing code. It can call a sandbox or interpreter.', tech: ['Code interpreter', 'Sandbox']
                     },
                     {
-                        id: 'bs4', x: 700, y: 160, w: 170, h: 64, cat: 'ai', t: 'BeautifulSoup', s: 'DOM navigation',
-                        d: 'Easy Pythonic tree navigation: find(), find_all(), .select(). Wraps lxml or html.parser.', tech: ['bs4', 'html.parser']
+                        id: 'analyst', x: 620, y: 370, w: 165, h: 64, cat: 'ingest', t: 'Analyst Agent', s: 'Data + charts',
+                        d: 'Specialist for querying databases and producing analysis.', tech: ['SQL tool', 'Dataframes']
                     },
                     {
-                        id: 'lxml', x: 700, y: 320, w: 170, h: 64, cat: 'ai', t: 'lxml + XPath', s: 'Fast C parser',
-                        d: 'Very fast C parser with native XPath support for complex queries.', tech: ['lxml', 'XPath']
+                        id: 'reviewer', x: 620, y: 490, w: 165, h: 64, cat: 'ingest', t: 'Reviewer Agent', s: 'Check + critique',
+                        d: 'Reads the draft and flags errors. The supervisor can send work back for revision.', tech: ['Critique prompt', 'Rubric']
                     },
                     {
-                        id: 'css', x: 700, y: 480, w: 170, h: 64, cat: 'ai', t: 'CSS Selectors', s: 'div.price > span',
-                        d: 'Short selector syntax supported by bs4, lxml, and Playwright.', tech: ['select()', 'querySelector']
+                        id: 'mem', x: 340, y: 500, w: 165, h: 64, cat: 'store', t: 'Shared Memory', s: 'State across agents',
+                        d: 'A shared store so every specialist sees the same context and the supervisor can track progress.', tech: ['State dict', 'Vector store']
                     },
                     {
-                        id: 'data', x: 940, y: 300, w: 150, h: 60, cat: 'store', t: 'Extracted Data', s: 'Dict / rows',
-                        d: 'Parsed fields ready for validation and storage.', tech: ['Python dict', 'List']
+                        id: 'final', x: 880, y: 300, w: 160, h: 64, cat: 'ops', t: 'Final Answer', s: 'Synthesised result',
+                        d: 'The supervisor merges the outputs of the specialists into one coherent answer for the user.', tech: ['Synthesis prompt']
                     },
                 ],
-                edges: [['url', 'req'], ['url', 'httpx'], ['req', 'html'], ['httpx', 'html'], ['html', 'bs4'], ['html', 'lxml'], ['html', 'css'], ['bs4', 'data'], ['lxml', 'data'], ['css', 'data']]
+                edges: [['user', 'sup'], ['sup', 'res'], ['res', 'sup'], ['sup', 'code'], ['code', 'sup'], ['sup', 'analyst'], ['analyst', 'sup'], ['sup', 'reviewer'], ['sup', 'final'], ['sup', 'mem']]
             },
 
-            /* 3. Browser Automation */
-            browsers: {
-                tab: '3 · Browsers',
-                title: 'Browser Automation — Playwright, Selenium, Appium',
-                badge: 'Headless · JS-rendered · Mobile',
-                sub: 'When a site relies on JavaScript, you need a real browser. Playwright is fast and modern; Selenium is the classic; Appium handles mobile apps.',
+            /* ---------- 3. LANGGRAPH ---------- */
+            langgraph: {
+                tab: '3 · LangGraph',
+                title: 'LangGraph — Stateful Agent Graph',
+                badge: 'Nodes + Conditional Edges',
+                sub: 'A flowchart the LLM walks through. State travels between nodes; conditional edges decide the next step.',
                 nodes: [
                     {
-                        id: 'task', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'Scraping Task', s: 'JS-heavy site',
-                        d: 'A site where the data only appears after JavaScript runs, or requires clicks/scrolling.', tech: ['SPA', 'React', 'Infinite scroll']
+                        id: 'start', x: 110, y: 300, w: 110, h: 56, cat: 'ops', t: 'START', s: 'Entry point',
+                        d: 'Where the graph begins. The initial state is created here.', tech: ['State init']
                     },
                     {
-                        id: 'pw', x: 340, y: 160, w: 180, h: 66, cat: 'ai', t: 'Playwright', s: 'Chromium · Firefox · WebKit',
-                        d: 'Modern automation with auto-waiting, network interception, and fast parallel contexts.', tech: ['Chromium', 'Firefox', 'WebKit', 'Auto-wait']
+                        id: 'router', x: 300, y: 300, w: 165, h: 68, cat: 'ai', t: 'Router Node', s: 'Conditional edge',
+                        d: 'Reads the state and decides which branch to take — retrieve, call a tool, or go straight to the LLM.', tech: ['Conditional edge', 'LLM routing']
                     },
                     {
-                        id: 'sel', x: 340, y: 320, w: 180, h: 66, cat: 'ai', t: 'Selenium', s: 'WebDriver classic',
-                        d: 'Long-standing standard. Works with every major browser via WebDriver protocol.', tech: ['WebDriver', 'ChromeDriver']
+                        id: 'ret', x: 540, y: 130, w: 160, h: 64, cat: 'ingest', t: 'Retriever Node', s: 'Search vector DB',
+                        d: 'Pulls relevant documents and writes them into the shared state.', tech: ['Vector search', 'RAG']
                     },
                     {
-                        id: 'app', x: 340, y: 480, w: 180, h: 66, cat: 'ai', t: 'Appium', s: 'Mobile iOS / Android',
-                        d: 'Automates native and hybrid mobile apps using WebDriver-based protocol.', tech: ['iOS', 'Android', 'XCUITest', 'UiAutomator']
+                        id: 'tool', x: 540, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Tool Node', s: 'External API',
+                        d: 'Runs a tool and stores the result in state for the next node.', tech: ['Function call']
                     },
                     {
-                        id: 'headless', x: 600, y: 160, w: 170, h: 64, cat: 'ops', t: 'Headless Mode', s: 'No visible UI',
-                        d: 'Browser runs in the background without a window. Faster, but easier to detect unless stealth-patched.', tech: ['--headless', 'Chromium']
+                        id: 'llm', x: 540, y: 470, w: 160, h: 64, cat: 'ai', t: 'LLM Node', s: 'Generate draft',
+                        d: 'Calls the model with the current state as context.', tech: ['Chat model']
                     },
                     {
-                        id: 'render', x: 600, y: 360, w: 170, h: 64, cat: 'ingest', t: 'Rendered DOM', s: 'JS executed',
-                        d: 'The fully rendered HTML after JavaScript has loaded dynamic content.', tech: ['DOM', 'Network']
+                        id: 'grade', x: 790, y: 300, w: 165, h: 68, cat: 'ai', t: 'Grader Node', s: 'Enough info?',
+                        d: 'Checks if the draft answers the question using the retrieved evidence. If not, it loops back to the router.', tech: ['Self-check', 'Rubric']
                     },
                     {
-                        id: 'extract', x: 850, y: 260, w: 160, h: 64, cat: 'store', t: 'Extract & Store', s: 'Selectors / JSON',
-                        d: 'Pull data from the rendered DOM using CSS or XPath, then store it.', tech: ['CSS', 'XPath', 'JSON']
+                        id: 'end', x: 990, y: 300, w: 110, h: 56, cat: 'ops', t: 'END', s: 'Return answer',
+                        d: 'The graph finishes and returns the final state.', tech: ['Output']
+                    },
+                    {
+                        id: 'cp', x: 790, y: 510, w: 170, h: 64, cat: 'store', t: 'Checkpointer', s: 'Persist state',
+                        d: 'Saves the state at every step so you can pause, resume, or time-travel for debugging and human-in-the-loop.', tech: ['Postgres saver', 'Memory saver']
                     },
                 ],
-                edges: [['task', 'pw'], ['task', 'sel'], ['task', 'app'], ['pw', 'headless'], ['sel', 'headless'], ['headless', 'render'], ['render', 'extract'], ['app', 'extract']]
+                edges: [['start', 'router'], ['router', 'ret'], ['router', 'tool'], ['router', 'llm'], ['ret', 'grade'], ['tool', 'grade'], ['llm', 'grade'], ['grade', 'router', -130], ['grade', 'end'], ['grade', 'cp']]
             },
 
-            /* 4. Scrapy & AI Scrapers */
-            aiscrapers: {
-                tab: '4 · Scrapy + AI Scrapers',
-                title: 'Scrapy, Crawl4AI, Firecrawl & Apify',
-                badge: 'Frameworks & Managed APIs',
-                sub: 'Scrapy is the fast async framework. Crawl4AI and Firecrawl turn pages into LLM-ready Markdown; Apify offers pre-built cloud actors.',
+            /* ---------- 4. RAG ---------- */
+            rag: {
+                tab: '4 · RAG + Rerank',
+                title: 'RAG Pipeline with Re-ranking',
+                badge: 'Retrieve → Rerank → Generate',
+                sub: 'Give the LLM an open-book exam: fetch relevant chunks, rerank them, then answer from the evidence.',
                 nodes: [
                     {
-                        id: 'sites', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Target Sites', s: 'Many URLs',
-                        d: 'Large sets of URLs or whole domains to scrape at scale.', tech: ['Domains', 'Sitemaps']
+                        id: 'q', x: 110, y: 130, w: 150, h: 60, cat: 'ops', t: 'User Query', s: 'Question arrives',
+                        d: 'The user asks something the model was not trained on — internal docs, fresh data, or private knowledge.', tech: ['Chat input']
                     },
                     {
-                        id: 'scrapy', x: 340, y: 150, w: 180, h: 66, cat: 'ai', t: 'Scrapy', s: 'Async spiders + pipelines',
-                        d: 'High-performance framework with spiders, middlewares, item pipelines, and concurrency built in.', tech: ['Spiders', 'Middlewares', 'Pipelines']
+                        id: 'emb', x: 320, y: 130, w: 160, h: 60, cat: 'ai', t: 'Embed Query', s: 'Text → vector',
+                        d: 'The query is converted into a vector (a list of numbers) that captures its meaning.', tech: ['Embedding model']
                     },
                     {
-                        id: 'crawl4ai', x: 340, y: 320, w: 180, h: 66, cat: 'ai', t: 'Crawl4AI', s: 'LLM-friendly Markdown',
-                        d: 'Crawls and converts pages into clean Markdown ready for RAG and LLMs.', tech: ['Markdown', 'LLM extraction']
+                        id: 'vdb', x: 540, y: 130, w: 180, h: 64, cat: 'store', t: 'Vector DB', s: 'FAISS / pgvector',
+                        d: 'Stores document vectors. Finds the chunks whose vectors are closest to the query vector.', tech: ['FAISS', 'pgvector', 'HNSW']
                     },
                     {
-                        id: 'firecrawl', x: 340, y: 490, w: 180, h: 66, cat: 'ai', t: 'Firecrawl', s: 'Managed crawl API',
-                        d: 'Cloud API that crawls, renders JS, and returns structured or Markdown content.', tech: ['Crawl API', 'Scrape API']
+                        id: 'topk', x: 540, y: 320, w: 170, h: 64, cat: 'store', t: 'Top-K Chunks', s: 'e.g. 20 candidates',
+                        d: 'Fast vector search returns a generous list of possibly relevant chunks.', tech: ['Cosine similarity', 'Top-K']
                     },
                     {
-                        id: 'apify', x: 600, y: 180, w: 170, h: 64, cat: 'store', t: 'Apify Actors', s: 'Pre-built scrapers',
-                        d: 'Marketplace of ready-made scrapers with built-in proxies and schedulers.', tech: ['Actors', 'Proxy', 'Scheduler']
+                        id: 'rerank', x: 320, y: 320, w: 180, h: 68, cat: 'ai', t: 'Reranker', s: 'Keep best 3–5',
+                        d: 'A slower but smarter cross-encoder reads the query and each chunk together and scores true relevance. This dramatically improves precision.', tech: ['Cross-encoder', 'Cohere Rerank', 'BGE reranker']
                     },
                     {
-                        id: 'proxy', x: 600, y: 380, w: 170, h: 64, cat: 'ops', t: 'Residential Proxy', s: 'Anti-ban layer',
-                        d: 'Managed proxy pools for the frameworks and APIs above.', tech: ['Bright Data', 'Smart proxy']
+                        id: 'prompt', x: 320, y: 500, w: 170, h: 64, cat: 'ops', t: 'Prompt Builder', s: 'Context + question',
+                        d: 'The best chunks are pasted into the prompt as context, with instructions to answer only from them.', tech: ['Template', 'Citations']
                     },
                     {
-                        id: 'out', x: 850, y: 280, w: 160, h: 64, cat: 'store', t: 'Clean Output', s: 'JSON / Markdown',
-                        d: 'Final structured records or LLM-ready text passed to downstream systems.', tech: ['JSON', 'Markdown', 'S3']
+                        id: 'llm', x: 600, y: 500, w: 160, h: 64, cat: 'ai', t: 'LLM', s: 'Grounded answer',
+                        d: 'The model reads the context and writes an answer that cites the evidence.', tech: ['GPT-4o', 'Claude', 'Gemini']
+                    },
+                    {
+                        id: 'ans', x: 850, y: 320, w: 160, h: 64, cat: 'ops', t: 'Answer + Citations', s: 'To the user',
+                        d: 'The final response includes links or quotes back to the source chunks.', tech: ['Grounded output']
                     },
                 ],
-                edges: [['sites', 'scrapy'], ['sites', 'crawl4ai'], ['sites', 'firecrawl'], ['scrapy', 'apify'], ['crawl4ai', 'proxy'], ['firecrawl', 'proxy'], ['apify', 'out'], ['proxy', 'out']]
+                edges: [['q', 'emb'], ['emb', 'vdb'], ['vdb', 'topk'], ['topk', 'rerank'], ['rerank', 'prompt'], ['prompt', 'llm'], ['llm', 'ans']]
             },
 
-            /* 5. API Reverse Engineering */
-            apireverse: {
-                tab: '5 · API Reverse Eng',
-                title: 'API Reverse Engineering',
-                badge: 'Find the hidden JSON endpoint',
-                sub: 'Instead of parsing ugly HTML, inspect network calls and call the backend API directly for clean JSON.',
+            /* ---------- 5. GUARDRAILS ---------- */
+            guardrails: {
+                tab: '5 · Guardrails',
+                title: 'Guardrails & Hallucination Control',
+                badge: '3 Checkpoints',
+                sub: 'Safety rails at input, retrieval, and output. Catch bad inputs early, bad evidence in the middle, and bad answers at the end.',
                 nodes: [
                     {
-                        id: 'page', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Web Page', s: 'Loads data via XHR',
-                        d: 'The visible page fetches its data from a hidden backend API.', tech: ['SPA', 'Fetch/XHR']
+                        id: 'in', x: 110, y: 300, w: 140, h: 60, cat: 'ops', t: 'User Input', s: 'Raw request',
+                        d: 'Anything the user sends — text, files, or tool arguments.', tech: ['Chat input']
                     },
                     {
-                        id: 'devtools', x: 310, y: 300, w: 170, h: 64, cat: 'ops', t: 'DevTools Network', s: 'Inspect requests',
-                        d: 'Open the browser Network tab, filter XHR/Fetch, and watch the calls the page makes.', tech: ['Chrome DevTools', 'mitmproxy']
+                        id: 'inrail', x: 290, y: 300, w: 170, h: 68, cat: 'ai', t: 'Input Rail', s: 'Injection · PII · toxicity',
+                        d: 'Checks the input for prompt injection (ignore previous instructions), leaked PII, and toxic language before it reaches the model.', tech: ['Injection filter', 'PII redaction', 'Moderation']
                     },
                     {
-                        id: 'endpoint', x: 510, y: 300, w: 180, h: 64, cat: 'ingest', t: 'JSON Endpoint', s: '/api/v1/items?page=1',
-                        d: 'The backend URL that returns clean JSON, often with pagination parameters.', tech: ['REST', 'GraphQL']
+                        id: 'ret', x: 510, y: 160, w: 160, h: 64, cat: 'ingest', t: 'Retrieval Rail', s: 'Relevance threshold',
+                        d: 'Drops retrieved chunks that are below a similarity score, so the model is not fed irrelevant evidence.', tech: ['Score threshold', 'Source trust']
                     },
                     {
-                        id: 'params', x: 730, y: 300, w: 170, h: 64, cat: 'ai', t: 'Auth & Params', s: 'Headers · tokens',
-                        d: 'Copy required headers, cookies, API keys, or reverse-engineer the signature.', tech: ['Headers', 'Bearer token', 'Signature']
+                        id: 'llm', x: 510, y: 440, w: 160, h: 64, cat: 'ai', t: 'LLM Generation', s: 'Draft answer',
+                        d: 'The model writes an answer using only the vetted context.', tech: ['Grounded prompt']
                     },
                     {
-                        id: 'direct', x: 940, y: 300, w: 150, h: 60, cat: 'store', t: 'Direct Request', s: 'Clean JSON',
-                        d: 'Call the endpoint directly with httpx or requests — faster and far more stable than DOM scraping.', tech: ['httpx', 'requests']
+                        id: 'outrail', x: 740, y: 300, w: 180, h: 68, cat: 'ai', t: 'Output Rail', s: 'Hallucination + policy',
+                        d: 'Checks whether every claim is supported by the retrieved context, and whether the answer follows policy and format rules.', tech: ['Faithfulness check', 'Policy filter', 'Schema check']
+                    },
+                    {
+                        id: 'ans', x: 960, y: 300, w: 130, h: 60, cat: 'ops', t: 'Safe Answer', s: 'Delivered',
+                        d: 'The answer passes all rails and is shown to the user.', tech: ['Response']
+                    },
+                    {
+                        id: 'block', x: 740, y: 510, w: 170, h: 64, cat: 'ops', t: 'Safe Refusal', s: 'Abstain or clarify',
+                        d: 'If any rail trips, the system declines or asks for clarification instead of guessing.', tech: ['Abstain', 'Clarify']
                     },
                 ],
-                edges: [['page', 'devtools'], ['devtools', 'endpoint'], ['endpoint', 'params'], ['params', 'direct']]
+                edges: [['in', 'inrail'], ['inrail', 'ret'], ['ret', 'llm'], ['llm', 'outrail'], ['outrail', 'ans'], ['outrail', 'block'], ['inrail', 'block']]
             },
 
-            /* 6. Anti-Bot Bypass */
-            antibot: {
-                tab: '6 · Anti-Bot Bypass',
-                title: 'Anti-Bot Detection Bypass',
-                badge: 'Cloudflare · Akamai · DataDome',
-                sub: 'Defeat WAFs with stealth browsers, TLS fingerprint spoofing (curl_cffi), realistic headers, and residential proxies.',
+            /* ---------- 6. PROMPTING ---------- */
+            prompt: {
+                tab: '6 · Prompting',
+                title: 'Prompt Engineering & Structured Outputs',
+                badge: 'Instructions → JSON',
+                sub: 'Clear instructions plus a schema. The model fills a form instead of writing free text.',
                 nodes: [
                     {
-                        id: 'req', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Scraper Request', s: 'Browser or HTTP',
-                        d: 'The request arriving at the target website. Bots look different from real browsers.', tech: ['httpx', 'Playwright']
+                        id: 'sys', x: 130, y: 120, w: 170, h: 64, cat: 'ops', t: 'System Prompt', s: 'Role + rules',
+                        d: 'Sets who the model is, what it must do, and what it must never do. This is the most important part of the prompt.', tech: ['Role', 'Constraints']
                     },
                     {
-                        id: 'waf', x: 320, y: 300, w: 180, h: 66, cat: 'ops', t: 'WAF / Bot Manager', s: 'Cloudflare · Akamai · DataDome',
-                        d: 'Inspects TLS fingerprint, IP reputation, headers, and JS behaviour to challenge or block bots.', tech: ['Cloudflare', 'Akamai', 'DataDome']
+                        id: 'few', x: 130, y: 300, w: 170, h: 64, cat: 'ops', t: 'Few-shot Examples', s: '2–3 input→output pairs',
+                        d: 'Showing examples is often more effective than explaining rules. The model copies the pattern.', tech: ['Examples', 'Pattern']
                     },
                     {
-                        id: 'tls', x: 570, y: 140, w: 170, h: 64, cat: 'ai', t: 'TLS Fingerprint', s: 'curl_cffi impersonate',
-                        d: 'curl_cffi mimics real Chrome/Firefox JA3/JA4 TLS signatures so requests look like a real browser.', tech: ['curl_cffi', 'JA3/JA4']
+                        id: 'user', x: 130, y: 480, w: 170, h: 64, cat: 'ops', t: 'User Question', s: 'The real request',
+                        d: 'The actual input to be processed.', tech: ['User message']
                     },
                     {
-                        id: 'stealth', x: 570, y: 300, w: 170, h: 64, cat: 'ai', t: 'Stealth Browser', s: 'Patch automation flags',
-                        d: 'Hide navigator.webdriver, fake plugins, and use real Chrome profiles to pass JS challenges.', tech: ['Playwright stealth', 'Nodriver']
+                        id: 'asm', x: 360, y: 300, w: 170, h: 68, cat: 'ai', t: 'Prompt Assembly', s: 'Combine all parts',
+                        d: 'Merges system prompt, examples, and user question into one message list.', tech: ['Chat template']
                     },
                     {
-                        id: 'proxy', x: 570, y: 460, w: 170, h: 64, cat: 'ops', t: 'Residential Proxy', s: 'Clean IP reputation',
-                        d: 'Rotate through residential IPs (Bright Data) so the WAF does not see one IP hammering it.', tech: ['Bright Data', 'IP classifier']
+                        id: 'llm', x: 580, y: 300, w: 160, h: 64, cat: 'ai', t: 'LLM', s: 'Generate',
+                        d: 'The model produces a response. With schema guidance it fills a JSON object instead of free text.', tech: ['GPT-4o', 'JSON mode', 'Function calling']
                     },
                     {
-                        id: 'pass', x: 830, y: 300, w: 160, h: 64, cat: 'store', t: 'Page Access', s: '200 OK · Data',
-                        d: 'Once the challenge is passed, the real page or API response is returned.', tech: ['Cookies', 'cf_clearance']
+                        id: 'schema', x: 580, y: 120, w: 170, h: 64, cat: 'store', t: 'JSON Schema', s: 'Field definitions',
+                        d: 'Describes exactly which fields, types, and enums are allowed. The model must match this shape.', tech: ['JSON Schema', 'Pydantic']
+                    },
+                    {
+                        id: 'val', x: 810, y: 300, w: 170, h: 68, cat: 'ai', t: 'Validation', s: 'Parse + check types',
+                        d: 'The returned JSON is parsed and validated. If it fails, the error is sent back to the model to retry.', tech: ['Pydantic', 'Retry loop']
+                    },
+                    {
+                        id: 'app', x: 1000, y: 300, w: 140, h: 64, cat: 'ops', t: 'App / API', s: 'Consume result',
+                        d: 'The validated object is used by your code — no fragile regex, no parsing errors.', tech: ['Typed object']
                     },
                 ],
-                edges: [['req', 'waf'], ['waf', 'tls'], ['waf', 'stealth'], ['waf', 'proxy'], ['tls', 'pass'], ['stealth', 'pass'], ['proxy', 'pass']]
+                edges: [['sys', 'asm'], ['few', 'asm'], ['user', 'asm'], ['schema', 'llm'], ['asm', 'llm'], ['llm', 'val'], ['val', 'app'], ['val', 'llm']]
             },
 
-            /* 7. CAPTCHA Solving */
-            captcha: {
-                tab: '7 · CAPTCHA',
-                title: 'CAPTCHA Solving & Reverse Engineering',
-                badge: 'Token replay · Solving APIs · ML',
-                sub: 'Understand how challenges work and how to pass them with human farms, solving APIs, or token replay.',
+            /* ---------- 7. CLASSIFY + NER ---------- */
+            classify: {
+                tab: '7 · Classify + NER',
+                title: 'LLM Classification & Entity Extraction',
+                badge: 'Label + Extract',
+                sub: 'Use the LLM as a smart labeler: put text into buckets, or pull out names, dates, and organisations.',
                 nodes: [
                     {
-                        id: 'page', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Protected Page', s: 'Shows CAPTCHA',
-                        d: 'The site presents a CAPTCHA challenge when it suspects bot traffic.', tech: ['reCAPTCHA', 'hCaptcha', 'Turnstile']
+                        id: 'text', x: 130, y: 300, w: 170, h: 64, cat: 'ingest', t: 'Raw Text', s: 'Ticket / email / doc',
+                        d: 'Any unstructured text — a support ticket, a contract, a news article.', tech: ['Text input']
                     },
                     {
-                        id: 'analyze', x: 310, y: 300, w: 170, h: 64, cat: 'ai', t: 'Reverse Engineer', s: 'Find sitekey + API',
-                        d: 'Inspect the page JS to find the sitekey, callback function, and token submission endpoint.', tech: ['DevTools', 'JS analysis']
+                        id: 'llm', x: 370, y: 300, w: 180, h: 68, cat: 'ai', t: 'LLM + Schema', s: 'Classify or extract',
+                        d: 'The prompt asks for either a single label or a list of entities. A JSON schema keeps the output parseable.', tech: ['Structured output', 'Few-shot']
                     },
                     {
-                        id: 'solve', x: 530, y: 160, w: 170, h: 64, cat: 'ai', t: 'Solving API', s: '2Captcha · Anti-Captcha',
-                        d: 'Send the sitekey and URL to a human/ML solving service; it returns a valid token.', tech: ['2Captcha', 'CapSolver']
+                        id: 'labels', x: 650, y: 150, w: 170, h: 64, cat: 'store', t: 'Classification', s: 'One label per text',
+                        d: 'The model picks from a fixed set of categories: billing, technical, refund, and so on.', tech: ['Enum labels']
                     },
                     {
-                        id: 'ml', x: 530, y: 440, w: 170, h: 64, cat: 'ai', t: 'Local ML Model', s: 'Image / audio solver',
-                        d: 'For image challenges, an OCR or CNN model predicts the answer locally.', tech: ['CNN', 'Audio transcription']
+                        id: 'ents', x: 650, y: 450, w: 170, h: 64, cat: 'store', t: 'Entity Spans', s: 'PERSON · ORG · DATE',
+                        d: 'The model returns the exact text spans and their types, like highlighting with coloured pens.', tech: ['NER', 'Span offsets']
                     },
                     {
-                        id: 'token', x: 760, y: 300, w: 170, h: 64, cat: 'store', t: 'Submit Token', s: 'Callback / hidden field',
-                        d: 'Inject the solved token into the page’s callback or hidden form field and submit.', tech: ['g-recaptcha-response', 'Callback']
-                    },
-                    {
-                        id: 'cookie', x: 960, y: 300, w: 140, h: 60, cat: 'store', t: 'Session Cookie', s: 'Passed challenge',
-                        d: 'The site sets a session cookie; subsequent requests are allowed.', tech: ['Cookie jar']
+                        id: 'out', x: 910, y: 300, w: 150, h: 64, cat: 'ops', t: 'Structured Output', s: 'JSON to downstream',
+                        d: 'The parsed result flows into a database, a router, or another agent.', tech: ['JSON', 'DB insert']
                     },
                 ],
-                edges: [['page', 'analyze'], ['analyze', 'solve'], ['analyze', 'ml'], ['solve', 'token'], ['ml', 'token'], ['token', 'cookie']]
+                edges: [['text', 'llm'], ['llm', 'labels'], ['llm', 'ents'], ['labels', 'out'], ['ents', 'out']]
             },
 
-            /* 8. Proxy Rotation & Bright Data */
-            proxies: {
-                tab: '8 · Proxy Rotation',
-                title: 'Proxy Rotation & Bright Data',
-                badge: 'Residential · Datacenter · Mobile',
-                sub: 'Rotate IPs so no single address gets rate-limited or banned. Classify IPs and fail over to premium pools.',
+            /* ---------- 8. LORA / QLORA ---------- */
+            lora: {
+                tab: '8 · LoRA / QLoRA',
+                title: 'LoRA & QLoRA Fine-Tuning',
+                badge: 'Train small, not everything',
+                sub: 'Freeze the giant base model and train tiny adapter matrices. QLoRA also compresses the base to 4-bit.',
                 nodes: [
                     {
-                        id: 'scraper', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Scraper Worker', s: 'Requests / Browser',
-                        d: 'The worker needs an IP to make requests without being blocked.', tech: ['httpx', 'Playwright']
+                        id: 'base', x: 140, y: 150, w: 180, h: 68, cat: 'store', t: 'Frozen Base Model', s: 'Weights never change',
+                        d: 'The original model stays frozen. This saves enormous memory and prevents catastrophic forgetting.', tech: ['LLM weights', 'Frozen']
                     },
                     {
-                        id: 'manager', x: 320, y: 300, w: 170, h: 64, cat: 'ops', t: 'Proxy Manager', s: 'Select IP per request',
-                        d: 'Chooses the next proxy: datacenter, residential, or mobile, with sticky sessions if needed.', tech: ['Rotating pool', 'Sticky session']
+                        id: 'quant', x: 140, y: 440, w: 180, h: 68, cat: 'store', t: '4-bit Quantized Base', s: 'QLoRA only',
+                        d: 'QLoRA compresses the frozen base to 4-bit precision before training, cutting memory by roughly 4x.', tech: ['BitsAndBytes', 'NF4']
                     },
                     {
-                        id: 'dc', x: 560, y: 140, w: 170, h: 64, cat: 'store', t: 'Datacenter Proxies', s: 'Fast · cheap · detectable',
-                        d: 'Cheap and fast, but their IP ranges are well known and often blocked.', tech: ['DC IPs', 'High speed']
+                        id: 'adapt', x: 420, y: 300, w: 180, h: 68, cat: 'ai', t: 'LoRA Adapters', s: 'Two tiny matrices A × B',
+                        d: 'Instead of updating a huge weight matrix, we learn two small low-rank matrices. Only these are trained.', tech: ['Rank r=8–64', 'Alpha', 'Dropout']
                     },
                     {
-                        id: 'res', x: 560, y: 300, w: 170, h: 64, cat: 'store', t: 'Residential Proxies', s: 'Real home IPs',
-                        d: 'Real user IPs — much harder to detect, but slower and more expensive.', tech: ['Residential', 'ISP']
+                        id: 'train', x: 680, y: 300, w: 170, h: 68, cat: 'ai', t: 'Training Loop', s: 'Update adapters only',
+                        d: 'Gradients flow only into the adapter weights. A 7B model can be fine-tuned on a single 24GB GPU.', tech: ['SFTTrainer', 'Gradient checkpointing']
                     },
                     {
-                        id: 'bd', x: 560, y: 460, w: 170, h: 64, cat: 'store', t: 'Bright Data', s: 'Enterprise proxy network',
-                        d: 'Large commercial pool with scraping APIs, CAPTCHA solving, and IP rotation.', tech: ['Bright Data', 'Scraping Browser']
-                    },
-                    {
-                        id: 'classifier', x: 810, y: 300, w: 170, h: 64, cat: 'ai', t: 'IP Classifier', s: 'Datacenter vs residential',
-                        d: 'In-house check to score IP quality and avoid burnt IPs.', tech: ['ASN lookup', 'Blocklist']
-                    },
-                    {
-                        id: 'target', x: 1010, y: 300, w: 120, h: 60, cat: 'ingest', t: 'Target Site', s: '200 OK',
-                        d: 'The request reaches the target with a clean, believable IP.', tech: ['HTTP 200']
+                        id: 'merge', x: 900, y: 300, w: 160, h: 64, cat: 'ops', t: 'Adapted Model', s: 'Merge or attach',
+                        d: 'Adapters can be merged into the base for deployment, or kept separate and swapped per task.', tech: ['PEFT', 'Merge']
                     },
                 ],
-                edges: [['scraper', 'manager'], ['manager', 'dc'], ['manager', 'res'], ['manager', 'bd'], ['dc', 'classifier'], ['res', 'classifier'], ['bd', 'classifier'], ['classifier', 'target']]
+                edges: [['base', 'adapt'], ['quant', 'adapt'], ['adapt', 'train'], ['train', 'merge']]
             },
 
-            /* 9. OCR & Document Extraction */
-            ocr: {
-                tab: '9 · OCR + Docs',
-                title: 'OCR & Document Extraction — Tesseract, RapidOCR',
-                badge: 'Images & Scanned PDFs → Text',
-                sub: 'When the data is locked inside images or scanned PDFs, OCR converts pixels into searchable text.',
+            /* ---------- 9. SERVING ---------- */
+            serving: {
+                tab: '9 · vLLM / Ollama',
+                title: 'Serving LLMs — vLLM & Ollama',
+                badge: 'Production vs Local',
+                sub: 'Ollama is the one-command local runner. vLLM is the high-throughput production engine.',
                 nodes: [
                     {
-                        id: 'pdf', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Scanned PDF / Image', s: 'No text layer',
-                        d: 'A PDF made of page images, a photo, or a screenshot — there is no selectable text.', tech: ['JPEG', 'PNG', 'Scanned PDF']
+                        id: 'client', x: 120, y: 300, w: 160, h: 64, cat: 'ops', t: 'Client App', s: 'Requests arrive',
+                        d: 'Your application sends chat completion requests.', tech: ['HTTP', 'OpenAI SDK']
                     },
                     {
-                        id: 'prep', x: 310, y: 300, w: 160, h: 64, cat: 'ai', t: 'Preprocess', s: 'Deskew · threshold',
-                        d: 'Convert to grayscale, deskew, remove noise, and binarize to improve OCR accuracy.', tech: ['OpenCV', 'Pillow']
+                        id: 'api', x: 330, y: 300, w: 180, h: 68, cat: 'ingest', t: 'OpenAI-compatible API', s: '/v1/chat/completions',
+                        d: 'Both vLLM and Ollama expose an OpenAI-style endpoint, so you can swap them without changing app code.', tech: ['FastAPI', 'OpenAI schema']
                     },
                     {
-                        id: 'tess', x: 530, y: 160, w: 170, h: 64, cat: 'ai', t: 'Tesseract', s: 'Open-source OCR',
-                        d: 'Classic open-source OCR engine. Works offline, supports 100+ languages.', tech: ['Tesseract', 'Lang packs']
+                        id: 'sched', x: 560, y: 300, w: 190, h: 72, cat: 'ai', t: 'Continuous Batching', s: 'Mix requests per step',
+                        d: 'Instead of waiting for a whole batch to finish, vLLM adds and removes requests at every token step. Much higher throughput.', tech: ['Continuous batching']
                     },
                     {
-                        id: 'rapid', x: 530, y: 440, w: 170, h: 64, cat: 'ai', t: 'RapidOCR', s: 'ONNX fast inference',
-                        d: 'Fast ONNX-based OCR (PaddleOCR models) with great layout detection.', tech: ['ONNX', 'PaddleOCR']
+                        id: 'kv', x: 820, y: 170, w: 190, h: 70, cat: 'store', t: 'PagedAttention', s: 'KV cache in pages',
+                        d: 'The KV cache is stored in fixed-size pages, like virtual memory in an operating system. This drastically reduces wasted GPU memory.', tech: ['PagedAttention', 'KV cache']
                     },
                     {
-                        id: 'clean', x: 760, y: 300, w: 170, h: 64, cat: 'ai', t: 'Post-process', s: 'Fix errors · layout',
-                        d: 'Correct common OCR errors, restore reading order, and preserve section hierarchy.', tech: ['LLM cleanup', 'Regex']
+                        id: 'gpu', x: 820, y: 430, w: 180, h: 68, cat: 'ingest', t: 'GPU Compute', s: 'Forward pass',
+                        d: 'The model runs on the GPU. PagedAttention and batching keep utilisation high.', tech: ['CUDA', 'Tensor cores']
                     },
                     {
-                        id: 'text', x: 960, y: 300, w: 140, h: 60, cat: 'store', t: 'Text Output', s: 'Searchable',
-                        d: 'Clean extracted text ready for RAG, indexing, or database storage.', tech: ['JSON', 'Markdown']
+                        id: 'stream', x: 1000, y: 300, w: 120, h: 60, cat: 'ops', t: 'Tokens Out', s: 'Streamed',
+                        d: 'Tokens stream back to the client as they are generated.', tech: ['SSE', 'Streaming']
                     },
                 ],
-                edges: [['pdf', 'prep'], ['prep', 'tess'], ['prep', 'rapid'], ['tess', 'clean'], ['rapid', 'clean'], ['clean', 'text']]
+                edges: [['client', 'api'], ['api', 'sched'], ['sched', 'kv'], ['sched', 'gpu'], ['kv', 'stream'], ['gpu', 'stream']]
             },
 
-            /* 10. Full Production Pipeline */
-            pipeline: {
-                tab: '10 · Full Pipeline',
-                title: 'Production Scraper Pipeline — End to End',
-                badge: 'Schedule → Bypass → Parse → Validate → Store',
-                sub: 'A real production scraper combines scheduling, proxy rotation, anti-bot bypass, parsing, validation, and storage.',
+            /* ---------- 10. EMBEDDINGS + VECTOR DB ---------- */
+            vectors: {
+                tab: '10 · Embeddings + Vector DB',
+                title: 'Embeddings, Semantic Search & Vector Databases',
+                badge: 'Meaning as numbers',
+                sub: 'Turn text into vectors so search works by meaning, not just keywords. Then store them in FAISS or pgvector.',
                 nodes: [
                     {
-                        id: 'sched', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'Scheduler', s: 'Airflow · cron',
-                        d: 'Triggers crawls on a schedule with retry and alerting.', tech: ['Airflow', 'Cron', 'n8n']
+                        id: 'doc', x: 130, y: 150, w: 160, h: 64, cat: 'ingest', t: 'Documents', s: 'PDFs, pages, tickets',
+                        d: 'Any text corpus you want to search over.', tech: ['Source data']
                     },
                     {
-                        id: 'queue', x: 310, y: 300, w: 150, h: 60, cat: 'store', t: 'URL Frontier', s: 'Queue + dedup',
-                        d: 'Holds URLs to visit, deduplicates, and controls BFS/DFS order and politeness delay.', tech: ['Redis', 'Queue']
+                        id: 'chunk', x: 340, y: 150, w: 150, h: 64, cat: 'ingest', t: 'Chunking', s: 'Split with overlap',
+                        d: 'Long documents are split into overlapping chunks so each chunk fits the embedding model and retrieval is precise.', tech: ['500–1000 tokens', 'Overlap']
                     },
                     {
-                        id: 'fetch', x: 510, y: 160, w: 170, h: 64, cat: 'ingest', t: 'Fetch Layer', s: 'httpx / Playwright',
-                        d: 'Makes the request using the right tool: fast HTTP for static pages, browser for JS pages.', tech: ['httpx', 'Playwright', 'Scrapy']
+                        id: 'embed', x: 540, y: 150, w: 170, h: 64, cat: 'ai', t: 'Embedding Model', s: 'Text → vector',
+                        d: 'A model like text-embedding-3 or BGE converts each chunk into a vector.', tech: ['text-embedding-3', 'BGE', 'E5']
                     },
                     {
-                        id: 'bypass', x: 510, y: 440, w: 170, h: 64, cat: 'ops', t: 'Anti-Bot & Proxy', s: 'curl_cffi · CAPTCHA',
-                        d: 'Handles TLS fingerprinting, proxy rotation, CAPTCHA solving, and stealth browser flags.', tech: ['curl_cffi', 'Bright Data', '2Captcha']
+                        id: 'vdb', x: 760, y: 150, w: 190, h: 68, cat: 'store', t: 'Vector DB', s: 'FAISS · pgvector',
+                        d: 'Stores vectors and an index (HNSW or IVF) for fast nearest-neighbor search.', tech: ['FAISS', 'pgvector', 'HNSW']
                     },
                     {
-                        id: 'parse', x: 740, y: 300, w: 170, h: 64, cat: 'ai', t: 'Parser', s: 'CSS / XPath / OCR',
-                        d: 'Extracts structured fields, falling back to OCR if the content is an image or scanned PDF.', tech: ['BS4', 'lxml', 'Tesseract']
+                        id: 'q', x: 130, y: 440, w: 160, h: 64, cat: 'ops', t: 'User Query', s: 'Search question',
+                        d: 'The search query arrives as text.', tech: ['Query text']
                     },
                     {
-                        id: 'validate', x: 950, y: 180, w: 150, h: 64, cat: 'ai', t: 'Validate', s: 'Pydantic schema',
-                        d: 'Validates types, required fields, and deduplicates before writing.', tech: ['Pydantic', 'Dedup']
+                        id: 'qemb', x: 340, y: 440, w: 150, h: 64, cat: 'ai', t: 'Embed Query', s: 'Same model',
+                        d: 'The query must be embedded with the same model used for the documents.', tech: ['Same embedding model']
                     },
                     {
-                        id: 'store', x: 950, y: 420, w: 150, h: 64, cat: 'store', t: 'Storage', s: 'S3 / Delta / DB',
-                        d: 'Stores raw snapshots and clean structured records for downstream use.', tech: ['S3', 'Delta', 'Postgres']
+                        id: 'search', x: 540, y: 440, w: 170, h: 68, cat: 'store', t: 'Similarity Search', s: 'Nearest neighbors',
+                        d: 'The query vector is compared to stored vectors using cosine similarity or inner product.', tech: ['Cosine', 'Top-K', 'HNSW']
+                    },
+                    {
+                        id: 'res', x: 760, y: 440, w: 170, h: 64, cat: 'ops', t: 'Top-K Chunks', s: 'Closest meanings',
+                        d: 'Returns the chunks whose meaning is closest to the query, even with no shared keywords.', tech: ['Semantic results']
                     },
                 ],
-                edges: [['sched', 'queue'], ['queue', 'fetch'], ['fetch', 'bypass'], ['bypass', 'parse'], ['parse', 'validate'], ['validate', 'store'], ['store', 'sched']]
+                edges: [['doc', 'chunk'], ['chunk', 'embed'], ['embed', 'vdb'], ['q', 'qemb'], ['qemb', 'search'], ['vdb', 'search'], ['search', 'res']]
+            },
+
+            /* ---------- 11. KNOWLEDGE GRAPH ---------- */
+            kg: {
+                tab: '11 · Knowledge Graph',
+                title: 'Knowledge Graph & GraphRAG (Neo4j)',
+                badge: 'Entities + Relationships',
+                sub: 'Store facts as a network of nodes and edges. Then walk the graph to answer multi-hop questions.',
+                nodes: [
+                    {
+                        id: 'docs', x: 130, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Documents', s: 'Text + structured data',
+                        d: 'Source material that contains entities and relationships.', tech: ['Text', 'Tables']
+                    },
+                    {
+                        id: 'extract', x: 340, y: 300, w: 180, h: 68, cat: 'ai', t: 'Entity Extraction', s: 'LLM or NER',
+                        d: 'An LLM reads the text and outputs triples like (Company)-[SUPPLIES]->(Product).', tech: ['LLM extraction', 'NER', 'Schema']
+                    },
+                    {
+                        id: 'neo4j', x: 580, y: 300, w: 190, h: 72, cat: 'store', t: 'Neo4j Knowledge Graph', s: 'Nodes + edges',
+                        d: 'The graph database stores entities as nodes and relationships as edges. Cypher queries traverse them.', tech: ['Neo4j', 'Cypher', 'Graph DB']
+                    },
+                    {
+                        id: 'cypher', x: 840, y: 160, w: 170, h: 64, cat: 'ai', t: 'Cypher Traversal', s: 'Multi-hop query',
+                        d: 'A query like find all suppliers of this product who were affected by a recall follows edges across hops.', tech: ['Cypher', 'Traversal']
+                    },
+                    {
+                        id: 'vec', x: 840, y: 440, w: 170, h: 64, cat: 'ai', t: 'Vector Index', s: 'Semantic lookup',
+                        d: 'Node properties can also be vector-indexed, combining graph traversal with semantic similarity.', tech: ['Vector index', 'Hybrid']
+                    },
+                    {
+                        id: 'llm', x: 1010, y: 300, w: 130, h: 64, cat: 'ai', t: 'LLM Answer', s: 'Grounded',
+                        d: 'The retrieved subgraph is passed to the LLM as context for a grounded answer.', tech: ['Grounded prompt']
+                    },
+                ],
+                edges: [['docs', 'extract'], ['extract', 'neo4j'], ['neo4j', 'cypher'], ['neo4j', 'vec'], ['cypher', 'llm'], ['vec', 'llm']]
+            },
+
+            /* ---------- 12. CLOUD APIS ---------- */
+            cloud: {
+                tab: '12 · Cloud APIs',
+                title: 'Cloud Model APIs — Azure, OpenAI, Gemini, Bedrock',
+                badge: 'One gateway, many models',
+                sub: 'A model gateway lets you swap providers without rewriting your app. Each cloud has different strengths.',
+                nodes: [
+                    {
+                        id: 'app', x: 130, y: 300, w: 160, h: 64, cat: 'ops', t: 'Your App', s: 'One interface',
+                        d: 'Your application calls a single gateway instead of hard-coding one provider.', tech: ['SDK', 'HTTP']
+                    },
+                    {
+                        id: 'gw', x: 360, y: 300, w: 180, h: 68, cat: 'ai', t: 'Model Gateway', s: 'Route + fallback',
+                        d: 'Routes requests by cost, latency, or capability. Falls back if a provider is down.', tech: ['LiteLLM', 'Portkey', 'Custom']
+                    },
+                    {
+                        id: 'azure', x: 680, y: 120, w: 180, h: 68, cat: 'store', t: 'Azure OpenAI', s: 'Enterprise controls',
+                        d: 'GPT models inside Azure with private networking, RBAC, and compliance.', tech: ['Private endpoint', 'RBAC', 'Content filter']
+                    },
+                    {
+                        id: 'openai', x: 680, y: 270, w: 180, h: 64, cat: 'store', t: 'OpenAI API', s: 'Fastest to start',
+                        d: 'Direct access to GPT-4o, embeddings, function calling, and JSON mode.', tech: ['Chat completions', 'Embeddings']
+                    },
+                    {
+                        id: 'gemini', x: 680, y: 420, w: 180, h: 64, cat: 'store', t: 'Google Gemini', s: 'Multimodal first',
+                        d: 'Native handling of text, images, audio, and video with long context windows.', tech: ['Multimodal', 'Long context']
+                    },
+                    {
+                        id: 'bedrock', x: 680, y: 560, w: 180, h: 64, cat: 'store', t: 'AWS Bedrock', s: 'Managed model hub',
+                        d: 'One API for Claude, Llama, Titan, plus managed RAG, guardrails, and agents.', tech: ['Knowledge Bases', 'Guardrails', 'Agents']
+                    },
+                ],
+                edges: [['app', 'gw'], ['gw', 'azure'], ['gw', 'openai'], ['gw', 'gemini'], ['gw', 'bedrock']]
+            },
+
+            /* ---------- 13. LANGCHAIN + LLAMAINDEX ---------- */
+            frameworks: {
+                tab: '13 · LangChain / LlamaIndex',
+                title: 'LangChain & LlamaIndex',
+                badge: 'Glue + Data Layer',
+                sub: 'LangChain gives you standard components. LlamaIndex specialises in connecting LLMs to your data.',
+                nodes: [
+                    {
+                        id: 'prompt', x: 130, y: 300, w: 170, h: 64, cat: 'ops', t: 'Prompt Template', s: 'Reusable instructions',
+                        d: 'A parameterised prompt so you do not concatenate strings by hand.', tech: ['ChatPromptTemplate']
+                    },
+                    {
+                        id: 'llm', x: 360, y: 300, w: 180, h: 68, cat: 'ai', t: 'Model Interface', s: 'Swap providers',
+                        d: 'A common interface over OpenAI, Anthropic, Gemini, and local models.', tech: ['ChatOpenAI', 'ChatAnthropic']
+                    },
+                    {
+                        id: 'parser', x: 590, y: 300, w: 160, h: 64, cat: 'ai', t: 'Output Parser', s: 'Text → object',
+                        d: 'Parses the model output into a typed Python object.', tech: ['Pydantic parser']
+                    },
+                    {
+                        id: 'chain', x: 800, y: 300, w: 160, h: 64, cat: 'ops', t: 'Chain / Runnable', s: 'Compose steps',
+                        d: 'Combine prompt, model, and parser into one callable pipeline.', tech: ['LCEL', 'Runnable']
+                    },
+                    {
+                        id: 'mem', x: 360, y: 500, w: 160, h: 64, cat: 'store', t: 'Memory', s: 'Conversation state',
+                        d: 'Keeps the chat history so the model remembers earlier turns.', tech: ['Buffer memory', 'Summary memory']
+                    },
+                    {
+                        id: 'tools', x: 590, y: 500, w: 160, h: 64, cat: 'ingest', t: 'Tools', s: 'Callable functions',
+                        d: 'Functions the model can choose to call.', tech: ['@tool', 'Function calling']
+                    },
+                    {
+                        id: 'index', x: 800, y: 500, w: 180, h: 68, cat: 'store', t: 'Index / Retriever', s: 'LlamaIndex strength',
+                        d: 'LlamaIndex builds indexes over your documents and exposes query engines and retrievers.', tech: ['VectorStoreIndex', 'Query engine']
+                    },
+                ],
+                edges: [['prompt', 'llm'], ['llm', 'parser'], ['parser', 'chain'], ['mem', 'llm'], ['tools', 'llm'], ['index', 'chain']]
+            },
+
+            /* ---------- 14. MLFLOW + HUGGING FACE ---------- */
+            mlflow: {
+                tab: '14 · MLflow + HF',
+                title: 'MLflow & Hugging Face',
+                badge: 'Track + Share',
+                sub: 'Hugging Face is the model hub. MLflow is the lab notebook that tracks prompts, latency, and evaluation.',
+                nodes: [
+                    {
+                        id: 'hf', x: 130, y: 180, w: 180, h: 68, cat: 'store', t: 'Hugging Face Hub', s: 'Models + datasets',
+                        d: 'Download open-weight models and datasets, or share your own.', tech: ['Transformers', 'Datasets', 'Spaces']
+                    },
+                    {
+                        id: 'model', x: 360, y: 180, w: 170, h: 68, cat: 'ingest', t: 'Load Model', s: 'Local or API',
+                        d: 'Pull a model into your training or inference environment.', tech: ['AutoModel', 'vLLM']
+                    },
+                    {
+                        id: 'train', x: 360, y: 400, w: 170, h: 68, cat: 'ai', t: 'Fine-tune / Prompt', s: 'Experiment run',
+                        d: 'Run a training or prompting experiment.', tech: ['PEFT', 'SFTTrainer']
+                    },
+                    {
+                        id: 'mlflow', x: 610, y: 290, w: 180, h: 72, cat: 'ai', t: 'MLflow Tracking', s: 'Log everything',
+                        d: 'Logs parameters, metrics, prompts, token usage, latency, and artifacts for every run.', tech: ['MLflow Tracking', 'Tracing']
+                    },
+                    {
+                        id: 'eval', x: 850, y: 160, w: 160, h: 64, cat: 'ops', t: 'Evaluation', s: 'Compare runs',
+                        d: 'Compare runs side by side and pick the best prompt or model.', tech: ['RAGAS', 'DeepEval']
+                    },
+                    {
+                        id: 'deploy', x: 850, y: 420, w: 160, h: 64, cat: 'ops', t: 'Deploy', s: 'Serve the winner',
+                        d: 'Ship the winning configuration to production.', tech: ['vLLM', 'API']
+                    },
+                ],
+                edges: [['hf', 'model'], ['model', 'train'], ['train', 'mlflow'], ['model', 'mlflow'], ['mlflow', 'eval'], ['eval', 'deploy']]
+            },
+
+            /* ---------- 15. EVALUATION ---------- */
+            eval: {
+                tab: '15 · LLM Evaluation',
+                title: 'LLM Evaluation — The Report Card',
+                badge: 'Faithfulness · Relevance · Correctness',
+                sub: 'You cannot improve what you do not measure. Build a golden set and score every change.',
+                nodes: [
+                    {
+                        id: 'gold', x: 130, y: 300, w: 170, h: 64, cat: 'store', t: 'Golden Test Set', s: 'Q + expected answers',
+                        d: 'A curated set of real questions with known-good answers and source documents.', tech: ['Hand-curated', 'Synthetic']
+                    },
+                    {
+                        id: 'run', x: 360, y: 300, w: 160, h: 64, cat: 'ops', t: 'Run Your App', s: 'Generate answers',
+                        d: 'Run the current version of your app on the test set.', tech: ['Batch run']
+                    },
+                    {
+                        id: 'f', x: 620, y: 150, w: 170, h: 64, cat: 'ai', t: 'Faithfulness', s: 'Grounded in context?',
+                        d: 'Is every claim in the answer supported by the retrieved context?', tech: ['RAGAS', 'NLI model']
+                    },
+                    {
+                        id: 'r', x: 620, y: 300, w: 170, h: 64, cat: 'ai', t: 'Answer Relevance', s: 'Does it answer?',
+                        d: 'Does the response actually address the question the user asked?', tech: ['Embedding similarity']
+                    },
+                    {
+                        id: 'c', x: 620, y: 450, w: 170, h: 64, cat: 'ai', t: 'Correctness', s: 'Factually right?',
+                        d: 'Does the answer match the expected answer?', tech: ['LLM-as-judge', 'Exact match']
+                    },
+                    {
+                        id: 'judge', x: 850, y: 300, w: 170, h: 68, cat: 'ai', t: 'LLM-as-Judge', s: 'Score + explain',
+                        d: 'A strong model scores each answer against a rubric and explains its reasoning.', tech: ['GPT-4o judge', 'Rubric']
+                    },
+                    {
+                        id: 'rep', x: 1040, y: 300, w: 110, h: 64, cat: 'ops', t: 'Scorecard', s: 'Ship or fix',
+                        d: 'A dashboard of scores per metric. If a metric drops, you catch it before users do.', tech: ['Dashboard']
+                    },
+                ],
+                edges: [['gold', 'run'], ['run', 'f'], ['run', 'r'], ['run', 'c'], ['f', 'judge'], ['r', 'judge'], ['c', 'judge'], ['judge', 'rep']]
             },
 
         };
@@ -1495,7 +1720,7 @@
         const tabsEl = document.getElementById('tabs');
         const stageEl = document.getElementById('stage');
 
-        let currentKey = 'basics';
+        let currentKey = 'agentic';
         let isPlaying = true;
         let speed = 1;
         let selectedId = null;
@@ -1505,7 +1730,7 @@
         let lastTime = performance.now();
         const NS = 'http://www.w3.org/2000/svg';
 
-        /* Tabs */
+        /* ---------- Build Tabs ---------- */
         Object.entries(DIAGRAMS).forEach(([key, d]) => {
             const btn = document.createElement('button');
             btn.className = 'tab';
@@ -1515,7 +1740,7 @@
             tabsEl.appendChild(btn);
         });
 
-        /* Edge path */
+        /* ---------- Edge path with optional bend ---------- */
         function edgePath(src, dst, bend) {
             const dx = dst.x - src.x, dy = dst.y - src.y;
             let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
@@ -1539,7 +1764,7 @@
             return `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
         }
 
-        /* Inspector */
+        /* ---------- Inspector ---------- */
         function renderInspector(node, diag) {
             if (!node) {
                 inspector.innerHTML = `
@@ -1579,7 +1804,7 @@
             if (cb) cb.addEventListener('click', () => selectNode(null));
         }
 
-        /* Selection */
+        /* ---------- Selection / lineage highlight ---------- */
         function selectNode(id) {
             selectedId = id;
             const diag = DIAGRAMS[currentKey];
@@ -1600,6 +1825,7 @@
             const connected = new Set([id]);
             const connEdges = new Set();
 
+            // downstream
             let q = [id];
             while (q.length) {
                 const cur = q.shift();
@@ -1610,6 +1836,7 @@
                     }
                 });
             }
+            // upstream
             q = [id];
             while (q.length) {
                 const cur = q.shift();
@@ -1638,7 +1865,7 @@
             renderInspector(node, diag);
         }
 
-        /* Render diagram */
+        /* ---------- Render a diagram ---------- */
         function renderDiagram(key) {
             currentKey = key;
             const diag = DIAGRAMS[key];
@@ -1661,6 +1888,7 @@
 
             const map = Object.fromEntries(diag.nodes.map(n => [n.id, n]));
 
+            /* Edges + animated packets */
             diag.edges.forEach((edge, idx) => {
                 const [uId, vId, bend] = edge;
                 const src = map[uId], dst = map[vId];
@@ -1693,6 +1921,7 @@
                 packets.push({ path, length: len, dots });
             });
 
+            /* Nodes */
             diag.nodes.forEach(node => {
                 const c = CAT[node.cat] || CAT.ingest;
                 const g = document.createElementNS(NS, 'g');
@@ -1752,7 +1981,7 @@
             renderInspector(null, diag);
         }
 
-        /* Animation */
+        /* ---------- Packet animation ---------- */
         function animate(now) {
             const dt = (now - lastTime) / 1000;
             lastTime = now;
@@ -1771,7 +2000,7 @@
             requestAnimationFrame(animate);
         }
 
-        /* Controls */
+        /* ---------- Controls ---------- */
         document.getElementById('btn-play').addEventListener('click', (e) => {
             isPlaying = !isPlaying;
             e.currentTarget.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
@@ -1798,7 +2027,7 @@
             panX = 0; panY = 0; scale = 1; updateTransform(); selectNode(null);
         });
 
-        /* Pan */
+        /* ---------- Pan ---------- */
         stageEl.addEventListener('mousedown', (e) => {
             if (e.target.closest('.fc-node')) return;
             dragging = true;
@@ -1817,7 +2046,7 @@
             if (!e.target.closest('.fc-node') && selectedId) selectNode(null);
         });
 
-        /* Touch pan */
+        /* ---------- Touch pan ---------- */
         let touchStartX = 0, touchStartY = 0, touchPanX = 0, touchPanY = 0;
         stageEl.addEventListener('touchstart', (e) => {
             if (e.target.closest('.fc-node')) return;
@@ -1833,9 +2062,9 @@
             updateTransform();
         }, { passive: true });
 
-        /* Init */
+        /* ---------- Init ---------- */
         window.addEventListener('load', () => {
-            renderDiagram('basics');
+            renderDiagram('agentic');
             requestAnimationFrame(animate);
         });
     </script>
