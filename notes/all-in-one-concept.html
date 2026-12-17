@@ -225,6 +225,14 @@
           </p>
           <div class="font-mono text-[11px] text-accent">Key: Solves S3 eventual consistency &amp; small-file problem</div>
         </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Data Quality, Databricks &amp; n8n</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            <strong class="text-ink">Great Expectations</strong> &amp; <strong class="text-ink">Pydantic</strong> enforce schema/null/range contracts. <strong class="text-ink">Databricks</strong> unifies Spark + Delta; <strong class="text-ink">n8n</strong> automates webhook/API workflows; <strong class="text-ink">Hive/Hadoop/Scala/pandas/NumPy</strong> cover legacy &amp; vectorized transforms.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Fail pipelines early at Bronze→Silver boundary</div>
+        </article>
       </div>
     </section>
 
@@ -286,6 +294,14 @@
           </p>
           <div class="font-mono text-[11px] text-accent">Key: TTFT (Time to First Token) drives perceived speed</div>
         </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Multi-Agent, MCP &amp; Vector Ecosystem</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            <strong class="text-ink">Supervisor Agent Pattern</strong> with LangGraph, CrewAI, AutoGen, LlamaIndex &amp; <strong class="text-ink">MCP</strong> (Model Context Protocol). Observability via <strong class="text-ink">LangSmith / Langfuse / MLflow</strong>; vectors in <strong class="text-ink">FAISS, pgvector, Pinecone, Qdrant, Weaviate, ChromaDB</strong> &amp; <strong class="text-ink">Neo4j</strong>.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Choose vector DB by filter latency &amp; hybrid support</div>
+        </article>
       </div>
     </section>
 
@@ -319,9 +335,17 @@
         <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
           <h3 class="font-display font-semibold text-ink text-base mb-2">Proxy Strategy &amp; Session Affinity</h3>
           <p class="text-xs text-muted leading-relaxed mb-3">
-            Datacenter IPs for unprotected APIs; <strong class="text-ink">Residential/ISP</strong> proxies for strict WAFs. Use sticky sessions for login/pagination flows and exponential backoff on 429/403.
+            Datacenter IPs for unprotected APIs; <strong class="text-ink">Residential/ISP</strong> (Bright Data) for strict WAFs (Cloudflare, Akamai, DataDome). Sticky sessions for pagination &amp; exponential backoff on 429/403.
           </p>
           <div class="font-mono text-[11px] text-accent">Key: Pair proxy rotation with cookie jar isolation</div>
+        </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Crawling, Reverse Engineering &amp; OCR</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            <strong class="text-ink">Scrapy, BeautifulSoup, lxml (XPath/CSS)</strong>, <strong class="text-ink">Crawl4AI, Firecrawl, Apify, Appium</strong>, Selenium Grid, Nodriver, undetected-chromedriver. Intercept traffic with <strong class="text-ink">mitmproxy &amp; HAR</strong>, JS deobfuscation, BFS/DFS crawling, and <strong class="text-ink">Tesseract / RapidOCR</strong>.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Incremental crawling via content hashes &amp; etags</div>
         </article>
       </div>
     </section>
@@ -433,6 +457,14 @@
           </p>
           <div class="font-mono text-[11px] text-accent">Key: Design every mutating endpoint to be retry-safe</div>
         </article>
+
+        <article class="concept-card p-5 rounded-lg border border-hairline bg-surface">
+          <h3 class="font-display font-semibold text-ink text-base mb-2">Warehousing, Cloud &amp; UI Stack</h3>
+          <p class="text-xs text-muted leading-relaxed mb-3">
+            <strong class="text-ink">Snowflake, Redshift, ClickHouse, BigQuery, Azure SQL, AWS RDS</strong>; <strong class="text-ink">AWS (Glue, EMR, Athena, EKS, S3, IAM)</strong>, <strong class="text-ink">Terraform</strong>, <strong class="text-ink">Helm, GitLab CI/CD, SonarQube, Sentry, Hetzner Linux</strong>; <strong class="text-ink">Django, Shell, Streamlit, Flet, Grafana &amp; Geospatial Maps</strong>.
+          </p>
+          <div class="font-mono text-[11px] text-accent">Key: Match OLAP (ClickHouse/Snowflake) vs OLTP (Postgres)</div>
+        </article>
       </div>
     </section>
   </main>
@@ -452,61 +484,94 @@
   <script>
     const GRAPHS = {
       platform: {
-        caption: ['End-to-End Unified Data, Scraping & GenAI Platform', 'Latency: Streaming <2s | Batch Hourly | RAG <1.2s'],
+        caption: ['End-to-End Unified Data, Scraping & GenAI Platform', 'Ingestion (200+ Sites & CDC) → Kafka/Airflow → Medallion Lakehouse → Hybrid RAG & FastAPI'],
         svg: `
-          <svg viewBox="0 0 920 340" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 960 410" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#5ea8a7"/>
               </marker>
             </defs>
-            <!-- Sources -->
-            <rect x="20" y="30" width="160" height="72" rx="8" fill="#161922" stroke="#242833"/>
-            <text x="100" y="56" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">INGESTION</text>
-            <text x="100" y="76" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Web Scrapers</text>
-            <text x="100" y="92" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Playwright + curl_cffi</text>
+            <!-- Tier Labels -->
+            <text x="95" y="20" text-anchor="middle" fill="#8e95a5" font-family="JetBrains Mono" font-size="10">1. ACQUISITION</text>
+            <text x="315" y="20" text-anchor="middle" fill="#8e95a5" font-family="JetBrains Mono" font-size="10">2. ORCHESTRATION &amp; BUS</text>
+            <text x="555" y="20" text-anchor="middle" fill="#8e95a5" font-family="JetBrains Mono" font-size="10">3. LAKEHOUSE &amp; STORES</text>
+            <text x="820" y="20" text-anchor="middle" fill="#8e95a5" font-family="JetBrains Mono" font-size="10">4. AI &amp; SERVING</text>
 
-            <rect x="20" y="130" width="160" height="72" rx="8" fill="#161922" stroke="#242833"/>
-            <text x="100" y="156" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">STREAMING</text>
-            <text x="100" y="176" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">APIs &amp; CDC</text>
-            <text x="100" y="192" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Debezium + Webhooks</text>
+            <!-- Col 1: Acquisition -->
+            <rect x="20" y="36" width="150" height="72" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="95" y="58" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">BROWSER / STEALTH</text>
+            <text x="95" y="76" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="12" font-weight="600">Playwright &amp; Nodriver</text>
+            <text x="95" y="92" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">Bright Data + RapidOCR</text>
 
-            <!-- Bus / Orchestration -->
-            <rect x="240" y="80" width="170" height="80" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
-            <text x="325" y="106" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">EVENT BUS</text>
-            <text x="325" y="126" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Kafka + Airflow</text>
-            <text x="325" y="144" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">DLQ, Retries, Backfills</text>
+            <rect x="20" y="122" width="150" height="72" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="95" y="144" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">FAST HTTP / TLS</text>
+            <text x="95" y="162" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="12" font-weight="600">curl_cffi &amp; Scrapy</text>
+            <text x="95" y="178" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">Crawl4AI + Firecrawl</text>
 
-            <!-- Lakehouse -->
-            <rect x="470" y="30" width="180" height="80" rx="8" fill="#161922" stroke="#242833"/>
-            <text x="560" y="56" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">LAKEHOUSE</text>
-            <text x="560" y="76" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">S3 + Spark / dbt</text>
-            <text x="560" y="94" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Bronze → Silver → Gold</text>
+            <rect x="20" y="208" width="150" height="72" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="95" y="230" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">CDC &amp; APIS</text>
+            <text x="95" y="248" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="12" font-weight="600">Debezium + REST</text>
+            <text x="95" y="264" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">n8n + Azure Data Factory</text>
 
-            <!-- Vector + OLTP -->
-            <rect x="470" y="140" width="180" height="80" rx="8" fill="#161922" stroke="#242833"/>
-            <text x="560" y="166" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">SERVING STORE</text>
-            <text x="560" y="186" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Postgres + Vector DB</text>
-            <text x="560" y="204" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">pgvector + Redis Cache</text>
+            <!-- Col 2: Bus & Orchestration -->
+            <rect x="230" y="55" width="170" height="86" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="315" y="78" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">STREAMING BUS</text>
+            <text x="315" y="98" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Apache Kafka</text>
+            <text x="315" y="116" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">Spark Structured Streaming</text>
+            <text x="315" y="130" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">DLQ + Schema Validation</text>
 
-            <!-- GenAI & API -->
-            <rect x="710" y="80" width="190" height="90" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
-            <text x="805" y="106" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">SERVING LAYER</text>
-            <text x="805" y="126" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">FastAPI + LangGraph</text>
-            <text x="805" y="144" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">Hybrid RAG + Guardrails</text>
+            <rect x="230" y="168" width="170" height="86" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="315" y="191" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">ORCHESTRATOR</text>
+            <text x="315" y="211" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">Airflow on EKS</text>
+            <text x="315" y="229" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">KubernetesExecutor + Helm</text>
+            <text x="315" y="243" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">Great Expectations + Pydantic</text>
 
-            <!-- Observability -->
-            <rect x="240" y="245" width="410" height="64" rx="8" fill="#12141a" stroke="#242833" stroke-dasharray="4 4"/>
-            <text x="445" y="272" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">OBSERVABILITY &amp; CI/CD</text>
-            <text x="445" y="292" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="11">Docker · EKS · Prometheus · Sentry · RAGAS Evals · GitHub Actions</text>
+            <!-- Col 3: Lakehouse & Stores -->
+            <rect x="460" y="36" width="190" height="78" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="555" y="58" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">MEDALLION LAKEHOUSE</text>
+            <text x="555" y="76" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="12" font-weight="600">Delta Lake + Databricks</text>
+            <text x="555" y="92" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">S3 Parquet · dbt · PySpark</text>
+            <text x="555" y="105" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">Bronze → Silver → Gold</text>
+
+            <rect x="460" y="128" width="190" height="72" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="555" y="150" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">WAREHOUSE &amp; OLTP</text>
+            <text x="555" y="168" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="12" font-weight="600">Snowflake &amp; ClickHouse</text>
+            <text x="555" y="184" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">PostgreSQL · BigQuery · Redis</text>
+
+            <rect x="460" y="214" width="190" height="72" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="555" y="236" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">VECTOR &amp; GRAPH</text>
+            <text x="555" y="254" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="12" font-weight="600">pgvector · Qdrant · Neo4j</text>
+            <text x="555" y="270" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">FAISS · Pinecone · Weaviate</text>
+
+            <!-- Col 4: AI & Serving -->
+            <rect x="710" y="55" width="225" height="95" rx="8" fill="#161922" stroke="#5ea8a7" stroke-width="1.5"/>
+            <text x="822" y="78" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">AGENTIC AI LAYER</text>
+            <text x="822" y="98" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">LangGraph Supervisor</text>
+            <text x="822" y="116" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">MCP · CrewAI · LlamaIndex</text>
+            <text x="822" y="132" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">Azure OpenAI · Gemini · Bedrock · vLLM</text>
+
+            <rect x="710" y="170" width="225" height="85" rx="8" fill="#161922" stroke="#242833"/>
+            <text x="822" y="193" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="9">APIS &amp; DASHBOARDS</text>
+            <text x="822" y="213" text-anchor="middle" fill="#ededed" font-family="Space Grotesk" font-size="13" font-weight="600">FastAPI &amp; Streamlit / Flet</text>
+            <text x="822" y="231" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="9">Grafana · Geospatial Maps</text>
+
+            <!-- Bottom Observability & CI/CD -->
+            <rect x="20" y="312" width="915" height="76" rx="8" fill="#12141a" stroke="#242833" stroke-dasharray="4 4"/>
+            <text x="477" y="336" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono" font-size="10">DEVOPS, OBSERVABILITY &amp; LLMOPS</text>
+            <text x="477" y="356" text-anchor="middle" fill="#ededed" font-family="Inter" font-size="11">Docker · Kubernetes (EKS) · Terraform · GitLab CI/CD · GitHub Actions · SonarQube · pytest</text>
+            <text x="477" y="374" text-anchor="middle" fill="#8e95a5" font-family="Inter" font-size="10">LangSmith · Langfuse · RAGAS · MLflow · Sentry · Grafana · Hetzner Linux</text>
 
             <!-- Arrows -->
-            <line x1="180" y1="66" x2="240" y2="110" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
-            <line x1="180" y1="166" x2="240" y2="130" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
-            <line x1="410" y1="110" x2="470" y2="70" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
-            <line x1="410" y1="130" x2="470" y2="180" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
-            <line x1="650" y1="70" x2="710" y2="115" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
-            <line x1="650" y1="180" x2="710" y2="135" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="170" y1="72" x2="230" y2="92" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="170" y1="158" x2="230" y2="112" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="170" y1="244" x2="230" y2="212" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="400" y1="98" x2="460" y2="75" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="400" y1="211" x2="460" y2="164" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="400" y1="225" x2="460" y2="250" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="650" y1="75" x2="710" y2="100" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="650" y1="164" x2="710" y2="212" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="650" y1="250" x2="710" y2="125" stroke="#5ea8a7" stroke-width="1.5" marker-end="url(#arrow)"/>
           </svg>`
       },
       rag: {
