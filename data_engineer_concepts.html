@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Engineering — Animated Visual Study Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #050811;
+            --surface: #0b1120;
+            --cyan: #22d3ee;
+            --violet: #a78bfa;
+            --green: #34d399;
+            --amber: #fbbf24;
+            --border: #1e293b;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(34, 211, 238, .08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(167, 139, 250, .08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(34, 211, 238, .05) 0%, transparent 50%);
+        }
+
+        .grad-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050811;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Header */
+        header.top {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: rgba(5, 8, 17, .8);
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+        }
+
+        .top-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #22d3ee, #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #050811;
+            font-size: 14px;
+        }
+
+        .brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 15px;
+        }
+
+        .top-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #22d3ee;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .1);
+            border: 1px solid rgba(34, 211, 238, .25);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 64px 24px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #22d3ee;
+            margin-bottom: 16px;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: #22d3ee;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 44px;
+            line-height: 1.1;
+            font-weight: 700;
+            margin: 0 0 16px;
+            letter-spacing: -.02em;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0 0 28px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stat {
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: rgba(11, 17, 32, .7);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        /* Tabs */
+        .tabs-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            color: #94a3b8;
+            transition: all .18s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, rgba(34, 211, 238, .2), rgba(167, 139, 250, .2));
+            border-color: rgba(34, 211, 238, .5);
+            color: #a5f3fc;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(34, 211, 238, .12);
+        }
+
+        /* Workspace */
+        .workspace-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+
+        .stage-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .stage-topbar {
+            padding: 16px 22px;
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(15, 23, 42, .5);
+        }
+
+        .stage-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .stage-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+        }
+
+        .stage-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin: 4px 0 0;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ctrl-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+            transition: .15s;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(34, 211, 238, .22);
+        }
+
+        .ctrl-group {
+            display: inline-flex;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .ctrl-group button {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 10px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            border: none;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .ctrl-group button:hover {
+            color: #fff;
+            background: #1e293b;
+        }
+
+        .ctrl-group button.active {
+            background: rgba(34, 211, 238, .2);
+            color: #67e8f9;
+            font-weight: 600;
+        }
+
+        .ctrl-group button+button {
+            border-left: 1px solid #334155;
+        }
+
+        /* SVG Stage */
+        .stage {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(34, 211, 238, .04) 0%, transparent 70%),
+                linear-gradient(rgba(148, 163, 184, .04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, .04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            background-color: #060a14;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .stage:active {
+            cursor: grabbing;
+        }
+
+        .stage svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .legend-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .hint {
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        /* Inspector */
+        .inspector {
+            border-left: 1px solid rgba(148, 163, 184, .12);
+            background: rgba(2, 6, 16, .7);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .insp-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .insp-badge.ops {
+            background: rgba(251, 191, 36, .15);
+            color: #fcd34d;
+            border: 1px solid rgba(251, 191, 36, .35);
+        }
+
+        .insp-badge.ai {
+            background: rgba(167, 139, 250, .15);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, .35);
+        }
+
+        .insp-badge.ingest {
+            background: rgba(34, 211, 238, .15);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .35);
+        }
+
+        .insp-badge.store {
+            background: rgba(52, 211, 153, .15);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, .35);
+        }
+
+        .insp-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 4px;
+        }
+
+        .insp-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #67e8f9;
+            margin: 0 0 14px;
+        }
+
+        .insp-desc {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin: 0 0 18px;
+        }
+
+        .insp-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #475569;
+            margin: 0 0 8px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, .9);
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        .insp-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #475569;
+        }
+
+        .clear-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #22d3ee;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            text-decoration: underline;
+        }
+
+        .insp-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-top: 14px;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+        }
+
+        .insp-stats span:first-child {
+            color: #475569;
+        }
+
+        .insp-stats span:last-child {
+            color: #67e8f9;
+        }
+
+        /* SVG node/edge styles */
+        .fc-node {
+            cursor: pointer;
+            transition: opacity .25s ease;
+        }
+
+        .fc-node:hover .fc-node-rect {
+            stroke-width: 2.2;
+            filter: drop-shadow(0 0 10px rgba(34, 211, 238, .45));
+        }
+
+        .fc-node.dimmed {
+            opacity: .18;
+        }
+
+        .fc-node.selected .fc-node-rect {
+            stroke-width: 2.6;
+            filter: drop-shadow(0 0 16px rgba(34, 211, 238, .85));
+        }
+
+        .fc-edge {
+            transition: opacity .25s ease;
+        }
+
+        .fc-edge.dimmed {
+            opacity: .1;
+        }
+
+        .fc-edge.highlighted {
+            stroke-width: 2.4;
+            opacity: 1;
+        }
+
+        /* Recap */
+        .recap-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .recap-card {
+            border-radius: 18px;
+            padding: 32px;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .recap-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 6px;
+        }
+
+        .recap-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0 0 22px;
+        }
+
+        table.recap {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table.recap th {
+            text-align: left;
+            padding: 10px 12px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        table.recap td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(30, 41, 59, .6);
+            color: #cbd5e1;
+            vertical-align: top;
+        }
+
+        table.recap td:first-child {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: #67e8f9;
+            white-space: nowrap;
+        }
+
+        table.recap tr:hover td {
+            background: rgba(34, 211, 238, .04);
+        }
+
+        footer.foot {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(148, 163, 184, .12);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #475569;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width:1040px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .inspector {
+                border-left: none;
+                border-top: 1px solid rgba(148, 163, 184, .12);
+            }
+
+            .stage {
+                height: 460px;
+            }
+        }
+
+        @media (max-width:640px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .stage {
+                height: 380px;
+            }
+
+            .stage-topbar {
+                padding: 12px 14px;
+            }
+
+            .stage-title {
+                font-size: 14px;
+            }
+
+            .tab {
+                font-size: 10.5px;
+                padding: 7px 10px;
+            }
+
+            .hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <!-- Header -->
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="#top">
+                <div class="brand-mark">DE</div>
+                <span class="brand-text">Data Engineering · Animated Study Guide</span>
+            </a>
+            <span class="top-badge">11 Animated Topics</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="hero-tag">Interview Preparation · Explained Like a Teacher</div>
+        <h1>Every Data Engineering skill,<br><span class="grad-text">animated and explained.</span></h1>
+        <p>
+            Each diagram below is a live flowchart. Glowing packets trace how data moves through pipelines, Spark jobs,
+            and orchestration. <strong style="color:#e2e8f0;">Click any node</strong> to see its plain-English
+            explanation,
+            the exact tech stack, and its upstream/downstream lineage.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">11</div>
+                <div class="stat-lbl">Animated Diagrams</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">70+</div>
+                <div class="stat-lbl">Clickable Nodes</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-lbl">Plain-English</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">0</div>
+                <div class="stat-lbl">Images Needed</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs-wrap">
+        <div class="tabs" id="tabs"></div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace-wrap">
+        <div class="workspace">
+            <div class="stage-col">
+                <div class="stage-topbar">
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                            <h3 class="stage-title" id="stage-title">—</h3>
+                            <span class="stage-badge" id="stage-badge">—</span>
+                        </div>
+                        <p class="stage-sub" id="stage-sub">—</p>
+                    </div>
+                    <div class="controls">
+                        <button class="ctrl-btn" id="btn-play">⏸ Pause</button>
+                        <div class="ctrl-group" id="speed-group">
+                            <button data-speed="0.5">0.5x</button>
+                            <button data-speed="1" class="active">1x</button>
+                            <button data-speed="2">2x</button>
+                        </div>
+                        <div class="ctrl-group">
+                            <button id="btn-zoom-in" title="Zoom In">+</button>
+                            <button id="btn-zoom-out" title="Zoom Out">−</button>
+                            <button id="btn-reset" title="Reset View">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage" id="stage">
+                    <svg id="svg" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-violet" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-green" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-amber" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                            </marker>
+                            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                            </marker>
+                        </defs>
+                        <g id="viewport">
+                            <g id="edges-layer"></g>
+                            <g id="packets-layer"></g>
+                            <g id="nodes-layer"></g>
+                        </g>
+                    </svg>
+
+                    <div class="legend">
+                        <div class="legend-box">
+                            <span class="legend-item"><span class="dot" style="background:#22d3ee"></span>Source /
+                                Tool</span>
+                            <span class="legend-item"><span class="dot" style="background:#a78bfa"></span>Engine /
+                                Logic</span>
+                            <span class="legend-item"><span class="dot" style="background:#34d399"></span>Storage</span>
+                            <span class="legend-item"><span class="dot"
+                                    style="background:#fbbf24"></span>Orchestrator</span>
+                        </div>
+                        <div class="hint">Drag to pan · Click a node to inspect</div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="inspector" id="inspector"></aside>
+        </div>
+    </div>
+
+    <!-- Recap -->
+    <section class="recap-wrap">
+        <div class="recap-card">
+            <h2>📋 Last-Minute <span class="grad-text">Recap</span></h2>
+            <p>One-line answers for every Data Engineering skill — perfect for the final 10 minutes before your
+                interview.</p>
+            <table class="recap">
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>One-line answer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>PySpark</td>
+                        <td>Python API for Spark: DataFrames, transformations, and actions on a cluster.</td>
+                    </tr>
+                    <tr>
+                        <td>Apache Spark</td>
+                        <td>Distributed compute engine with DAG scheduling, in-memory processing, and fault tolerance.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Spark SQL</td>
+                        <td>SQL interface over Spark DataFrames with Catalyst optimizer.</td>
+                    </tr>
+                    <tr>
+                        <td>Databricks</td>
+                        <td>Managed Spark platform with notebooks, Delta Lake, and collaborative workspaces.</td>
+                    </tr>
+                    <tr>
+                        <td>Apache Airflow</td>
+                        <td>DAG-based orchestrator: scheduler, workers, operators, and task instances.</td>
+                    </tr>
+                    <tr>
+                        <td>n8n</td>
+                        <td>Low-code workflow automation with webhooks, nodes, and visual branching.</td>
+                    </tr>
+                    <tr>
+                        <td>ETL / ELT</td>
+                        <td>Extract, Transform, Load (or Load first) — moving data from sources to warehouse.</td>
+                    </tr>
+                    <tr>
+                        <td>Data Modeling</td>
+                        <td>Conceptual → logical → physical models; star schemas for analytics.</td>
+                    </tr>
+                    <tr>
+                        <td>Data Quality</td>
+                        <td>Checks for completeness, uniqueness, validity, and consistency.</td>
+                    </tr>
+                    <tr>
+                        <td>Schema Validation</td>
+                        <td>Enforcing types and structure with Pydantic or Great Expectations.</td>
+                    </tr>
+                    <tr>
+                        <td>Pydantic</td>
+                        <td>Python library for data validation using type hints and models.</td>
+                    </tr>
+                    <tr>
+                        <td>Incremental Ingestion</td>
+                        <td>Load only new/changed rows using watermarks or CDC.</td>
+                    </tr>
+                    <tr>
+                        <td>Deduplication</td>
+                        <td>Remove duplicates via exact hash, fuzzy match, or window functions.</td>
+                    </tr>
+                    <tr>
+                        <td>Medallion Architecture</td>
+                        <td>Bronze (raw) → Silver (cleaned) → Gold (curated) layers in Delta Lake.</td>
+                    </tr>
+                    <tr>
+                        <td>Parquet</td>
+                        <td>Columnar storage with compression and predicate pushdown.</td>
+                    </tr>
+                    <tr>
+                        <td>Delta Lake</td>
+                        <td>Parquet + transaction log; supports ACID, time travel, and schema evolution.</td>
+                    </tr>
+                    <tr>
+                        <td>pandas</td>
+                        <td>Python DataFrame library for in-memory tabular data manipulation.</td>
+                    </tr>
+                    <tr>
+                        <td>NumPy</td>
+                        <td>Vectorized array operations — fast numerical computing in Python.</td>
+                    </tr>
+                    <tr>
+                        <td>Advanced SQL</td>
+                        <td>Window functions, CTEs, joins, and subqueries for complex analytics.</td>
+                    </tr>
+                    <tr>
+                        <td>Query Optimization</td>
+                        <td>Indexes, partitioning, join strategies, and EXPLAIN plans.</td>
+                    </tr>
+                    <tr>
+                        <td>Data Validation</td>
+                        <td>Automated checks before, during, and after pipeline runs.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="foot">
+        Data Engineering — Animated Study Guide · Click nodes, trace lineage, teach it back. 🎓
+    </footer>
+
+    <script>
+        /* ============================================================
+           CATEGORY STYLES
+           ============================================================ */
+        const CAT = {
+            ops: { stroke: '#fbbf24', fill: '#221a0c', dot: '#fbbf24', filter: 'url(#glow-amber)', cls: 'ops' },
+            ai: { stroke: '#a78bfa', fill: '#17112b', dot: '#a78bfa', filter: 'url(#glow-violet)', cls: 'ai' },
+            ingest: { stroke: '#22d3ee', fill: '#0b192c', dot: '#22d3ee', filter: 'url(#glow-cyan)', cls: 'ingest' },
+            store: { stroke: '#34d399', fill: '#091f1d', dot: '#34d399', filter: 'url(#glow-green)', cls: 'store' },
+        };
+        const CAT_LABEL = { ops: 'ORCHESTRATOR', ai: 'ENGINE / LOGIC', ingest: 'SOURCE / TOOL', store: 'STORAGE' };
+
+        /* ============================================================
+           ALL 11 DIAGRAMS (FIXED h:64)
+           ============================================================ */
+        const DIAGRAMS = {
+
+            /* 1. ETL / ELT */
+            etl: {
+                tab: '1 · ETL / ELT',
+                title: 'ETL / ELT Pipeline — End to End',
+                badge: 'Extract → Transform → Load',
+                sub: 'Move data from sources to a warehouse. ELT loads first and transforms inside the warehouse.',
+                nodes: [
+                    {
+                        id: 'sources', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Sources', s: 'APIs · DBs · Files',
+                        d: 'Where data originates: REST APIs, relational databases, flat files, SaaS apps, or event streams.', tech: ['REST', 'JDBC', 'S3', 'Kafka']
+                    },
+                    {
+                        id: 'extract', x: 310, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Extract', s: 'Pull raw data',
+                        d: 'Read data from sources. In ELT, this raw data is loaded straight into the warehouse staging layer.', tech: ['Airflow', 'Python', 'PySpark']
+                    },
+                    {
+                        id: 'transform', x: 510, y: 300, w: 150, h: 60, cat: 'ai', t: 'Transform', s: 'Clean · Join · Aggregate',
+                        d: 'Apply business logic: clean, deduplicate, join, and aggregate. In ELT this happens inside the warehouse with SQL.', tech: ['Spark', 'SQL', 'dbt']
+                    },
+                    {
+                        id: 'load', x: 710, y: 300, w: 150, h: 60, cat: 'store', t: 'Load', s: 'Write to target',
+                        d: 'Write the transformed data into the target warehouse or lakehouse.', tech: ['Parquet', 'Delta', 'JDBC']
+                    },
+                    {
+                        id: 'warehouse', x: 910, y: 300, w: 150, h: 60, cat: 'store', t: 'Warehouse', s: 'Query-ready',
+                        d: 'The final analytics store: Snowflake, BigQuery, Redshift, or Databricks SQL.', tech: ['Snowflake', 'BigQuery', 'Redshift']
+                    },
+                    {
+                        id: 'orchestrator', x: 510, y: 130, w: 170, h: 64, cat: 'ops', t: 'Orchestrator', s: 'Schedule + retry',
+                        d: 'Airflow or n8n schedules each stage, retries failures, and alerts on issues.', tech: ['Airflow', 'n8n', 'Prefect']
+                    },
+                ],
+                edges: [['sources', 'extract'], ['extract', 'transform'], ['transform', 'load'], ['load', 'warehouse'], ['orchestrator', 'extract'], ['orchestrator', 'transform'], ['orchestrator', 'load']]
+            },
+
+            /* 2. Spark & PySpark */
+            spark: {
+                tab: '2 · Spark + PySpark',
+                title: 'Apache Spark & PySpark Execution',
+                badge: 'Driver → DAG → Executors',
+                sub: 'PySpark is the Python API. Spark turns your code into a DAG, splits it into stages, and runs tasks on executors.',
+                nodes: [
+                    {
+                        id: 'script', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'PySpark Script', s: 'DataFrame code',
+                        d: 'Your Python code: read, filter, groupBy, join, write. Lazy — nothing runs until an action like count() or write().', tech: ['PySpark', 'DataFrame API']
+                    },
+                    {
+                        id: 'session', x: 310, y: 300, w: 170, h: 64, cat: 'ai', t: 'SparkSession', s: 'Entry point',
+                        d: 'The gateway to Spark. It holds config, connects to the cluster manager, and creates DataFrames.', tech: ['SparkSession', 'Config']
+                    },
+                    {
+                        id: 'dag', x: 520, y: 160, w: 170, h: 64, cat: 'ai', t: 'DAG Scheduler', s: 'Logical plan → stages',
+                        d: 'Builds a directed acyclic graph from transformations and splits it into stages at shuffle boundaries.', tech: ['DAG', 'Shuffle', 'Stages']
+                    },
+                    {
+                        id: 'task', x: 520, y: 440, w: 170, h: 64, cat: 'ai', t: 'Task Scheduler', s: 'Tasks to executors',
+                        d: 'Sends individual tasks to executors, retries failures, and tracks progress.', tech: ['Task', 'Retry', 'Locality']
+                    },
+                    {
+                        id: 'executors', x: 740, y: 300, w: 180, h: 64, cat: 'ingest', t: 'Executors', s: 'JVM workers',
+                        d: 'Workers that run tasks in parallel, cache data, and return results to the driver.', tech: ['Executor', 'Memory', 'Cores']
+                    },
+                    {
+                        id: 'storage', x: 960, y: 300, w: 140, h: 64, cat: 'store', t: 'Storage', s: 'HDFS · S3 · Delta',
+                        d: 'Where the data lives: HDFS, S3, ADLS, or Delta Lake. Spark reads and writes in parallel.', tech: ['S3', 'HDFS', 'Delta']
+                    },
+                ],
+                edges: [['script', 'session'], ['session', 'dag'], ['session', 'task'], ['dag', 'executors'], ['task', 'executors'], ['executors', 'storage']]
+            },
+
+            /* 3. Spark SQL + Catalyst */
+            sparksql: {
+                tab: '3 · Spark SQL',
+                title: 'Spark SQL & Catalyst Optimizer',
+                badge: 'SQL → Plan → Optimized',
+                sub: 'Catalyst turns your SQL into an optimized physical plan before execution.',
+                nodes: [
+                    {
+                        id: 'sql', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'SQL Query', s: 'SELECT · JOIN · GROUP BY',
+                        d: 'You write standard SQL. Spark parses it into a logical plan.', tech: ['SQL', 'DataFrame']
+                    },
+                    {
+                        id: 'parser', x: 290, y: 300, w: 150, h: 64, cat: 'ai', t: 'Parser', s: 'SQL → AST',
+                        d: 'Converts SQL text into an abstract syntax tree and then an unresolved logical plan.', tech: ['ANTLR', 'AST']
+                    },
+                    {
+                        id: 'logical', x: 470, y: 300, w: 160, h: 64, cat: 'ai', t: 'Logical Plan', s: 'What to compute',
+                        d: 'Describes what the query should do, without deciding how.', tech: ['LogicalPlan']
+                    },
+                    {
+                        id: 'optimizer', x: 650, y: 300, w: 170, h: 64, cat: 'ai', t: 'Optimizer', s: 'Rule + cost based',
+                        d: 'Applies rules like predicate pushdown, column pruning, and constant folding, then chooses a physical plan by cost.', tech: ['Catalyst', 'Cost model']
+                    },
+                    {
+                        id: 'physical', x: 840, y: 300, w: 160, h: 64, cat: 'ai', t: 'Physical Plan', s: 'How to execute',
+                        d: 'Chooses join strategies (broadcast, sort-merge), scan methods, and partitioning.', tech: ['Broadcast join', 'Partitioning']
+                    },
+                    {
+                        id: 'exec', x: 840, y: 480, w: 160, h: 64, cat: 'ingest', t: 'Execution', s: 'RDD jobs',
+                        d: 'The physical plan is compiled into RDD jobs and run on the cluster.', tech: ['Tungsten', 'Codegen']
+                    },
+                ],
+                edges: [['sql', 'parser'], ['parser', 'logical'], ['logical', 'optimizer'], ['optimizer', 'physical'], ['physical', 'exec']]
+            },
+
+            /* 4. Databricks + Delta Lake */
+            databricks: {
+                tab: '4 · Databricks + Delta',
+                title: 'Databricks Medallion Architecture & Delta Lake',
+                badge: 'Bronze → Silver → Gold',
+                sub: 'Delta Lake adds a transaction log to Parquet. Medallion organizes data into quality layers.',
+                nodes: [
+                    {
+                        id: 'raw', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Raw Data', s: 'Streams · Batch',
+                        d: 'Raw ingestion from sources with no cleaning. Landed as-is into Bronze.', tech: ['Auto Loader', 'Kafka', 'Batch']
+                    },
+                    {
+                        id: 'bronze', x: 300, y: 300, w: 150, h: 60, cat: 'store', t: 'Bronze', s: 'Raw · Append-only',
+                        d: 'Raw data in Delta format. Schema enforced, history kept. Nothing is lost.', tech: ['Delta Lake', 'Append']
+                    },
+                    {
+                        id: 'silver', x: 490, y: 300, w: 150, h: 60, cat: 'store', t: 'Silver', s: 'Cleaned · Deduped',
+                        d: 'Cleaned, deduplicated, and joined data. This is the trusted source for analysts.', tech: ['Delta', 'Merge', 'Dedup']
+                    },
+                    {
+                        id: 'gold', x: 680, y: 300, w: 150, h: 60, cat: 'store', t: 'Gold', s: 'Business aggregates',
+                        d: 'Curated, aggregated tables ready for dashboards and ML.', tech: ['Delta', 'Aggregates']
+                    },
+                    {
+                        id: 'delta', x: 490, y: 120, w: 170, h: 64, cat: 'ai', t: 'Delta Log', s: 'ACID · Time travel',
+                        d: 'A transaction log alongside Parquet files. Enables ACID transactions, schema evolution, and time travel.', tech: ['_delta_log', 'ACID', 'Time travel']
+                    },
+                    {
+                        id: 'tt', x: 680, y: 120, w: 170, h: 64, cat: 'ai', t: 'Time Travel', s: 'Version queries',
+                        d: 'Query any historical version of a table with VERSION AS OF or TIMESTAMP AS OF.', tech: ['VERSION AS OF', 'Audit']
+                    },
+                    {
+                        id: 'notebook', x: 300, y: 500, w: 170, h: 64, cat: 'ops', t: 'Databricks Notebook', s: 'Collaborative IDE',
+                        d: 'Where engineers write PySpark/SQL, visualize results, and schedule jobs with Workflows.', tech: ['Notebook', 'Workflows', 'Repos']
+                    },
+                ],
+                edges: [['raw', 'bronze'], ['bronze', 'silver'], ['silver', 'gold'], ['silver', 'delta'], ['delta', 'tt'], ['notebook', 'bronze'], ['notebook', 'silver']]
+            },
+
+            /* 5. Airflow + n8n */
+            orchestration: {
+                tab: '5 · Airflow + n8n',
+                title: 'Apache Airflow & n8n Orchestration',
+                badge: 'DAGs vs Visual Workflows',
+                sub: 'Airflow is code-first DAG orchestration. n8n is low-code visual automation with webhooks.',
+                nodes: [
+                    {
+                        id: 'orch', x: 110, y: 300, w: 170, h: 64, cat: 'ops', t: 'Orchestration', s: 'Schedule + monitor',
+                        d: 'The layer that decides when and in what order tasks run, retries failures, and alerts.', tech: ['Scheduler', 'Monitoring']
+                    },
+                    {
+                        id: 'airflow', x: 330, y: 180, w: 160, h: 64, cat: 'ai', t: 'Airflow DAG', s: 'Python-defined',
+                        d: 'A DAG is a Python file describing tasks and dependencies. Version-controlled and testable.', tech: ['DAG', 'Python', 'Operators']
+                    },
+                    {
+                        id: 'n8n', x: 330, y: 420, w: 160, h: 64, cat: 'ai', t: 'n8n Workflow', s: 'Visual nodes',
+                        d: 'A visual workflow builder. Nodes are connected in a canvas; ideal for webhooks and SaaS integrations.', tech: ['Nodes', 'Canvas', 'Credentials']
+                    },
+                    {
+                        id: 'scheduler', x: 550, y: 180, w: 170, h: 64, cat: 'ai', t: 'Scheduler', s: 'Triggers tasks',
+                        d: 'Airflow’s scheduler parses DAGs and triggers task instances based on schedule or dependencies.', tech: ['Cron', 'Catchup', 'Backfill']
+                    },
+                    {
+                        id: 'webhook', x: 550, y: 420, w: 170, h: 64, cat: 'ingest', t: 'Webhook Trigger', s: 'HTTP event',
+                        d: 'n8n listens for HTTP webhooks or schedules, then runs the workflow.', tech: ['Webhook', 'Cron', 'Polling']
+                    },
+                    {
+                        id: 'workers', x: 780, y: 180, w: 160, h: 64, cat: 'ingest', t: 'Workers', s: 'Run task instances',
+                        d: 'Airflow workers execute tasks in parallel using Celery, Kubernetes, or LocalExecutor.', tech: ['Celery', 'K8sExecutor']
+                    },
+                    {
+                        id: 'nodes', x: 780, y: 420, w: 160, h: 64, cat: 'ingest', t: 'Workflow Nodes', s: 'Actions + logic',
+                        d: 'n8n nodes call APIs, transform data, branch, and loop.', tech: ['HTTP Request', 'Function', 'IF']
+                    },
+                ],
+                edges: [['orch', 'airflow'], ['orch', 'n8n'], ['airflow', 'scheduler'], ['scheduler', 'workers'], ['n8n', 'webhook'], ['webhook', 'nodes']]
+            },
+
+            /* 6. Data Modeling */
+            modeling: {
+                tab: '6 · Data Modeling',
+                title: 'Data Modeling — Conceptual to Physical',
+                badge: 'Requirements → Star Schema',
+                sub: 'Model the business before you model the tables. Star schemas make analytics fast.',
+                nodes: [
+                    {
+                        id: 'req', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'Business Requirements', s: 'What questions?',
+                        d: 'Start with the questions the business needs to answer — not with tables.', tech: ['Interviews', 'Metrics']
+                    },
+                    {
+                        id: 'concept', x: 310, y: 300, w: 160, h: 64, cat: 'ai', t: 'Conceptual Model', s: 'Entities + relationships',
+                        d: 'High-level entities (Customer, Order, Product) and how they relate. No implementation detail.', tech: ['ER diagram', 'Entities']
+                    },
+                    {
+                        id: 'logical', x: 510, y: 300, w: 160, h: 64, cat: 'ai', t: 'Logical Model', s: 'Attributes + keys',
+                        d: 'Add attributes, primary keys, foreign keys, and normalization rules.', tech: ['Normalization', 'Keys']
+                    },
+                    {
+                        id: 'physical', x: 710, y: 300, w: 160, h: 64, cat: 'store', t: 'Physical Model', s: 'Tables · indexes',
+                        d: 'Concrete tables, column types, partitioning, and indexes for the target warehouse.', tech: ['DDL', 'Indexes', 'Partitions']
+                    },
+                    {
+                        id: 'star', x: 710, y: 480, w: 160, h: 64, cat: 'store', t: 'Star Schema', s: 'Fact + dimensions',
+                        d: 'A central fact table surrounded by dimension tables. Simple, fast for BI queries.', tech: ['Fact', 'Dimension', 'Snowflake']
+                    },
+                    {
+                        id: 'pydantic', x: 910, y: 300, w: 160, h: 64, cat: 'ai', t: 'Pydantic Schema', s: 'Runtime validation',
+                        d: 'Python models with type hints validate data as it enters the pipeline.', tech: ['Pydantic', 'Type hints']
+                    },
+                    {
+                        id: 'validation', x: 910, y: 480, w: 160, h: 64, cat: 'ingest', t: 'Validation', s: 'Enforce contract',
+                        d: 'Schema contracts catch bad data early, before it pollutes the warehouse.', tech: ['Pydantic', 'Great Expectations']
+                    },
+                ],
+                edges: [['req', 'concept'], ['concept', 'logical'], ['logical', 'physical'], ['physical', 'star'], ['physical', 'pydantic'], ['pydantic', 'validation']]
+            },
+
+            /* 7. Data Quality & Validation */
+            quality: {
+                tab: '7 · Data Quality',
+                title: 'Data Quality & Schema Validation',
+                badge: 'Validate → Quarantine → Clean',
+                sub: 'Catch bad data early with schema checks, Pydantic, and Great Expectations.',
+                nodes: [
+                    {
+                        id: 'raw', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Raw Data', s: 'Incoming batch',
+                        d: 'Data arrives from sources. It may have missing fields, wrong types, or duplicates.', tech: ['Files', 'Streams']
+                    },
+                    {
+                        id: 'schema', x: 310, y: 300, w: 180, h: 64, cat: 'ai', t: 'Schema Validation', s: 'Types + required fields',
+                        d: 'Check that every record matches the expected schema: field names, types, nullability.', tech: ['JSON Schema', 'Avro', 'Pydantic']
+                    },
+                    {
+                        id: 'pydantic', x: 530, y: 180, w: 170, h: 64, cat: 'ai', t: 'Pydantic', s: 'Python models',
+                        d: 'Define a model class with type hints. Pydantic validates and coerces on parse.', tech: ['BaseModel', 'Field', 'Validator']
+                    },
+                    {
+                        id: 'great', x: 530, y: 420, w: 170, h: 64, cat: 'ai', t: 'Great Expectations', s: 'Expectation suite',
+                        d: 'Declarative checks: expect_column_values_to_not_be_null, expect_column_values_to_be_unique, and more.', tech: ['Expectations', 'Checkpoints']
+                    },
+                    {
+                        id: 'checks', x: 740, y: 300, w: 170, h: 64, cat: 'ai', t: 'Quality Checks', s: 'Completeness · Uniqueness',
+                        d: 'Run the checks and compute pass/fail. Any failure can halt the pipeline or route to quarantine.', tech: ['Pass/Fail', 'Metrics']
+                    },
+                    {
+                        id: 'quarantine', x: 950, y: 180, w: 150, h: 64, cat: 'store', t: 'Quarantine', s: 'Bad rows isolated',
+                        d: 'Bad records are written to a quarantine table for investigation instead of polluting production.', tech: ['Dead letter', 'Audit']
+                    },
+                    {
+                        id: 'clean', x: 950, y: 420, w: 150, h: 64, cat: 'store', t: 'Clean Data', s: 'Trusted output',
+                        d: 'Records that pass all checks move forward to Silver/Gold layers.', tech: ['Delta', 'Warehouse']
+                    },
+                ],
+                edges: [['raw', 'schema'], ['schema', 'pydantic'], ['schema', 'great'], ['pydantic', 'checks'], ['great', 'checks'], ['checks', 'quarantine'], ['checks', 'clean']]
+            },
+
+            /* 8. Incremental + Dedup */
+            incremental: {
+                tab: '8 · Incremental + Dedup',
+                title: 'Incremental Ingestion & Deduplication',
+                badge: 'Watermark → Merge → Dedup',
+                sub: 'Load only new or changed rows, then remove duplicates before they reach the target.',
+                nodes: [
+                    {
+                        id: 'source', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Source Table', s: 'Append + updates',
+                        d: 'The source database or API where new rows and updates appear over time.', tech: ['JDBC', 'API', 'CDC']
+                    },
+                    {
+                        id: 'watermark', x: 310, y: 300, w: 160, h: 64, cat: 'ai', t: 'Watermark', s: 'Last processed timestamp',
+                        d: 'Store the max updated_at or ID from the last run. Next run reads only rows after it.', tech: ['updated_at', 'ID', 'ETag']
+                    },
+                    {
+                        id: 'query', x: 510, y: 300, w: 180, h: 64, cat: 'ingest', t: 'Incremental Query', s: 'WHERE updated_at > ?',
+                        d: 'Query only changed rows. Much cheaper than full reloads on large tables.', tech: ['WHERE', 'CDC', 'Delta CDF']
+                    },
+                    {
+                        id: 'dedup', x: 730, y: 300, w: 170, h: 64, cat: 'ai', t: 'Deduplication', s: 'Row_number / hash',
+                        d: 'Deduplicate by primary key, keeping the latest row. Use ROW_NUMBER() or dropDuplicates().', tech: ['ROW_NUMBER', 'dropDuplicates', 'Hash']
+                    },
+                    {
+                        id: 'hash', x: 730, y: 480, w: 170, h: 64, cat: 'ai', t: 'Hash Match', s: 'Detect changes',
+                        d: 'Compare row hashes to detect changed records and avoid unnecessary writes.', tech: ['MD5', 'SHA', 'Surrogate key']
+                    },
+                    {
+                        id: 'merge', x: 950, y: 300, w: 150, h: 64, cat: 'store', t: 'MERGE / Upsert', s: 'Insert + update',
+                        d: 'Use MERGE INTO to insert new rows and update existing ones atomically.', tech: ['MERGE INTO', 'Delta']
+                    },
+                    {
+                        id: 'target', x: 950, y: 480, w: 150, h: 64, cat: 'store', t: 'Target Table', s: 'Current state',
+                        d: 'The target always reflects the latest source state with no duplicates.', tech: ['Delta', 'Warehouse']
+                    },
+                ],
+                edges: [['source', 'watermark'], ['watermark', 'query'], ['query', 'dedup'], ['dedup', 'hash'], ['dedup', 'merge'], ['hash', 'merge'], ['merge', 'target']]
+            },
+
+            /* 9. Parquet & Columnar */
+            parquet: {
+                tab: '9 · Parquet Storage',
+                title: 'Parquet & Columnar Storage',
+                badge: 'Columns · Compression · Pushdown',
+                sub: 'Parquet stores data by column, compresses well, and lets engines read only the columns and row groups they need.',
+                nodes: [
+                    {
+                        id: 'row', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Row Data', s: 'CSV · JSON',
+                        d: 'Row-oriented formats store all columns of a row together. Great for writes, bad for analytics.', tech: ['CSV', 'JSON', 'Avro']
+                    },
+                    {
+                        id: 'col', x: 310, y: 300, w: 180, h: 64, cat: 'ai', t: 'Columnar Layout', s: 'Column chunks',
+                        d: 'Parquet stores each column separately. Analytics queries read only the columns they need.', tech: ['Column chunks', 'Row groups']
+                    },
+                    {
+                        id: 'compress', x: 530, y: 300, w: 170, h: 64, cat: 'ai', t: 'Compression', s: 'Snappy · Zstd',
+                        d: 'Columnar data compresses far better because values in a column are similar.', tech: ['Snappy', 'Gzip', 'Zstd']
+                    },
+                    {
+                        id: 'push', x: 530, y: 480, w: 170, h: 64, cat: 'ai', t: 'Predicate Pushdown', s: 'Skip row groups',
+                        d: 'Min/max statistics per row group let the engine skip irrelevant data entirely.', tech: ['Min/Max', 'Statistics']
+                    },
+                    {
+                        id: 'parquet', x: 740, y: 300, w: 170, h: 64, cat: 'store', t: 'Parquet File', s: 'Schema + metadata',
+                        d: 'The file contains column chunks, a footer with schema, and statistics.', tech: ['Parquet', 'Footer']
+                    },
+                    {
+                        id: 'engine', x: 950, y: 300, w: 150, h: 64, cat: 'ai', t: 'Query Engine', s: 'Spark · DuckDB',
+                        d: 'Spark, DuckDB, and Trino read Parquet in parallel and push filters down.', tech: ['Spark', 'DuckDB', 'Trino']
+                    },
+                    {
+                        id: 'fast', x: 950, y: 480, w: 150, h: 64, cat: 'store', t: 'Fast Scan', s: 'Low I/O',
+                        d: 'Only needed columns and row groups are read, so queries are dramatically faster and cheaper.', tech: ['I/O reduction']
+                    },
+                ],
+                edges: [['row', 'col'], ['col', 'compress'], ['col', 'push'], ['compress', 'parquet'], ['push', 'parquet'], ['parquet', 'engine'], ['engine', 'fast']]
+            },
+
+            /* 10. pandas & NumPy */
+            pandas: {
+                tab: '10 · pandas + NumPy',
+                title: 'pandas & NumPy — Vectorized Python',
+                badge: 'Arrays → DataFrames → Results',
+                sub: 'NumPy gives fast arrays. pandas builds DataFrames and vectorized operations on top of them.',
+                nodes: [
+                    {
+                        id: 'list', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'Python List', s: 'Slow loops',
+                        d: 'Pure Python loops over lists are slow for large data because each element is a Python object.', tech: ['for loop', 'Python objects']
+                    },
+                    {
+                        id: 'array', x: 310, y: 300, w: 160, h: 64, cat: 'ai', t: 'NumPy Array', s: 'Typed contiguous memory',
+                        d: 'NumPy stores numbers in contiguous typed arrays, so operations run in C speed.', tech: ['ndarray', 'dtype', 'Broadcasting']
+                    },
+                    {
+                        id: 'vec', x: 510, y: 300, w: 170, h: 64, cat: 'ai', t: 'Vectorized Ops', s: 'No Python loops',
+                        d: 'Operations like a + b or np.mean(arr) run on the whole array at once.', tech: ['ufunc', 'Broadcasting']
+                    },
+                    {
+                        id: 'df', x: 720, y: 300, w: 160, h: 64, cat: 'store', t: 'pandas DataFrame', s: 'Labeled columns',
+                        d: 'A table with named columns built on NumPy arrays. read_csv, merge, pivot, groupby.', tech: ['DataFrame', 'Series']
+                    },
+                    {
+                        id: 'group', x: 720, y: 480, w: 170, h: 64, cat: 'ai', t: 'GroupBy / Agg', s: 'Split → Apply → Combine',
+                        d: 'Group rows by a key and aggregate. This is the workhorse of pandas analytics.', tech: ['groupby', 'agg', 'pivot_table']
+                    },
+                    {
+                        id: 'result', x: 930, y: 300, w: 150, h: 64, cat: 'store', t: 'Result', s: 'Report / Parquet',
+                        d: 'The final DataFrame can be written to Parquet, a database, or a report.', tech: ['to_parquet', 'to_sql']
+                    },
+                ],
+                edges: [['list', 'array'], ['array', 'vec'], ['vec', 'df'], ['df', 'group'], ['df', 'result'], ['group', 'result']]
+            },
+
+            /* 11. Advanced SQL + Query Optimization */
+            sqlopt: {
+                tab: '11 · SQL + Optimization',
+                title: 'Advanced SQL & Query Optimization',
+                badge: 'Indexes · Partitioning · Joins',
+                sub: 'Write SQL that reads less data: indexes, partition pruning, and the right join strategy.',
+                nodes: [
+                    {
+                        id: 'sql', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'SQL Query', s: 'CTEs · Window functions',
+                        d: 'Advanced SQL includes window functions, CTEs, subqueries, and complex joins.', tech: ['CTE', 'Window', 'Subquery']
+                    },
+                    {
+                        id: 'parser', x: 310, y: 300, w: 160, h: 64, cat: 'ai', t: 'Parser', s: 'Query → plan',
+                        d: 'The database parses SQL into a logical plan and checks syntax and permissions.', tech: ['Parser', 'Binder']
+                    },
+                    {
+                        id: 'optimizer', x: 510, y: 300, w: 170, h: 64, cat: 'ai', t: 'Optimizer', s: 'Cost-based decisions',
+                        d: 'Chooses join order, join strategy, and scan method based on statistics.', tech: ['Cost model', 'Statistics']
+                    },
+                    {
+                        id: 'index', x: 720, y: 160, w: 160, h: 64, cat: 'ingest', t: 'Index Scan', s: 'B-tree · Bitmap',
+                        d: 'An index lets the engine find rows without scanning the whole table.', tech: ['B-tree', 'Bitmap', 'Covering']
+                    },
+                    {
+                        id: 'partition', x: 720, y: 440, w: 160, h: 64, cat: 'ingest', t: 'Partition Pruning', s: 'Skip partitions',
+                        d: 'If the query filters on the partition key, the engine only reads relevant partitions.', tech: ['Partition key', 'Pruning']
+                    },
+                    {
+                        id: 'join', x: 920, y: 300, w: 150, h: 64, cat: 'ai', t: 'Join Strategy', s: 'Hash · Merge · Nested',
+                        d: 'Hash joins for large tables, merge joins for sorted data, nested loop for tiny inputs.', tech: ['Hash', 'Merge', 'Nested loop']
+                    },
+                    {
+                        id: 'result', x: 920, y: 480, w: 150, h: 64, cat: 'store', t: 'Result', s: 'Fast query',
+                        d: 'The optimized plan returns results quickly and cheaply.', tech: ['EXPLAIN', 'ANALYZE']
+                    },
+                ],
+                edges: [['sql', 'parser'], ['parser', 'optimizer'], ['optimizer', 'index'], ['optimizer', 'partition'], ['optimizer', 'join'], ['join', 'result'], ['index', 'result'], ['partition', 'result']]
+            },
+
+        };
+
+        /* ============================================================
+           ENGINE
+           ============================================================ */
+        const svg = document.getElementById('svg');
+        const viewport = document.getElementById('viewport');
+        const edgesLayer = document.getElementById('edges-layer');
+        const packLayer = document.getElementById('packets-layer');
+        const nodesLayer = document.getElementById('nodes-layer');
+        const inspector = document.getElementById('inspector');
+        const tabsEl = document.getElementById('tabs');
+        const stageEl = document.getElementById('stage');
+
+        let currentKey = 'etl';
+        let isPlaying = true;
+        let speed = 1;
+        let selectedId = null;
+        let panX = 0, panY = 0, scale = 1;
+        let dragging = false, dragStartX = 0, dragStartY = 0;
+        let packets = [];
+        let lastTime = performance.now();
+        const NS = 'http://www.w3.org/2000/svg';
+
+        /* Tabs */
+        Object.entries(DIAGRAMS).forEach(([key, d]) => {
+            const btn = document.createElement('button');
+            btn.className = 'tab';
+            btn.textContent = d.tab;
+            btn.dataset.key = key;
+            btn.addEventListener('click', () => renderDiagram(key));
+            tabsEl.appendChild(btn);
+        });
+
+        /* Edge path */
+        function edgePath(src, dst, bend) {
+            const dx = dst.x - src.x, dy = dst.y - src.y;
+            let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
+            if (Math.abs(dx) >= Math.abs(dy)) {
+                const dir = dx >= 0 ? 1 : -1;
+                x1 = src.x + (src.w / 2) * dir; y1 = src.y;
+                x2 = dst.x - (dst.w / 2) * dir; y2 = dst.y;
+                const curve = Math.max(40, Math.abs(x2 - x1) * 0.48);
+                cx1 = x1 + curve * dir; cy1 = y1;
+                cx2 = x2 - curve * dir; cy2 = y2;
+                if (bend) { cy1 += bend; cy2 += bend; }
+            } else {
+                const dir = dy >= 0 ? 1 : -1;
+                x1 = src.x; y1 = src.y + (src.h / 2) * dir;
+                x2 = dst.x; y2 = dst.y - (dst.h / 2) * dir;
+                const curve = Math.max(35, Math.abs(y2 - y1) * 0.48);
+                cx1 = x1; cy1 = y1 + curve * dir;
+                cx2 = x2; cy2 = y2 - curve * dir;
+                if (bend) { cx1 += bend; cx2 += bend; }
+            }
+            return `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+        }
+
+        /* Inspector */
+        function renderInspector(node, diag) {
+            if (!node) {
+                inspector.innerHTML = `
+      <div>
+        <div class="insp-badge ai">STAGE INSPECTOR</div>
+        <h4 class="insp-title">${diag.title}</h4>
+        <p class="insp-desc" style="color:#94a3b8;">
+          Click any node in the diagram to highlight its upstream and downstream data lineage
+          and read a plain-English explanation of what that stage does.
+        </p>
+        <div class="insp-stats"><span>Stages</span><span>${diag.nodes.length}</span></div>
+        <div class="insp-stats"><span>Data Flows</span><span>${diag.edges.length}</span></div>
+        <div class="insp-stats"><span>Status</span><span style="color:#34d399;">Production</span></div>
+      </div>
+      <div class="insp-footer"><span>Lineage tracing: active</span></div>
+    `;
+                return;
+            }
+            const c = CAT[node.cat] || CAT.ingest;
+            inspector.innerHTML = `
+    <div>
+      <div class="insp-badge ${c.cls}">${CAT_LABEL[node.cat] || node.cat}</div>
+      <h4 class="insp-title">${node.t}</h4>
+      <p class="insp-sub">${node.s}</p>
+      <p class="insp-desc">${node.d}</p>
+      <div class="insp-label">Tech stack</div>
+      <div class="tech-tags">
+        ${node.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+      </div>
+    </div>
+    <div class="insp-footer">
+      <span>Lineage tracing: active</span>
+      <button class="clear-btn" id="clear-btn">Clear selection</button>
+    </div>
+  `;
+            const cb = document.getElementById('clear-btn');
+            if (cb) cb.addEventListener('click', () => selectNode(null));
+        }
+
+        /* Selection */
+        function selectNode(id) {
+            selectedId = id;
+            const diag = DIAGRAMS[currentKey];
+            const allNodes = nodesLayer.querySelectorAll('.fc-node');
+            const allEdges = edgesLayer.querySelectorAll('.fc-edge');
+
+            if (!id) {
+                allNodes.forEach(n => n.classList.remove('dimmed', 'selected'));
+                allEdges.forEach(e => {
+                    e.classList.remove('dimmed', 'highlighted');
+                    e.setAttribute('stroke', '#334155');
+                    e.setAttribute('marker-end', 'url(#arrow-default)');
+                });
+                renderInspector(null, diag);
+                return;
+            }
+
+            const connected = new Set([id]);
+            const connEdges = new Set();
+
+            let q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (u === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(v)) { connected.add(v); q.push(v); }
+                    }
+                });
+            }
+            q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (v === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(u)) { connected.add(u); q.push(u); }
+                    }
+                });
+            }
+
+            allNodes.forEach(el => {
+                el.classList.toggle('selected', el.dataset.id === id);
+                el.classList.toggle('dimmed', !connected.has(el.dataset.id));
+            });
+            allEdges.forEach(el => {
+                const idx = Number(el.dataset.idx);
+                const active = connEdges.has(idx);
+                el.classList.toggle('highlighted', active);
+                el.classList.toggle('dimmed', !active);
+                el.setAttribute('stroke', active ? '#22d3ee' : '#334155');
+                el.setAttribute('marker-end', active ? 'url(#arrow-cyan)' : 'url(#arrow-default)');
+            });
+
+            const node = diag.nodes.find(n => n.id === id);
+            renderInspector(node, diag);
+        }
+
+        /* Render diagram */
+        function renderDiagram(key) {
+            currentKey = key;
+            const diag = DIAGRAMS[key];
+            selectedId = null;
+            panX = 0; panY = 0; scale = 1;
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+
+            document.getElementById('stage-title').textContent = diag.title;
+            document.getElementById('stage-badge').textContent = diag.badge;
+            document.getElementById('stage-sub').textContent = diag.sub;
+
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.key === key);
+            });
+
+            edgesLayer.innerHTML = '';
+            packLayer.innerHTML = '';
+            nodesLayer.innerHTML = '';
+            packets = [];
+
+            const map = Object.fromEntries(diag.nodes.map(n => [n.id, n]));
+
+            diag.edges.forEach((edge, idx) => {
+                const [uId, vId, bend] = edge;
+                const src = map[uId], dst = map[vId];
+                if (!src || !dst) return;
+
+                const d = edgePath(src, dst, bend);
+                const path = document.createElementNS(NS, 'path');
+                path.setAttribute('d', d);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#334155');
+                path.setAttribute('stroke-width', '1.8');
+                path.setAttribute('stroke-dasharray', '5 4');
+                path.setAttribute('marker-end', 'url(#arrow-default)');
+                path.setAttribute('class', 'fc-edge');
+                path.dataset.idx = idx;
+                edgesLayer.appendChild(path);
+
+                const len = path.getTotalLength();
+                const c = CAT[src.cat] || CAT.ingest;
+                const dots = [];
+                const count = 2;
+                for (let i = 0; i < count; i++) {
+                    const circle = document.createElementNS(NS, 'circle');
+                    circle.setAttribute('r', '3.5');
+                    circle.setAttribute('fill', c.dot);
+                    circle.setAttribute('filter', c.filter);
+                    packLayer.appendChild(circle);
+                    dots.push({ circle, offset: i / count });
+                }
+                packets.push({ path, length: len, dots });
+            });
+
+            diag.nodes.forEach(node => {
+                const c = CAT[node.cat] || CAT.ingest;
+                const g = document.createElementNS(NS, 'g');
+                g.setAttribute('class', 'fc-node');
+                g.dataset.id = node.id;
+
+                const rect = document.createElementNS(NS, 'rect');
+                rect.setAttribute('x', node.x - node.w / 2);
+                rect.setAttribute('y', node.y - node.h / 2);
+                rect.setAttribute('width', node.w);
+                rect.setAttribute('height', node.h);
+                rect.setAttribute('rx', '12');
+                rect.setAttribute('fill', c.fill);
+                rect.setAttribute('stroke', c.stroke);
+                rect.setAttribute('stroke-width', '1.3');
+                rect.setAttribute('class', 'fc-node-rect');
+                g.appendChild(rect);
+
+                const bar = document.createElementNS(NS, 'rect');
+                bar.setAttribute('x', node.x - node.w / 2 + 12);
+                bar.setAttribute('y', node.y - node.h / 2);
+                bar.setAttribute('width', node.w - 24);
+                bar.setAttribute('height', '2.5');
+                bar.setAttribute('rx', '1');
+                bar.setAttribute('fill', c.stroke);
+                g.appendChild(bar);
+
+                const t1 = document.createElementNS(NS, 'text');
+                t1.setAttribute('x', node.x);
+                t1.setAttribute('y', node.y - 5);
+                t1.setAttribute('text-anchor', 'middle');
+                t1.setAttribute('fill', '#f8fafc');
+                t1.setAttribute('font-family', 'Space Grotesk, sans-serif');
+                t1.setAttribute('font-size', '11.5');
+                t1.setAttribute('font-weight', '600');
+                t1.textContent = node.t;
+                g.appendChild(t1);
+
+                const t2 = document.createElementNS(NS, 'text');
+                t2.setAttribute('x', node.x);
+                t2.setAttribute('y', node.y + 13);
+                t2.setAttribute('text-anchor', 'middle');
+                t2.setAttribute('fill', '#94a3b8');
+                t2.setAttribute('font-family', 'JetBrains Mono, monospace');
+                t2.setAttribute('font-size', '9');
+                t2.textContent = node.s;
+                g.appendChild(t2);
+
+                g.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectNode(selectedId === node.id ? null : node.id);
+                });
+
+                nodesLayer.appendChild(g);
+            });
+
+            renderInspector(null, diag);
+        }
+
+        /* Animation */
+        function animate(now) {
+            const dt = (now - lastTime) / 1000;
+            lastTime = now;
+
+            if (isPlaying) {
+                const speedPerSec = 0.28 * speed;
+                for (const p of packets) {
+                    for (const d of p.dots) {
+                        d.offset = (d.offset + speedPerSec * dt) % 1;
+                        const pt = p.path.getPointAtLength(d.offset * p.length);
+                        d.circle.setAttribute('cx', pt.x);
+                        d.circle.setAttribute('cy', pt.y);
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        /* Controls */
+        document.getElementById('btn-play').addEventListener('click', (e) => {
+            isPlaying = !isPlaying;
+            e.currentTarget.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+        });
+
+        document.querySelectorAll('#speed-group button').forEach(b => {
+            b.addEventListener('click', () => {
+                speed = Number(b.dataset.speed);
+                document.querySelectorAll('#speed-group button').forEach(x =>
+                    x.classList.toggle('active', x === b));
+            });
+        });
+
+        function updateTransform() {
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+        }
+        document.getElementById('btn-zoom-in').addEventListener('click', () => {
+            scale = Math.min(2.2, scale + 0.18); updateTransform();
+        });
+        document.getElementById('btn-zoom-out').addEventListener('click', () => {
+            scale = Math.max(0.55, scale - 0.18); updateTransform();
+        });
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            panX = 0; panY = 0; scale = 1; updateTransform(); selectNode(null);
+        });
+
+        /* Pan */
+        stageEl.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            dragging = true;
+            dragStartX = e.clientX - panX;
+            dragStartY = e.clientY - panY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            panX = e.clientX - dragStartX;
+            panY = e.clientY - dragStartY;
+            updateTransform();
+        });
+        window.addEventListener('mouseup', () => { dragging = false; });
+
+        stageEl.addEventListener('click', (e) => {
+            if (!e.target.closest('.fc-node') && selectedId) selectNode(null);
+        });
+
+        /* Touch pan */
+        let touchStartX = 0, touchStartY = 0, touchPanX = 0, touchPanY = 0;
+        stageEl.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            touchStartX = t.clientX; touchStartY = t.clientY;
+            touchPanX = panX; touchPanY = panY;
+        }, { passive: true });
+        stageEl.addEventListener('touchmove', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            panX = touchPanX + (t.clientX - touchStartX);
+            panY = touchPanY + (t.clientY - touchStartY);
+            updateTransform();
+        }, { passive: true });
+
+        /* Init */
+        window.addEventListener('load', () => {
+            renderDiagram('etl');
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+
+</html>

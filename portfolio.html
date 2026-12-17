@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rishabh Vaibhav — Gen AI Data Engineer</title>
+  <meta name="description" content="Rishabh Vaibhav — Gen AI Data Engineer with 4+ years of experience in production ETL pipelines, large-scale web scraping, anti-bot engineering, and agentic AI systems." />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#0c0d10',
+            surface: '#12141a',
+            elevated: '#161922',
+            hairline: '#242833',
+            ink: '#ededed',
+            muted: '#8e95a5',
+            accent: '#5ea8a7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #12141a;
+      --elevated: #161922;
+      --border: #242833;
+      --text: #ededed;
+      --muted: #8e95a5;
+      --accent: #5ea8a7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #0c0d10;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0d10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242833;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #363c4d;
+    }
+
+    /* Functional scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       PLAYING-CARD / MOBILE TASKBAR DECK ENGINE
+       ========================================================================= */
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 14px 0 22px;
+      touch-action: pan-y;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: 100%;
+      min-height: 760px;
+    }
+
+    @media (max-width: 768px) {
+      .deck-stage {
+        min-height: 820px;
+      }
+    }
+
+    .arch-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition:
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.42s ease,
+        border-color 0.25s ease,
+        box-shadow 0.42s ease;
+    }
+
+    /* Deck Mode Positioning */
+    .deck-mode .arch-card {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(980px, 92%);
+      margin-left: calc(min(980px, 92%) / -2);
+      will-change: transform, opacity;
+    }
+
+    .deck-mode .arch-card[data-pos="active"] {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      z-index: 30;
+      border-color: #343a4a;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      pointer-events: auto;
+    }
+
+    .deck-mode .arch-card[data-pos="prev"] {
+      transform: translate3d(-11%, 14px, 0) scale(0.93);
+      opacity: 0.42;
+      z-index: 20;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .deck-mode .arch-card[data-pos="prev"]:hover {
+      opacity: 0.62;
+      border-color: #5ea8a7;
+    }
+
+    .deck-mode .arch-card[data-pos="next"] {
+      transform: translate3d(11%, 14px, 0) scale(0.93);
+      opacity: 0.42;
+      z-index: 20;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .deck-mode .arch-card[data-pos="next"]:hover {
+      opacity: 0.62;
+      border-color: #5ea8a7;
+    }
+
+    .deck-mode .arch-card[data-pos="prev-2"] {
+      transform: translate3d(-19%, 26px, 0) scale(0.87);
+      opacity: 0.16;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .deck-mode .arch-card[data-pos="next-2"] {
+      transform: translate3d(19%, 26px, 0) scale(0.87);
+      opacity: 0.16;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .deck-mode .arch-card[data-pos="hidden"] {
+      transform: translate3d(0, 34px, 0) scale(0.84);
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Disable inner interactions on peeking side cards so clicking them switches smoothly */
+    .deck-mode .arch-card:not([data-pos="active"]) * {
+      pointer-events: none;
+    }
+
+    /* List View Mode */
+    .list-mode .deck-stage {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .list-mode .arch-card {
+      position: relative;
+      left: auto;
+      width: 100%;
+      margin-left: 0;
+      transform: none !important;
+      opacity: 1 !important;
+      z-index: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    /* Mobile Taskbar Dock */
+    .taskbar-dock {
+      background: rgba(18, 20, 26, 0.92);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .dock-pill {
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .dock-pill[aria-selected="true"] {
+      background-color: rgba(94, 168, 167, 0.14);
+      border-color: var(--accent);
+      color: #ededed;
+    }
+
+    /* =========================================================================
+       NON-CLICKABLE ANIMATED SVG BLUEPRINTS
+       ========================================================================= */
+    .blueprint-frame {
+      background-color: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .flow-line {
+      stroke-dasharray: 6 5;
+      animation: flowDash 1.8s linear infinite;
+    }
+
+    .flow-line-slow {
+      stroke-dasharray: 5 5;
+      animation: flowDash 2.6s linear infinite;
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -22;
+      }
+    }
+
+    /* Toast */
+    #toast {
+      transform: translateY(80px);
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .flow-line, .flow-line-slow {
+        animation: none;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* =========================================================================
+       PRINT / SAVE PDF STYLES — EXPANDS ALL 6 ARCHITECTURES CLEANLY
+       ========================================================================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111318 !important;
+      }
+      header, .no-print, #taskbar-controls, #mobile-menu {
+        display: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .deck-viewport {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      .deck-stage {
+        min-height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 24px !important;
+      }
+      .arch-card {
+        position: relative !important;
+        left: auto !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        transform: none !important;
+        opacity: 1 !important;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .blueprint-frame {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+      }
+      .text-ink, h1, h2, h3, h4 {
+        color: #0f172a !important;
+      }
+      .text-muted {
+        color: #475569 !important;
+      }
+      svg text {
+        fill: #0f172a !important;
+      }
+      svg rect {
+        fill: #ffffff !important;
+        stroke: #64748b !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="font-mono text-xs tracking-widest uppercase px-2 py-1 border border-hairline rounded bg-surface text-accent group-hover:border-accent transition">RV</span>
+        <span class="font-display font-semibold text-sm tracking-tight text-ink">Rishabh Vaibhav</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-mono tracking-wide text-muted">
+        <a href="#overview" class="hover:text-ink transition">Overview</a>
+        <a href="#architectures" class="hover:text-ink transition">Architectures</a>
+        <a href="#experience" class="hover:text-ink transition">Experience</a>
+        <a href="#skills" class="hover:text-ink transition">Skills</a>
+        <a href="#education" class="hover:text-ink transition">Education</a>
+        <a href="#contact" class="hover:text-ink transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-mono border border-hairline bg-surface text-ink hover:border-accent hover:text-accent transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+          Save PDF
+        </button>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-md border border-hairline bg-surface text-ink">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-surface px-5 py-4 space-y-2 text-xs font-mono">
+      <a href="#overview" class="mobile-link block py-2 text-muted hover:text-ink">Overview</a>
+      <a href="#architectures" class="mobile-link block py-2 text-muted hover:text-ink">Architectures (06)</a>
+      <a href="#experience" class="mobile-link block py-2 text-muted hover:text-ink">Experience</a>
+      <a href="#skills" class="mobile-link block py-2 text-muted hover:text-ink">Skills</a>
+      <a href="#education" class="mobile-link block py-2 text-muted hover:text-ink">Education</a>
+      <a href="#contact" class="mobile-link block py-2 text-muted hover:text-ink">Contact</a>
+      <button onclick="window.print()" class="w-full mt-2 py-2 rounded border border-hairline text-accent">Save PDF</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-16 sm:pt-24 pb-16 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-muted mb-7">
+          <span class="inline-flex items-center gap-2 text-ink">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            Immediate Joiner
+          </span>
+          <span class="text-hairline">/</span>
+          <span>Bengaluru, India</span>
+          <span class="text-hairline">/</span>
+          <span>Azure Certified (AZ-204)</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight leading-[1.04] text-ink mb-4">
+          Rishabh Vaibhav
+        </h1>
+        <p class="font-display text-lg sm:text-2xl text-accent font-medium mb-7">
+          Gen AI Data Engineer
+        </p>
+
+        <p class="text-muted text-base sm:text-[17px] leading-relaxed max-w-3xl mb-10">
+          Gen AI Data Engineer with 4+ years of experience building production ETL pipelines, large-scale scrapers and agentic AI systems. Scraped <span class="text-ink">200+ regulatory websites</span> and <span class="text-ink">20+ marketplace, social media, review and news platforms</span>, with anti-bot bypass (Cloudflare, Akamai, DataDome), CAPTCHA solving and proxy rotation. Builds PySpark pipelines on AWS and Azure with Airflow, SQL, Azure SQL, PostgreSQL, ClickHouse and Neo4j, plus RAG, multi-agent and LLM classification systems with LangChain, LangGraph, Azure OpenAI, OpenAI, Gemini and AWS Bedrock. Delivered <span class="text-ink">1TB+ monthly data processing</span> and <span class="text-ink">12+ automated pipelines</span> for Google, AuditBoard, Bank of America and Airbus.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 mb-14 no-print">
+          <a href="#architectures" class="px-5 py-2.5 rounded-md bg-accent text-canvas font-display font-semibold text-sm hover:opacity-90 transition">
+            Inspect System Architectures
+          </a>
+          <a href="mailto:rishabhvaibhav7@gmail.com" class="px-5 py-2.5 rounded-md border border-hairline bg-surface text-ink font-mono text-xs hover:border-accent transition">
+            rishabhvaibhav7@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/rishabh-vaibhav" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-md border border-hairline text-muted font-mono text-xs hover:text-ink hover:border-accent transition">
+            LinkedIn ↗
+          </a>
+          <a href="https://github.com/rishabhvaibhav" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-md border border-hairline text-muted font-mono text-xs hover:text-ink hover:border-accent transition">
+            GitHub ↗
+          </a>
+        </div>
+
+        <!-- Restrained Typographic Metrics Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline">
+          <div class="p-5 sm:p-6 border-r border-b border-hairline bg-surface/50">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-ink">4+ Years</div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1">Production Experience</div>
+          </div>
+          <div class="p-5 sm:p-6 border-r border-b border-hairline bg-surface/50">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-ink">200+ Sites</div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1">Regulatory Scraping</div>
+          </div>
+          <div class="p-5 sm:p-6 border-r border-b border-hairline bg-surface/50">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-ink">1TB+ / mo</div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1">Data Processed</div>
+          </div>
+          <div class="p-5 sm:p-6 border-r border-b border-hairline bg-surface/50">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-ink">20+ Platforms</div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1">Unified BrandOS Schema</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ASYMMETRIC OVERVIEW & CROSS-REFERENCE ==================== -->
+    <section id="overview" class="py-16 sm:py-24 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Narrative (5 cols) -->
+          <div class="lg:col-span-5 reveal">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-3">01 / Engineering Trajectory</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-5">
+              From batch ETL to autonomous agentic acquisition.
+            </h2>
+            <p class="text-sm text-muted leading-relaxed mb-4">
+              My career progressed linearly across four layers of data engineering: batch geospatial ETL for Airbus, large-scale API and browser scraping for Google and AuditBoard, multi-modal PDF/OCR extraction for Bank of America, and LLM-driven schema mapping and multi-agent browsers at Zocket.
+            </p>
+            <p class="text-sm text-muted leading-relaxed">
+              Every system is designed around three invariants: <span class="text-ink">resilient acquisition</span> against anti-bot defenses, <span class="text-ink">deterministic schema contracts</span> with versioned lineage, and <span class="text-ink">verifiable AI evaluation</span> to eliminate hallucinations.
+            </p>
+          </div>
+
+          <!-- Right Domain Cross-Reference Ledger (7 cols) -->
+          <div class="lg:col-span-7 reveal">
+            <div class="border border-hairline rounded-lg bg-surface overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-hairline font-mono text-[11px] uppercase tracking-wider text-accent">
+                    <th class="py-3 px-4 font-medium">Domain Focus</th>
+                    <th class="py-3 px-4 font-medium">Primary System</th>
+                    <th class="py-3 px-4 font-medium">Reinforcing System</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline text-muted">
+                  <tr>
+                    <td class="py-3 px-4 text-ink font-medium">Scraping at Scale</td>
+                    <td class="py-3 px-4">AuditBoard (200+ regulatory sites)</td>
+                    <td class="py-3 px-4">Zocket BrandOS (20+ platforms)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-ink font-medium">Anti-Bot & Proxies</td>
+                    <td class="py-3 px-4">Zocket (curl_cffi TLS, Chrome profiles)</td>
+                    <td class="py-3 px-4">AuditBoard (CF, Akamai, DataDome)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-ink font-medium">Incremental Pipelines</td>
+                    <td class="py-3 px-4">Airbus (bulk + weekly watermark)</td>
+                    <td class="py-3 px-4">Zocket (JSON-LD unchanged skip)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-ink font-medium">Hierarchy & Quality</td>
+                    <td class="py-3 px-4">AuditBoard (hash IDs, BFS/DFS tree)</td>
+                    <td class="py-3 px-4">AzimuthGRC (300+ page PDF trees)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-ink font-medium">RAG & Hallucination QA</td>
+                    <td class="py-3 px-4">AuditBoard (state filter, 9.5+ QA)</td>
+                    <td class="py-3 px-4">AzimuthGRC (Val compliance bot)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-ink font-medium">Agentic AI & LLMs</td>
+                    <td class="py-3 px-4">AI Multi-Agent Browser (Supervisor)</td>
+                    <td class="py-3 px-4">Zocket (LLM schema + SQL gen)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARCHITECTURE PLAYING-CARD / MOBILE TASKBAR DECK ==================== -->
+    <section id="architectures" class="py-16 sm:py-24 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Section Header + View Toggle -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">02 / System Blueprints</div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+              Production Architectures
+            </h2>
+            <p class="text-sm text-muted mt-2 max-w-2xl">
+              Six end-to-end production blueprints arranged as a swipeable card deck. Switch cards using the taskbar dock below, peeking side cards, swipe gestures, or arrow keys.
+            </p>
+          </div>
+
+          <!-- Deck View / List View Toggle -->
+          <div class="inline-flex items-center p-1 rounded-lg border border-hairline bg-surface self-start no-print">
+            <button id="btn-deck-view" class="px-3 py-1.5 rounded text-xs font-mono bg-accent/15 text-ink border border-accent/60 transition">
+              Deck View
+            </button>
+            <button id="btn-list-view" class="px-3 py-1.5 rounded text-xs font-mono text-muted hover:text-ink border border-transparent transition">
+              List View
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playing-Card Deck Viewport -->
+      <div id="arch-deck-container" class="deck-viewport deck-mode">
+        <div id="arch-deck-stage" class="deck-stage max-w-6xl mx-auto px-4 sm:px-8">
+          <!-- 6 Detailed Architecture Cards injected cleanly by JS -->
+        </div>
+      </div>
+
+      <!-- Mobile-Style Bottom Taskbar App-Switcher Dock -->
+      <div id="taskbar-controls" class="max-w-4xl mx-auto px-5 sm:px-8 mt-4 no-print">
+        <div class="taskbar-dock rounded-xl p-2 flex items-center justify-between gap-2">
+          <button id="deck-prev" aria-label="Previous Architecture" class="p-2 rounded-lg border border-hairline text-muted hover:text-ink hover:border-accent transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <div id="taskbar-pills" class="flex items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar" role="tablist">
+            <!-- Pills generated by JS -->
+          </div>
+
+          <button id="deck-next" aria-label="Next Architecture" class="p-2 rounded-lg border border-hairline text-muted hover:text-ink hover:border-accent transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-mono text-muted mt-2.5 px-1">
+          <span>Swipe, click side cards, or use ← / → keys</span>
+          <span id="deck-counter">CARD 01 / 06</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TWO-COLUMN STICKY-HEADER EXPERIENCE LEDGER ==================== -->
+    <section id="experience" class="py-16 sm:py-24 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Sticky Left Column -->
+          <div class="lg:col-span-4">
+            <div class="lg:sticky lg:top-24 reveal">
+              <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">03 / Work History</div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-4">
+                Experience &amp; Key Projects
+              </h2>
+              <p class="text-sm text-muted leading-relaxed">
+                Chronological ledger of production engineering roles across Zocket, AzimuthGRC, GlobalLogic (Google &amp; AuditBoard), and ALTEN India (Airbus), followed by independent agentic and mobile extraction systems.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column Ledger -->
+          <div class="lg:col-span-8 space-y-10">
+
+            <!-- 1. Zocket Technologies -->
+            <article class="reveal pb-10 border-b border-hairline">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3 class="font-display text-xl font-bold text-ink">Zocket Technologies</h3>
+                <span class="font-mono text-xs text-accent">Sep 2026 – Nov 2026</span>
+              </div>
+              <div class="font-mono text-xs text-muted mb-4">SDE II · Product: BrandOS · Chennai, India</div>
+              <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2.5">Project: BrandOS — Brand Intelligence Data Platform (Web Scraping, Agentic AI)</div>
+              <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
+                <li>Built web scrapers for 20+ platforms (Amazon, Flipkart, Myntra, Meesho, Google Maps store reviews, Play Store, App Store, Trustpilot, X/Twitter, Instagram, LinkedIn, Reddit, YouTube) into one unified schema using Playwright, httpx and lxml.</li>
+                <li>Replaced paid Apify and Firecrawl actors with in-house X/Twitter and Instagram scrapers capturing posts, nested comments and engagement metrics, significantly reducing third-party scraping costs.</li>
+                <li>Built anti-bot detection bypass for Akamai and Cloudflare using real Chrome profiles, TLS fingerprint impersonation (<code class="font-mono text-xs text-ink">curl_cffi</code>), session management and Bright Data proxy failover; built an in-house proxy service classifying residential vs. datacenter IPs.</li>
+                <li>Built incremental Amazon and Flipkart product and review crawlers using JSON-LD snapshots and newest-first pagination; unchanged products cost one page load per rerun.</li>
+                <li>Built ETL ingesting 20+ sources per brand: raw data lands in S3, PySpark and pandas clean it, and an LLM maps each platform's output to a common schema and generates load queries for ClickHouse and a Neo4j knowledge graph.</li>
+                <li>Classified data points with LLMs (OpenAI, Gemini) into a 16-layer taxonomy, with RAG pipelines for enrichment; delivered sentiment analysis, competitor comparison and campaign post generation.</li>
+                <li>Deployed Apache Airflow 3.2 on AWS EKS (Helm, KubernetesExecutor, git-sync); wrote DAGs for S3 Parquet to ClickHouse loads and social media ETL in a bronze/silver/gold medallion model.</li>
+                <li>Ran scrapers on Hetzner Linux servers; shipped a FastAPI crawling service with Docker and CI/CD (GitLab, GitHub Actions, SonarQube) to AWS (ECR, S3, IAM); added pytest suites, canary checks and Sentry monitoring.</li>
+              </ul>
+            </article>
+
+            <!-- 2. AzimuthGRC -->
+            <article class="reveal pb-10 border-b border-hairline">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3 class="font-display text-xl font-bold text-ink">AzimuthGRC</h3>
+                <span class="font-mono text-xs text-accent">Mar 2026 – Aug 2026</span>
+              </div>
+              <div class="font-mono text-xs text-muted mb-4">Data Engineer II · Client: Bank of America · GRC &amp; Compliance · Gurugram, India</div>
+              <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2.5">Project: Global Statutes &amp; Regulations Data Pipeline (Web Scraping, Document Extraction, RAG)</div>
+              <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
+                <li>Built an end-to-end PySpark ETL and scraping pipeline ingesting statutes and regulations from legal websites across multiple global jurisdictions, loading into Azure SQL with Pydantic schema validation.</li>
+                <li>Extracted data from regulatory PDFs of 300+ pages using PyMuPDF, RapidOCR and Unstructured, preserving section, subsection and clause hierarchy for RAG-based retrieval.</li>
+                <li>Used Tesseract OCR and LlamaIndex to clean old, handwritten and scanned PDFs that PyMuPDF could not read.</li>
+                <li>Designed regulatory document data models and Delta versioning to track revisions over time, maintaining a full audit trail for compliance reporting.</li>
+                <li>Wrote complex SQL for validation, deduplication and transformation; scheduled recurring loads with Airflow DAGs and Unix shell scripts.</li>
+                <li>Built a lawyer-facing UI that consolidates regulations from disparate websites and PDFs into one view, replacing manual cross-site review.</li>
+                <li>Fed curated data into Val, a RAG-based multi-country compliance chatbot; used GitHub Copilot and Cursor to accelerate development.</li>
+              </ul>
+            </article>
+
+            <!-- 3. GlobalLogic -->
+            <article class="reveal pb-10 border-b border-hairline">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3 class="font-display text-xl font-bold text-ink">GlobalLogic</h3>
+                <span class="font-mono text-xs text-accent">Oct 2024 – Mar 2026</span>
+              </div>
+              <div class="font-mono text-xs text-muted mb-5">Data Engineer · Clients: Google (Hyderabad) &amp; AuditBoard (Gurugram)</div>
+
+              <!-- Sub-block A: Google Schemes -->
+              <div class="mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2">Client: Google — Government Schemes Data Pipeline (LLM-Powered, Web Scraping)</div>
+                <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
+                  <li>Built LLM-powered scrapers for government schemes, NSE and BSE listings and IPO data (running continuously), news, government documents and traffic regulations using BeautifulSoup, Requests, Selenium and Playwright, with anti-bot handling and proxy rotation.</li>
+                  <li>Reverse engineered website APIs by collecting page slugs first and then calling the API directly, which was faster and more stable than browser scraping.</li>
+                  <li>Built 12+ automated ETL pipelines in Python with Pydantic schema validation and deduplication, improving processing speed by 40%; handled crawl loops and duplicate pages.</li>
+                  <li>Integrated LangChain with the internal LLM (Duckie) for entity extraction and enrichment, reducing error rate from 8% to 0.5%.</li>
+                  <li>Stored 1M+ enriched records in a Knowledge Graph with optimized indexing, improving downstream query performance by 60%; published records to Knowledge Panel for LLM-based retrieval.</li>
+                  <li>Fine-tuned a Google AI model with LoRA on source data to improve factual accuracy across government scheme entities; monitored pipeline health with CI/CD workflows and automated alerting (90% less unplanned downtime).</li>
+                </ul>
+              </div>
+
+              <!-- Sub-block B: Google Search CAC Insights -->
+              <div class="mb-6 p-4 rounded-lg border border-hairline bg-surface">
+                <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2">Client: Google — Search CAC Insights (Centralized Metadata Platform)</div>
+                <ul class="space-y-1.5 text-sm text-muted list-disc pl-4 marker:text-accent">
+                  <li>Centralized metadata repository tracking 25+ BD teams, 100+ organizations and $50M+ spend across data pipelines.</li>
+                  <li>Administered 150+ process names, pipeline metadata and feed locations, enabling collaboration for 50+ stakeholders across data engineering and analytics teams.</li>
+                  <li>Implemented metadata management and data-quality practices, including lineage tracking and schema contracts; analyzed 200+ data feeds and generated automated summaries for executive decisions.</li>
+                </ul>
+              </div>
+
+              <!-- Sub-block C: AuditBoard -->
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2">Client: AuditBoard — Regulatory Data Scraper Engine (AI Powered, Agentic Chatbot)</div>
+                <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
+                  <li>Built a RAG-ready pipeline scraping 200+ regulatory websites (UK, US, global) with BFS/DFS crawling using Requests, BeautifulSoup, Playwright and Selenium.</li>
+                  <li>Built anti-bot bypass for Cloudflare, Akamai and DataDome, CAPTCHA solving (reverse engineering and third-party services) and a self-built rotating proxy system that cut proxy cost.</li>
+                  <li>Built ETL covering extraction, cleaning and Pydantic validation: raw JSON in S3 with versioning, cleaned data in Azure SQL and Amazon RDS PostgreSQL; maintained 98% schema compliance across 1TB+ monthly data.</li>
+                  <li>Rebuilt parent-child document hierarchy (title, section, subsection, clause) with hash IDs using BFS/DFS; built PySpark jobs and partitioned Parquet outputs for downstream queries.</li>
+                  <li>Used Azure OpenAI and LangChain for clause classification (<em>shall, will, must</em>) with obligation-strength weighting, citation and section extraction for client CSV reports, and semantic tagging, reducing false positives by 65%.</li>
+                  <li>Built a jurisdiction-aware regulatory chatbot with a state filter to stop cross-state answers, and a multi-agent QA harness scoring answers against source sections (9.5+ pass threshold).</li>
+                  <li>Led a team of 5; built a Flet desktop UI monitoring 400+ scrapers; orchestrated 200+ workflows via n8n and Airflow with retry logic, removing 320+ hours/month of manual work; managed code on GitLab with SonarQube and Docker build checks.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 4. ALTEN India -->
+            <article class="reveal pb-10 border-b border-hairline">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3 class="font-display text-xl font-bold text-ink">ALTEN India</h3>
+                <span class="font-mono text-xs text-accent">Jul 2022 – Oct 2024</span>
+              </div>
+              <div class="font-mono text-xs text-muted mb-4">Data Engineer · Client: Airbus · Bangalore, India</div>
+              <div class="text-xs font-mono uppercase tracking-wider text-ink mb-2.5">Project: Flight Delay Root-Cause Analytics Platform (PySpark, Databricks)</div>
+              <ul class="space-y-2 text-sm text-muted list-disc pl-4 marker:text-accent">
+                <li>Built an end-to-end ETL pipeline on Databricks (PySpark) integrating flight operations data with weather data via REST APIs for root-cause analysis of flight delays across multiple airlines.</li>
+                <li>Processed the historical flight and weather dataset as an initial bulk load, then moved to incremental weekly ingestion, cutting processing time and compute cost.</li>
+                <li>Engineered geospatial logic using latitude/longitude to reconstruct each flight's route and correlate point-by-point weather conditions (storm, fog, wind) along the path.</li>
+                <li>Classified each flight's delay as weather-related or mechanical/operational, handling missing values with mean/median imputation per the client's no-data-loss requirement.</li>
+                <li>Pushed cleaned, classified data into SQL and built a Django interactive dashboard with dropdown filters, geospatial route maps, delay hotspots and weather overlays; optimized caching and queries for 200+ concurrent users.</li>
+              </ul>
+            </article>
+
+            <!-- 5. Key Independent Projects -->
+            <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+              <div class="p-5 rounded-lg border border-hairline bg-surface">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">Independent Project · Agentic AI</div>
+                <h4 class="font-display text-base font-bold text-ink mb-2">AI Multi-Agent Browser for Web Scraping</h4>
+                <p class="text-xs text-muted leading-relaxed">
+                  Multi-agent AI browser accepting a natural-language task and configurable data limit (<code class="font-mono text-ink">0</code> = unlimited). Coordinates Navigation, Extraction, and Validation agents under a Supervisor agent to handle dynamic JS and pagination without manual selectors, outputting deduplicated JSON/DB records with retry logic.
+                </p>
+              </div>
+              <div class="p-5 rounded-lg border border-hairline bg-surface">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">Independent Project · Extraction</div>
+                <h4 class="font-display text-base font-bold text-ink mb-2">Mobile App &amp; Dynamic Web Data Extraction</h4>
+                <p class="text-xs text-muted leading-relaxed">
+                  Built mobile app extraction using Appium and dynamic JS-heavy web extraction using Selenium, Firecrawl, and Crawl4AI for AJAX-loaded content. Implemented Redis caching, request deduplication, and structured error logging for faster runs and simplified debugging.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TYPOGRAPHIC SKILLS LEDGER ==================== -->
+    <section id="skills" class="py-16 sm:py-24 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-10 reveal">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">04 / Technical Capabilities</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+            Skills Ledger
+          </h2>
+        </div>
+
+        <div class="border-t border-hairline divide-y divide-hairline reveal">
+          <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+            <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Web Scraping &amp; Data Acquisition</div>
+            <div class="md:col-span-8 text-sm text-muted leading-relaxed">
+              Web Scraping, Web Crawling, Data Extraction, Playwright, Selenium, Scrapy, BeautifulSoup, Requests, httpx, lxml, XPath, CSS Selectors, asyncio, Crawl4AI, Firecrawl, Apify, Appium, BFS/DFS Crawling, Incremental Crawling, API Reverse Engineering, Anti-Bot Detection Bypass (Cloudflare, Akamai, DataDome), CAPTCHA Solving &amp; Reverse Engineering, Proxy Rotation, Bright Data, TLS/Browser Fingerprinting (curl_cffi), Headless Browsers, OCR (Tesseract, RapidOCR)
+            </div>
+          </div>
+
+          <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+            <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Data Engineering</div>
+            <div class="md:col-span-8 text-sm text-muted leading-relaxed">
+              PySpark, Apache Spark, Spark SQL, Databricks, Apache Airflow, n8n, ETL/ELT Pipelines, Data Modeling, Data Quality, Schema Validation, Pydantic, Incremental Ingestion, Deduplication, Medallion Architecture, Parquet, Delta Lake (Delta Versioning), pandas, NumPy, Advanced SQL, Query Optimization
+            </div>
+          </div>
+
+          <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+            <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Gen AI &amp; Agentic AI</div>
+            <div class="md:col-span-8 text-sm text-muted leading-relaxed">
+              Agentic AI, Multi-Agent Systems, Supervisor Agent Pattern, LangGraph, LangChain, LlamaIndex, RAG, Re-ranking, Guardrails, LLM Evaluation, Hallucination Control, Prompt Engineering, Structured Outputs, Azure OpenAI, OpenAI API, Google Gemini, AWS Bedrock, LLM Classification, Entity Extraction, LoRA, QLoRA Fine-Tuning, vLLM, Ollama, MLflow, Hugging Face, Vector Embeddings, Semantic Search, Vector Databases (FAISS, pgvector), Knowledge Graph (Neo4j)
+            </div>
+          </div>
+
+          <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+            <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Databases &amp; Cloud</div>
+            <div class="md:col-span-8 text-sm text-muted leading-relaxed">
+              SQL, Azure SQL, PostgreSQL, AWS RDS, ClickHouse, Neo4j, Redis, AWS (S3, EKS, ECR, IAM, EC2, Bedrock), Azure (OpenAI, SQL Database, VM), GCP (BigQuery, Cloud Storage)
+            </div>
+          </div>
+
+          <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+            <div class="md:col-span-4 font-mono text-xs font-medium text-ink">DevOps &amp; Tools</div>
+            <div class="md:col-span-8 text-sm text-muted leading-relaxed">
+              Docker, Kubernetes, Helm, Linux (Hetzner), Git, GitLab CI/CD, GitHub Actions, SonarQube, pytest, Sentry, GitHub Copilot, Cursor, Claude
+            </div>
+          </div>
+
+          <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+            <div class="md:col-span-4 font-mono text-xs font-medium text-ink">Languages, Backend &amp; UI</div>
+            <div class="md:col-span-8 text-sm text-muted leading-relaxed">
+              Python, SQL, Shell Scripting, Django, FastAPI, REST APIs, Streamlit, Flet, Grafana, Geospatial Map Visualizations
+            </div>
+          </div>
+
+          <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+            <div class="md:col-span-4 font-mono text-xs font-medium text-accent">Working Knowledge (Data)</div>
+            <div class="md:col-span-8 text-sm text-muted leading-relaxed">
+              Kafka, Spark Structured Streaming, dbt, Snowflake, Redshift, Dimensional Modeling, Great Expectations, Terraform, AWS Glue, EMR, Athena, Azure Data Factory, Hive, Hadoop, Scala
+            </div>
+          </div>
+
+          <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+            <div class="md:col-span-4 font-mono text-xs font-medium text-accent">Working Knowledge (Gen AI)</div>
+            <div class="md:col-span-8 text-sm text-muted leading-relaxed">
+              CrewAI, AutoGen, MCP, Function Calling, Hybrid Search, RAGAS, LangSmith, Langfuse, Pinecone, Qdrant, Weaviate, ChromaDB, PEFT
+            </div>
+          </div>
+
+          <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+            <div class="md:col-span-4 font-mono text-xs font-medium text-accent">Working Knowledge (Scraping)</div>
+            <div class="md:col-span-8 text-sm text-muted leading-relaxed">
+              Puppeteer, Selenium Grid, undetected-chromedriver, Nodriver, mitmproxy, HAR Analysis, JavaScript Deobfuscation, Rate Limiting, Distributed Crawling
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION & CERTIFICATIONS ==================== -->
+    <section id="education" class="py-16 sm:py-20 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-3">05 / Education</div>
+            <h3 class="font-display text-lg font-bold text-ink">Haldia Institute of Technology</h3>
+            <p class="text-sm text-muted mt-1">B.Tech, Computer Science &amp; Engineering</p>
+            <p class="font-mono text-xs text-muted mt-2">2018 – 2022 &nbsp;·&nbsp; CGPA: 7.9 / 10</p>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-3">06 / Certification</div>
+            <h3 class="font-display text-lg font-bold text-ink">Microsoft Certified: Azure Developer Associate</h3>
+            <p class="text-sm text-muted mt-1">Credential Code: AZ-204</p>
+            <p class="font-mono text-xs text-muted mt-2">Azure Compute, Storage, Security &amp; Cloud Integration</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT FOOTER ==================== -->
+    <footer id="contact" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-hairline">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">Contact</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+              Open for Gen AI, Data &amp; Scraping Engineering roles.
+            </h2>
+            <p class="text-sm text-muted mt-2">Immediate joiner · Bengaluru, India</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+            <a href="mailto:rishabhvaibhav7@gmail.com" class="px-4 py-2.5 rounded-md bg-surface border border-hairline text-ink hover:border-accent transition">
+              rishabhvaibhav7@gmail.com
+            </a>
+            <button onclick="copyEmail()" class="px-3.5 py-2.5 rounded-md border border-hairline text-muted hover:text-ink hover:border-accent transition no-print">
+              Copy Email
+            </button>
+            <a href="tel:+917061864929" class="px-4 py-2.5 rounded-md border border-hairline text-muted hover:text-ink hover:border-accent transition">
+              +91 7061864929
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-muted">
+          <div>© 2026 Rishabh Vaibhav</div>
+          <div class="flex items-center gap-5">
+            <a href="https://www.linkedin.com/in/rishabh-vaibhav" target="_blank" rel="noopener" class="hover:text-ink transition">linkedin.com/in/rishabh-vaibhav ↗</a>
+            <a href="https://github.com/rishabhvaibhav" target="_blank" rel="noopener" class="hover:text-ink transition">github.com/rishabhvaibhav ↗</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Subtle Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md bg-surface border border-accent text-xs font-mono text-ink pointer-events-none">
+    Email copied to clipboard
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. UTILITIES: CLIPBOARD & MOBILE MENU & REVEAL
+       ========================================================================= */
+    function copyEmail() {
+      const ta = document.createElement('textarea');
+      ta.value = 'rishabhvaibhav7@gmail.com';
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        clearTimeout(window.__t);
+        window.__t = setTimeout(() => toast.classList.remove('show'), 2200);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* =========================================================================
+       2. SVG BLUEPRINT BUILDER HELPERS (NON-CLICKABLE, HIGH TECHNICAL DEPTH)
+       ========================================================================= */
+    const SVG_DEFS = `
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5ea8a7" />
+        </marker>
+        <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#525a6e" />
+        </marker>
+      </defs>
+    `;
+
+    function tierBox(x, y, w, h, label) {
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="#242833" stroke-dasharray="4 4" stroke-width="1" />
+        <text x="${x + 10}" y="${y + 15}" fill="#5ea8a7" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="0.06em">${label}</text>
+      `;
+    }
+
+    function nodeBox(x, y, w, h, title, line1, line2 = '', accent = false) {
+      const stroke = accent ? '#5ea8a7' : '#2e3444';
+      const fill = accent ? '#162026' : '#12141a';
+      const yTitle = line2 ? y + 20 : (line1 ? y + 23 : y + h / 2 + 4);
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${accent ? '1.3' : '1'}" />
+        <text x="${x + w / 2}" y="${yTitle}" text-anchor="middle" fill="#ededed" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="600">${title}</text>
+        ${line1 ? `<text x="${x + w / 2}" y="${yTitle + 15}" text-anchor="middle" fill="#8e95a5" font-family="JetBrains Mono, monospace" font-size="9">${line1}</text>` : ''}
+        ${line2 ? `<text x="${x + w / 2}" y="${yTitle + 28}" text-anchor="middle" fill="#8e95a5" font-family="JetBrains Mono, monospace" font-size="8.5">${line2}</text>` : ''}
+      `;
+    }
+
+    function flowPath(d, slow = false) {
+      return `<path d="${d}" fill="none" stroke="#5ea8a7" stroke-width="1.4" marker-end="url(#arr)" class="${slow ? 'flow-line-slow' : 'flow-line'}" />`;
+    }
+
+    /* =========================================================================
+       3. ALL 6 DETAILED ARCHITECTURES DATA
+       ========================================================================= */
+    const ARCHITECTURES = [
+      {
+        code: 'ARCH-01',
+        shortLabel: '01 · BrandOS',
+        title: 'BrandOS — Brand Intelligence Data Platform',
+        company: 'Zocket Technologies · SDE II',
+        stack: 'Playwright · curl_cffi · Airflow 3.2 (EKS) · PySpark · ClickHouse · Neo4j',
+        scale: '20+ marketplaces, social, review & news platforms unified per brand; 1 page load/rerun for unchanged products via JSON-LD snapshots.',
+        decisions: [
+          'Replaced paid Apify & Firecrawl actors with in-house X/Twitter & Instagram scrapers capturing nested comments & engagement metrics.',
+          'Bypassed Akamai & Cloudflare using real Chrome profiles, curl_cffi TLS impersonation, Bright Data failover & an in-house residential/datacenter IP classifier.',
+          'Used OpenAI & Gemini to map heterogeneous platform JSONs into a common schema, auto-generate ClickHouse/Neo4j load queries & classify into a 16-layer taxonomy.'
+        ],
+        infra: 'Apache Airflow 3.2 on AWS EKS (Helm, KubernetesExecutor, git-sync), Hetzner Linux scraper nodes, FastAPI + Docker, GitLab/GitHub Actions, SonarQube, AWS ECR/S3/IAM, pytest, canary checks & Sentry.',
+        svg: `
+          <svg viewBox="0 0 960 440" class="w-full h-auto block" role="img" aria-label="Zocket BrandOS Architecture Blueprint">
+            ${SVG_DEFS}
+            ${tierBox(12, 14, 172, 412, '01 INGESTION')}
+            ${tierBox(196, 14, 206, 412, '02 ANTI-BOT & SCRAPING')}
+            ${tierBox(414, 14, 174, 412, '03 MEDALLION ETL')}
+            ${tierBox(600, 14, 166, 412, '04 LLM & TAXONOMY')}
+            ${tierBox(778, 14, 170, 412, '05 SERVING & OPS')}
+
+            <!-- Tier 1: Sources -->
+            ${nodeBox(24, 48, 148, 68, 'Marketplaces', 'Amazon, Flipkart', 'Myntra, Meesho')}
+            ${nodeBox(24, 134, 148, 68, 'Reviews & Maps', 'Google Maps Stores', 'Trustpilot, Play/App')}
+            ${nodeBox(24, 220, 148, 68, 'Social & Video', 'X/Twitter, Instagram', 'LinkedIn, Reddit, YT')}
+            ${nodeBox(24, 326, 148, 76, 'Airflow 3.2 (EKS)', 'Helm, K8sExecutor', 'git-sync DAGs', true)}
+
+            <!-- Tier 2: Anti-Bot & Scrapers -->
+            ${nodeBox(208, 48, 182, 74, 'Unified Scrapers', 'Playwright, httpx, lxml', 'FastAPI on Hetzner', true)}
+            ${nodeBox(208, 146, 182, 78, 'Anti-Bot Engine', 'Real Chrome Profiles', 'curl_cffi TLS Impersonation')}
+            ${nodeBox(208, 246, 182, 70, 'Proxy Failover', 'Bright Data + In-House', 'Resi vs Datacenter IP')}
+            ${nodeBox(208, 336, 182, 66, 'Incremental Crawler', 'JSON-LD Snapshots', 'Newest-First Pagination')}
+
+            <!-- Tier 3: Medallion ETL -->
+            ${nodeBox(426, 62, 150, 74, 'S3 Raw (Bronze)', 'Immutable Payloads', '20+ Brand Sources')}
+            ${nodeBox(426, 172, 150, 80, 'PySpark & pandas', 'Silver Cleaning', 'Dedup & Normalization', true)}
+            ${nodeBox(426, 288, 150, 74, 'S3 Parquet', 'Partitioned Silver', 'Airflow Load DAGs')}
+
+            <!-- Tier 4: LLM & Taxonomy -->
+            ${nodeBox(612, 78, 142, 86, 'LLM Schema Map', 'OpenAI & Gemini', 'Auto Load Queries', true)}
+            ${nodeBox(612, 198, 142, 80, '16-Layer Taxonomy', 'RAG Enrichment', 'Entity & Sentiment')}
+            ${nodeBox(612, 310, 142, 70, 'CI/CD & Quality', 'GitLab, SonarQube', 'pytest, Canary, Sentry')}
+
+            <!-- Tier 5: Serving -->
+            ${nodeBox(790, 56, 146, 74, 'ClickHouse OLAP', 'Fast Aggregations', 'Trends & Metrics', true)}
+            ${nodeBox(790, 162, 146, 74, 'Neo4j Graph', 'Brand -> Product', 'Review -> Theme', true)}
+            ${nodeBox(790, 272, 146, 98, 'BrandOS Insights', 'Sentiment Analysis', 'Competitor Bench')}
+            <text x="863" y="354" text-anchor="middle" fill="#5ea8a7" font-family="JetBrains Mono, monospace" font-size="8.5">+ Campaign Gen</text>
+
+            <!-- Flows -->
+            ${flowPath('M 172 82 L 208 82')}
+            ${flowPath('M 172 168 L 190 168 L 190 95 L 208 95')}
+            ${flowPath('M 172 254 L 190 254 L 190 108 L 208 108')}
+            ${flowPath('M 172 364 L 208 364', true)}
+            ${flowPath('M 299 146 L 299 122', true)}
+            ${flowPath('M 299 246 L 299 224', true)}
+            ${flowPath('M 390 85 L 426 85')}
+            ${flowPath('M 501 136 L 501 172')}
+            ${flowPath('M 501 252 L 501 288')}
+            ${flowPath('M 576 212 L 612 125')}
+            ${flowPath('M 683 164 L 683 198')}
+            ${flowPath('M 754 120 L 790 93')}
+            ${flowPath('M 754 235 L 790 199')}
+            ${flowPath('M 863 130 L 863 162', true)}
+            ${flowPath('M 863 236 L 863 272')}
+          </svg>
+        `
+      },
+      {
+        code: 'ARCH-02',
+        shortLabel: '02 · AuditBoard',
+        title: 'Regulatory Data Scraper Engine & Multi-Agent QA',
+        company: 'GlobalLogic · Client: AuditBoard (Team Lead of 5)',
+        stack: 'Playwright · BFS/DFS · PySpark · Azure SQL · RDS Postgres · Azure OpenAI · n8n',
+        scale: '200+ UK/US/global regulatory websites, 1TB+ monthly data, 98% schema compliance, 320+ manual hours/mo eliminated.',
+        decisions: [
+          'Assigned deterministic UUID + URL Hash IDs and rebuilt full parent-child statutory trees (Title -> Chapter -> Section -> Subsection -> Clause) via BFS/DFS.',
+          'Built Cloudflare, Akamai & DataDome bypass with CAPTCHA reverse-engineering and a self-built rotating proxy pool to cut commercial proxy spend.',
+          'Eliminated cross-state legal leakage in RAG via strict state filtering and gated hallucinations with a Multi-Agent QA harness (9.5+ similarity pass vs. source UUID).'
+        ],
+        infra: 'Flet Desktop UI monitoring 400+ scrapers, 200+ workflows on n8n & Airflow with retry logic, Hetzner Linux servers, GitLab CI, SonarQube & Docker build checks.',
+        svg: `
+          <svg viewBox="0 0 960 440" class="w-full h-auto block" role="img" aria-label="AuditBoard Regulatory Engine Architecture Blueprint">
+            ${SVG_DEFS}
+            ${tierBox(12, 14, 174, 412, '01 SOURCES & WAF')}
+            ${tierBox(198, 14, 176, 412, '02 CRAWLING')}
+            ${tierBox(386, 14, 186, 412, '03 HIERARCHY ETL')}
+            ${tierBox(584, 14, 176, 412, '04 LLM & STORAGE')}
+            ${tierBox(772, 14, 176, 412, '05 RAG & QA OPS')}
+
+            <!-- Tier 1 -->
+            ${nodeBox(24, 58, 150, 74, '200+ Reg Websites', 'UK, US & Global', 'State-Wise Portals')}
+            ${nodeBox(24, 168, 150, 82, 'Anti-Bot Bypass', 'Cloudflare, Akamai', 'DataDome + CAPTCHA', true)}
+            ${nodeBox(24, 286, 150, 74, 'Rotating Proxy', 'Self-Built Pool', 'Cost-Optimized')}
+
+            <!-- Tier 2 -->
+            ${nodeBox(210, 64, 152, 82, 'BFS/DFS Crawlers', 'Playwright, Selenium', 'Requests, BS4', true)}
+            ${nodeBox(210, 184, 152, 74, 'S3 Raw JSON', 'Versioned Runs', 'Diff Between Runs')}
+            ${nodeBox(210, 296, 152, 74, 'Orchestration', 'n8n + Airflow', '200+ Workflows')}
+
+            <!-- Tier 3 -->
+            ${nodeBox(398, 58, 162, 78, 'Hash ID & Tree', 'Deterministic UUID', 'Parent-Child BFS/DFS', true)}
+            ${nodeBox(398, 168, 162, 78, 'PySpark + Pydantic', '98% Schema Valid', '1TB+ Monthly Data')}
+            ${nodeBox(398, 278, 162, 82, 'S3 Prod + Parquet', 'Partitioned Output', 'Azure SQL + RDS PG')}
+
+            <!-- Tier 4 -->
+            ${nodeBox(596, 68, 152, 88, 'Azure OpenAI', 'Shall / Will / Must', 'Obligation Weighting', true)}
+            ${nodeBox(596, 192, 152, 74, 'Client CSV Report', 'Citations & Sections', '-65% False Positives')}
+            ${nodeBox(596, 300, 152, 72, 'Flet Monitor UI', '400+ Scrapers', 'Team of 5 · GitLab')}
+
+            <!-- Tier 5 -->
+            ${nodeBox(784, 68, 152, 84, 'State-Filtered RAG', 'Jurisdiction Lock', 'Zero State Leakage', true)}
+            ${nodeBox(784, 192, 152, 88, 'Multi-Agent QA', 'Score vs Source UUID', '>= 9.5 Pass Gate', true)}
+            ${nodeBox(784, 312, 152, 62, 'Docker & Sonar', 'Hetzner Linux', 'Build Checks')}
+
+            <!-- Flows -->
+            ${flowPath('M 174 95 L 210 95')}
+            ${flowPath('M 174 208 L 192 208 L 192 115 L 210 115', true)}
+            ${flowPath('M 99 286 L 99 250', true)}
+            ${flowPath('M 286 146 L 286 184')}
+            ${flowPath('M 286 296 L 286 258', true)}
+            ${flowPath('M 362 221 L 380 221 L 380 97 L 398 97')}
+            ${flowPath('M 479 136 L 479 168')}
+            ${flowPath('M 479 246 L 479 278')}
+            ${flowPath('M 560 319 L 578 319 L 578 112 L 596 112')}
+            ${flowPath('M 672 156 L 672 192')}
+            ${flowPath('M 560 302 L 764 302 L 764 110 L 784 110', true)}
+            ${flowPath('M 860 152 L 860 192')}
+          </svg>
+        `
+      },
+      {
+        code: 'ARCH-03',
+        shortLabel: '03 · AzimuthGRC',
+        title: 'Global Statutes & Regulations Pipeline (Bank of America)',
+        company: 'AzimuthGRC · Data Engineer II · GRC & Compliance',
+        stack: 'PySpark · PyMuPDF · RapidOCR · Tesseract · LlamaIndex · Azure SQL · Delta · Airflow',
+        scale: 'Multi-jurisdiction legal websites + 300+ page digital, scanned & handwritten regulatory PDFs with full audit-trail versioning.',
+        decisions: [
+          'Built a 3-track ingestion router: web scrapers for live portals, PyMuPDF/RapidOCR/Unstructured for 300+ page PDFs, and Tesseract + LlamaIndex cleanup for degraded/handwritten scans.',
+          'Reconstructed section, subsection & clause trees via font size, numbering & spatial heuristics so RAG chunks retain statutory context.',
+          'Implemented Delta versioning in Azure SQL so legal teams can audit every historical regulatory revision.'
+        ],
+        infra: 'Scheduled recurring loads via Apache Airflow DAGs & Unix shell scripts; consolidated disparate sites & PDFs into a unified Lawyer-Facing UI feeding the Val multi-country RAG chatbot.',
+        svg: `
+          <svg viewBox="0 0 960 440" class="w-full h-auto block" role="img" aria-label="AzimuthGRC Bank of America Architecture Blueprint">
+            ${SVG_DEFS}
+            ${tierBox(12, 14, 214, 412, '01 MULTI-MODAL SOURCES')}
+            ${tierBox(238, 14, 216, 412, '02 EXTRACTION & OCR')}
+            ${tierBox(466, 14, 224, 412, '03 HIERARCHY & DELTA SQL')}
+            ${tierBox(702, 14, 246, 412, '04 LAWYER UI & VAL RAG')}
+
+            <!-- Tier 1 -->
+            ${nodeBox(26, 62, 186, 74, 'Regulatory Websites', 'Global Jurisdictions', 'Live Statute Portals')}
+            ${nodeBox(26, 174, 186, 74, '300+ Page PDFs', 'Digital & Scanned', 'Unstructured Layouts')}
+            ${nodeBox(26, 286, 186, 78, 'Legacy / Handwritten', 'Degraded Archives', 'No Text Layer')}
+
+            <!-- Tier 2 -->
+            ${nodeBox(252, 62, 188, 74, 'Web Scrapers', 'Jurisdiction Parsers', 'Airflow + Shell', true)}
+            ${nodeBox(252, 174, 188, 74, 'PyMuPDF + RapidOCR', 'Unstructured Library', 'Heading Detection', true)}
+            ${nodeBox(252, 286, 188, 78, 'Tesseract + LlamaIndex', 'OCR Recovery', 'LLM Text Cleanup', true)}
+
+            <!-- Tier 3 -->
+            ${nodeBox(480, 56, 196, 82, 'Tree Reconstruction', 'Section -> Subsection', 'Clause Parent IDs')}
+            ${nodeBox(480, 170, 196, 82, 'PySpark ETL & SQL', 'Pydantic Validation', 'Complex Deduplication', true)}
+            ${nodeBox(480, 286, 196, 82, 'Azure SQL + Delta', 'Delta Versioning', 'Full Audit Trail', true)}
+
+            <!-- Tier 4 -->
+            ${nodeBox(718, 76, 214, 92, 'Lawyer-Facing UI', 'Consolidated Cross-Site', '& PDF Change Review', true)}
+            ${nodeBox(718, 212, 214, 92, 'Val RAG Chatbot', 'Multi-Country OpenAI', 'UK, US, France, India', true)}
+            ${nodeBox(718, 336, 214, 64, 'Airflow + Unix Shell', 'Recurring Schedules', 'Copilot / Cursor Dev')}
+
+            <!-- Flows -->
+            ${flowPath('M 212 99 L 252 99')}
+            ${flowPath('M 212 211 L 252 211')}
+            ${flowPath('M 212 325 L 252 325')}
+            ${flowPath('M 440 99 L 480 99')}
+            ${flowPath('M 440 211 L 460 211 L 460 112 L 480 112')}
+            ${flowPath('M 440 325 L 460 325 L 460 124 L 480 124')}
+            ${flowPath('M 578 138 L 578 170')}
+            ${flowPath('M 578 252 L 578 286')}
+            ${flowPath('M 676 312 L 696 312 L 696 122 L 718 122')}
+            ${flowPath('M 676 328 L 696 328 L 696 258 L 718 258')}
+            ${flowPath('M 718 368 L 676 368', true)}
+          </svg>
+        `
+      },
+      {
+        code: 'ARCH-04',
+        shortLabel: '04 · Google KG',
+        title: 'Government Schemes, Financial Feeds & Knowledge Graph',
+        company: 'GlobalLogic · Client: Google',
+        stack: 'Requests · Playwright · LangChain · Duckie LLM · LoRA · Knowledge Graph',
+        scale: '12+ automated pipelines, 1M+ enriched Knowledge Graph records, 40% faster processing, 60% faster queries, 90% less downtime.',
+        decisions: [
+          'Reverse-engineered myScheme & portal APIs by scraping URL slugs first and calling backend JSON endpoints directly—faster and more stable than browser automation.',
+          'Eliminated infinite crawl loops and duplicate pages via normalized visited-URL sets and content-hash deduplication with Pydantic schema validation.',
+          'Integrated LangChain + internal LLM (Duckie) and LoRA fine-tuning to cut entity extraction error rates from 8% down to 0.5%.'
+        ],
+        infra: 'Triggered via Google internal pipeline scheduler with CI/CD health checks and automated alerting; grounded Google AI Mode and Knowledge Panel answers.',
+        svg: `
+          <svg viewBox="0 0 960 440" class="w-full h-auto block" role="img" aria-label="Google Schemes and Knowledge Graph Architecture Blueprint">
+            ${SVG_DEFS}
+            ${tierBox(12, 14, 198, 412, '01 OFFICIAL SOURCES')}
+            ${tierBox(222, 14, 214, 412, '02 12+ ETL PIPELINES')}
+            ${tierBox(448, 14, 232, 412, '03 LLM & LORA ENRICH')}
+            ${tierBox(692, 14, 256, 412, '04 KG & AI GROUNDING')}
+
+            <!-- Tier 1 -->
+            ${nodeBox(24, 52, 174, 70, 'myScheme Portals', 'Slug-First API', 'Reverse Engineering')}
+            ${nodeBox(24, 138, 174, 70, 'NSE / BSE & IPOs', 'Continuous Feed', 'LLM-Resolved Paths')}
+            ${nodeBox(24, 224, 174, 70, 'Traffic & Gov Docs', 'State Police Rules', 'News & Fines')}
+            ${nodeBox(24, 322, 174, 72, 'Internal Scheduler', 'Triggers & CI/CD', '-90% Downtime', true)}
+
+            <!-- Tier 2 -->
+            ${nodeBox(234, 62, 190, 82, 'API-First Scrapers', 'Requests, BS4', 'Playwright, Selenium', true)}
+            ${nodeBox(234, 176, 190, 82, 'Loop & Dedup Guard', 'Visited URL Set', 'Content-Hash Dedup')}
+            ${nodeBox(234, 290, 190, 82, 'Pydantic Validation', 'Schema Contracts', '+40% Faster ETL')}
+
+            <!-- Tier 3 -->
+            ${nodeBox(460, 74, 208, 92, 'LangChain + Duckie', 'Internal LLM', 'Entity Extraction', true)}
+            ${nodeBox(460, 198, 208, 86, 'LoRA Fine-Tuning', 'Google AI Model', 'Error: 8% -> 0.5%', true)}
+            ${nodeBox(460, 314, 208, 68, 'Quality Alerting', 'Schema Drift Checks', 'Automated Retries')}
+
+            <!-- Tier 4 -->
+            ${nodeBox(706, 74, 228, 94, 'Knowledge Graph', '1M+ Enriched Records', '+60% Query Speed', true)}
+            ${nodeBox(706, 204, 228, 86, 'AI Mode Grounding', 'Consistent Official', 'Scheme Answers', true)}
+            ${nodeBox(706, 316, 228, 70, 'Knowledge Panel', 'Search Entity Cards', 'LLM Retrieval')}
+
+            <!-- Flows -->
+            ${flowPath('M 198 87 L 234 87')}
+            ${flowPath('M 198 173 L 214 173 L 214 103 L 234 103')}
+            ${flowPath('M 198 259 L 214 259 L 214 118 L 234 118')}
+            ${flowPath('M 198 358 L 214 358 L 214 130 L 234 130', true)}
+            ${flowPath('M 329 144 L 329 176')}
+            ${flowPath('M 329 258 L 329 290')}
+            ${flowPath('M 424 331 L 442 331 L 442 120 L 460 120')}
+            ${flowPath('M 564 166 L 564 198')}
+            ${flowPath('M 668 120 L 706 120')}
+            ${flowPath('M 668 241 L 686 241 L 686 140 L 706 140')}
+            ${flowPath('M 820 168 L 820 204')}
+            ${flowPath('M 820 290 L 820 316')}
+          </svg>
+        `
+      },
+      {
+        code: 'ARCH-05',
+        shortLabel: '05 · Airbus ETL',
+        title: 'Flight Delay Root-Cause Analytics Platform',
+        company: 'ALTEN India · Client: Airbus',
+        stack: 'Databricks · PySpark · REST Weather APIs · Geospatial Join · SQL · Django',
+        scale: 'Multi-airline historical bulk load + incremental weekly ingestion serving 200+ concurrent dashboard analysts.',
+        decisions: [
+          'Enforced Airbus’s strict zero-data-loss mandate by imputing missing telemetry with mean/median instead of dropping rows.',
+          'Transitioned from full historical reloads to watermark-based weekly incremental ingestion to slash Databricks compute cost.',
+          'Filtered delayed flights first, reconstructed route lat/long waypoints, and ran geospatial joins against wind, rain, cloud & fog thresholds.'
+        ],
+        infra: 'Databricks PySpark notebooks/jobs -> partitioned SQL store -> Django REST backend with query optimization, caching & interactive geospatial map views.',
+        svg: `
+          <svg viewBox="0 0 960 440" class="w-full h-auto block" role="img" aria-label="Airbus Flight Delay Root-Cause Architecture Blueprint">
+            ${SVG_DEFS}
+            ${tierBox(12, 14, 198, 412, '01 DUAL API INGEST')}
+            ${tierBox(222, 14, 214, 412, '02 DATABRICKS ETL')}
+            ${tierBox(448, 14, 232, 412, '03 GEOSPATIAL JOIN')}
+            ${tierBox(692, 14, 256, 412, '04 SQL & DJANGO UI')}
+
+            <!-- Tier 1 -->
+            ${nodeBox(24, 74, 174, 92, 'Airbus Flight Ops', 'Dep/Arr, Wheels-Off/In', 'Route Lat / Long')}
+            ${nodeBox(24, 236, 174, 92, 'Weather REST API', 'Wind, Rain, Cloud, Fog', 'Location + Hour Grid')}
+
+            <!-- Tier 2 -->
+            ${nodeBox(234, 62, 190, 82, 'Bulk -> Weekly Load', 'Initial History +', 'Incremental Watermark', true)}
+            ${nodeBox(234, 178, 190, 82, 'Clean & Impute', 'Mean / Median Fill', 'Strict Zero-Data-Loss')}
+            ${nodeBox(234, 294, 190, 80, 'Delay Filter', 'Isolate Delayed Flights', 'Before Weather Join')}
+
+            <!-- Tier 3 -->
+            ${nodeBox(460, 74, 208, 92, 'Route Geospatial Join', 'Lat/Long Waypoints', 'x Weather Readings', true)}
+            ${nodeBox(460, 202, 208, 86, 'Delay Classification', 'Threshold Evaluation', 'weather_issue Column', true)}
+            ${nodeBox(460, 316, 208, 66, 'Department Routing', 'Weather vs Mechanical', '& Operational Teams')}
+
+            <!-- Tier 4 -->
+            ${nodeBox(706, 68, 228, 84, 'SQL Database', 'Date Partitioned', 'Airline & Date Indexes', true)}
+            ${nodeBox(706, 186, 228, 86, 'Django REST Backend', 'Query Optimization', 'Caching (200+ Users)', true)}
+            ${nodeBox(706, 304, 228, 82, 'Analytics Dashboard', 'Airline Filters, Route', 'Maps & Weather Overlays')}
+
+            <!-- Flows -->
+            ${flowPath('M 198 120 L 234 103')}
+            ${flowPath('M 198 282 L 214 282 L 214 124 L 234 124')}
+            ${flowPath('M 329 144 L 329 178')}
+            ${flowPath('M 329 260 L 329 294')}
+            ${flowPath('M 424 334 L 442 334 L 442 120 L 460 120')}
+            ${flowPath('M 564 166 L 564 202')}
+            ${flowPath('M 564 288 L 564 316')}
+            ${flowPath('M 668 245 L 686 245 L 686 110 L 706 110')}
+            ${flowPath('M 820 152 L 820 186')}
+            ${flowPath('M 820 272 L 820 304')}
+          </svg>
+        `
+      },
+      {
+        code: 'ARCH-06',
+        shortLabel: '06 · Multi-Agent',
+        title: 'AI Multi-Agent Browser — Autonomous Web Scraper',
+        company: 'Independent Project · Agentic AI',
+        stack: 'Supervisor Agent Pattern · LangGraph · Playwright · Structured Outputs · JSON / DB',
+        scale: 'Zero-selector autonomous extraction supporting bounded runs (N records) or unlimited crawl mode (limit = 0).',
+        decisions: [
+          'Separated concerns across Supervisor, Navigation, Extraction, and Validation agents to adapt to unknown DOMs without hand-written CSS/XPath selectors.',
+          'Implemented a deterministic Limit Counter and visited-state Loop-Guard inside the Supervisor to guarantee clean termination when limit = 0.',
+          'Added Validation Agent deduplication and failed-page retry loops before persisting records to JSON or SQL stores.'
+        ],
+        infra: 'Modular multi-agent state machine with structured schema enforcement, retry backoff for dynamic JS loads, and real-time progress feedback loop.',
+        svg: `
+          <svg viewBox="0 0 960 440" class="w-full h-auto block" role="img" aria-label="AI Multi-Agent Browser Architecture Blueprint">
+            ${SVG_DEFS}
+            ${tierBox(12, 14, 192, 412, '01 TASK INPUT')}
+            ${tierBox(216, 14, 218, 412, '02 SUPERVISOR')}
+            ${tierBox(446, 14, 250, 412, '03 SPECIALIST LOOP')}
+            ${tierBox(708, 14, 240, 412, '04 OUTPUT & STATE')}
+
+            <!-- Tier 1 -->
+            ${nodeBox(24, 130, 168, 92, 'User Task Prompt', 'Plain-Language Goal', 'Target URL / Domain', true)}
+            ${nodeBox(24, 246, 168, 82, 'Data Limit Config', 'N Records or 0', '(0 = Unlimited Mode)')}
+
+            <!-- Tier 2 -->
+            ${nodeBox(228, 118, 194, 108, 'Supervisor Agent', 'Plans & Delegates', 'Tracks Record Count', true)}
+            ${nodeBox(228, 258, 194, 92, 'Loop-Guard & Stop', 'Limit Reached OR', 'No More Pages -> Halt')}
+
+            <!-- Tier 3 -->
+            ${nodeBox(460, 56, 222, 86, 'Navigation Agent', 'Opens URLs, Clicks', 'Dynamic JS & Pagination', true)}
+            ${nodeBox(460, 174, 222, 86, 'Extraction Agent', 'Reads Live DOM', 'Zero-Selector Parsing', true)}
+            ${nodeBox(460, 292, 222, 86, 'Validation Agent', 'Schema Check, Dedup', 'Failed-Load Retry', true)}
+
+            <!-- Tier 4 -->
+            ${nodeBox(722, 118, 212, 92, 'Results Store', 'Structured JSON', '& Database Output', true)}
+            ${nodeBox(722, 254, 212, 92, 'Progress Feedback', 'Extracted Count +', 'Queue State -> Sup')}
+
+            <!-- Flows -->
+            ${flowPath('M 192 172 L 228 172')}
+            ${flowPath('M 192 287 L 208 287 L 208 192 L 228 192')}
+            ${flowPath('M 325 226 L 325 258', true)}
+            ${flowPath('M 422 152 L 440 152 L 440 99 L 460 99')}
+            ${flowPath('M 571 142 L 571 174')}
+            ${flowPath('M 571 260 L 571 292')}
+            ${flowPath('M 682 335 L 702 335 L 702 164 L 722 164')}
+            ${flowPath('M 828 210 L 828 254')}
+            ${flowPath('M 722 396 L 325 396 L 325 350', true)}
+            ${flowPath('M 828 346 L 828 396 L 722 396', true)}
+          </svg>
+        `
+      }
+    ];
+
+    /* =========================================================================
+       4. PLAYING-CARD / MOBILE TASKBAR DECK CONTROLLER
+       ========================================================================= */
+    const deckContainer = document.getElementById('arch-deck-container');
+    const deckStage = document.getElementById('arch-deck-stage');
+    const taskbarPills = document.getElementById('taskbar-pills');
+    const deckCounter = document.getElementById('deck-counter');
+    const btnDeckView = document.getElementById('btn-deck-view');
+    const btnListView = document.getElementById('btn-list-view');
+    const taskbarControls = document.getElementById('taskbar-controls');
+
+    let activeIndex = 0;
+    let viewMode = 'deck'; // 'deck' | 'list'
+
+    function buildDeck() {
+      deckStage.innerHTML = '';
+      taskbarPills.innerHTML = '';
+
+      ARCHITECTURES.forEach((arch, idx) => {
+        const numStr = String(idx + 1).padStart(2, '0');
+        const totalStr = String(ARCHITECTURES.length).padStart(2, '0');
+
+        // Build Card
+        const card = document.createElement('article');
+        card.className = 'arch-card p-5 sm:p-7';
+        card.dataset.index = idx;
+        card.innerHTML = `
+          <!-- Playing-Card Top Header -->
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-hairline">
+            <div>
+              <div class="flex items-center gap-2.5 font-mono text-[11px] text-accent mb-1">
+                <span>${arch.code}</span>
+                <span class="text-hairline">/</span>
+                <span class="text-muted">${arch.company}</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ink tracking-tight">${arch.title}</h3>
+              <p class="font-mono text-[11px] text-muted mt-1">${arch.stack}</p>
+            </div>
+            <div class="font-mono text-xs px-2.5 py-1 rounded border border-hairline bg-elevated text-ink shrink-0">
+              ${numStr} / ${totalStr}
+            </div>
+          </div>
+
+          <!-- Non-Clickable Animated SVG Blueprint -->
+          <div class="blueprint-frame p-2.5 sm:p-4 mb-5 overflow-x-auto">
+            <div class="min-w-[680px]">
+              ${arch.svg}
+            </div>
+          </div>
+
+          <!-- Deep-Dive Engineering Specification Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3.5 rounded-lg border border-hairline bg-elevated/60">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-accent mb-1.5">Data Scale &amp; Throughput</div>
+              <p class="text-muted leading-relaxed">${arch.scale}</p>
+            </div>
+            <div class="p-3.5 rounded-lg border border-hairline bg-elevated/60">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-accent mb-1.5">Key Engineering Decisions</div>
+              <ul class="space-y-1.5 text-muted list-disc pl-3.5 marker:text-accent leading-relaxed">
+                ${arch.decisions.map(d => `<li>${d}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-lg border border-hairline bg-elevated/60">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-accent mb-1.5">Reliability, Infra &amp; Governance</div>
+              <p class="text-muted leading-relaxed">${arch.infra}</p>
+            </div>
+          </div>
+        `;
+
+        // Clicking a peeking side card glides it to the front
+        card.addEventListener('click', () => {
+          if (viewMode === 'deck' && idx !== activeIndex) {
+            setActiveCard(idx);
+          }
+        });
+
+        deckStage.appendChild(card);
+
+        // Build Taskbar Dock Pill
+        const pill = document.createElement('button');
+        pill.className = 'dock-pill px-3 py-1.5 rounded-lg border border-transparent font-mono text-[11px] text-muted hover:text-ink whitespace-nowrap';
+        pill.textContent = arch.shortLabel;
+        pill.setAttribute('role', 'tab');
+        pill.addEventListener('click', () => setActiveCard(idx));
+        taskbarPills.appendChild(pill);
+      });
+
+      updateDeckPositions();
+    }
+
+    function updateDeckPositions() {
+      const cards = deckStage.querySelectorAll('.arch-card');
+      const pills = taskbarPills.querySelectorAll('.dock-pill');
+      const total = cards.length;
+
+      cards.forEach((card, idx) => {
+        let diff = idx - activeIndex;
+        // Circular wrapping for smooth deck feel
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+
+        let pos = 'hidden';
+        if (diff === 0) pos = 'active';
+        else if (diff === -1) pos = 'prev';
+        else if (diff === 1) pos = 'next';
+        else if (diff === -2) pos = 'prev-2';
+        else if (diff === 2) pos = 'next-2';
+
+        card.dataset.pos = pos;
+      });
+
+      pills.forEach((pill, idx) => {
+        const selected = idx === activeIndex;
+        pill.setAttribute('aria-selected', selected ? 'true' : 'false');
+        if (selected) {
+          pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+
+      deckCounter.textContent = `CARD ${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
+      // Sync deck stage height to active card height in deck mode
+      if (viewMode === 'deck') {
+        const activeCard = cards[activeIndex];
+        if (activeCard) {
+          requestAnimationFrame(() => {
+            deckStage.style.minHeight = `${activeCard.offsetHeight + 36}px`;
+          });
+        }
+      } else {
+        deckStage.style.minHeight = 'auto';
+      }
+    }
+
+    function setActiveCard(idx) {
+      const total = ARCHITECTURES.length;
+      activeIndex = (idx + total) % total;
+      updateDeckPositions();
+    }
+
+    // Deck / List View Toggle
+    btnDeckView.addEventListener('click', () => {
+      viewMode = 'deck';
+      deckContainer.classList.add('deck-mode');
+      deckContainer.classList.remove('list-mode');
+      taskbarControls.classList.remove('hidden');
+      btnDeckView.className = 'px-3 py-1.5 rounded text-xs font-mono bg-accent/15 text-ink border border-accent/60 transition';
+      btnListView.className = 'px-3 py-1.5 rounded text-xs font-mono text-muted hover:text-ink border border-transparent transition';
+      updateDeckPositions();
+    });
+
+    btnListView.addEventListener('click', () => {
+      viewMode = 'list';
+      deckContainer.classList.remove('deck-mode');
+      deckContainer.classList.add('list-mode');
+      taskbarControls.classList.add('hidden');
+      btnListView.className = 'px-3 py-1.5 rounded text-xs font-mono bg-accent/15 text-ink border border-accent/60 transition';
+      btnDeckView.className = 'px-3 py-1.5 rounded text-xs font-mono text-muted hover:text-ink border border-transparent transition';
+      deckStage.style.minHeight = 'auto';
+    });
+
+    // Prev / Next Buttons
+    document.getElementById('deck-prev').addEventListener('click', () => setActiveCard(activeIndex - 1));
+    document.getElementById('deck-next').addEventListener('click', () => setActiveCard(activeIndex + 1));
+
+    // Keyboard Left / Right Arrows
+    window.addEventListener('keydown', (e) => {
+      if (viewMode !== 'deck') return;
+      if (e.key === 'ArrowRight') setActiveCard(activeIndex + 1);
+      if (e.key === 'ArrowLeft') setActiveCard(activeIndex - 1);
+    });
+
+    // Touch & Mouse Horizontal Swipe on Deck
+    let swipeStartX = 0;
+    let isSwiping = false;
+
+    deckContainer.addEventListener('touchstart', (e) => {
+      if (viewMode !== 'deck') return;
+      swipeStartX = e.touches[0].clientX;
+      isSwiping = true;
+    }, { passive: true });
+
+    deckContainer.addEventListener('touchend', (e) => {
+      if (!isSwiping || viewMode !== 'deck') return;
+      const dx = e.changedTouches[0].clientX - swipeStartX;
+      if (Math.abs(dx) > 48) {
+        setActiveCard(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+      isSwiping = false;
+    });
+
+    window.addEventListener('resize', () => {
+      if (viewMode === 'deck') updateDeckPositions();
+    });
+
+    // Initialize Deck on Load
+    window.addEventListener('load', buildDeck);
+  </script>
+</body>
+</html>

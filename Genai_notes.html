@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gen AI & Agentic AI — Animated Visual Study Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #050811;
+            --surface: #0b1120;
+            --cyan: #22d3ee;
+            --violet: #a78bfa;
+            --green: #34d399;
+            --amber: #fbbf24;
+            --border: #1e293b;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(34, 211, 238, .08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(167, 139, 250, .08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(34, 211, 238, .05) 0%, transparent 50%);
+        }
+
+        .glass {
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+        }
+
+        .grad-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050811;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* ---------- Header ---------- */
+        header.top {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: rgba(5, 8, 17, .8);
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+        }
+
+        .top-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #22d3ee, #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #050811;
+            font-size: 14px;
+        }
+
+        .brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 15px;
+        }
+
+        .top-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #22d3ee;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .1);
+            border: 1px solid rgba(34, 211, 238, .25);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 64px 24px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #22d3ee;
+            margin-bottom: 16px;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: #22d3ee;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 44px;
+            line-height: 1.1;
+            font-weight: 700;
+            margin: 0 0 16px;
+            letter-spacing: -.02em;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0 0 28px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stat {
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: rgba(11, 17, 32, .7);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        /* ---------- Tabs ---------- */
+        .tabs-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            color: #94a3b8;
+            transition: all .18s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, rgba(34, 211, 238, .2), rgba(167, 139, 250, .2));
+            border-color: rgba(34, 211, 238, .5);
+            color: #a5f3fc;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(34, 211, 238, .12);
+        }
+
+        /* ---------- Workspace ---------- */
+        .workspace-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+
+        .stage-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .stage-topbar {
+            padding: 16px 22px;
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(15, 23, 42, .5);
+        }
+
+        .stage-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .stage-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+        }
+
+        .stage-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin: 4px 0 0;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ctrl-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+            transition: .15s;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(34, 211, 238, .22);
+        }
+
+        .ctrl-group {
+            display: inline-flex;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .ctrl-group button {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 10px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            border: none;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .ctrl-group button:hover {
+            color: #fff;
+            background: #1e293b;
+        }
+
+        .ctrl-group button.active {
+            background: rgba(34, 211, 238, .2);
+            color: #67e8f9;
+            font-weight: 600;
+        }
+
+        .ctrl-group button+button {
+            border-left: 1px solid #334155;
+        }
+
+        /* ---------- SVG Stage ---------- */
+        .stage {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(34, 211, 238, .04) 0%, transparent 70%),
+                linear-gradient(rgba(148, 163, 184, .04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, .04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            background-color: #060a14;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .stage:active {
+            cursor: grabbing;
+        }
+
+        .stage svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .legend-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .hint {
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        /* ---------- Inspector ---------- */
+        .inspector {
+            border-left: 1px solid rgba(148, 163, 184, .12);
+            background: rgba(2, 6, 16, .7);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .insp-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .insp-badge.ops {
+            background: rgba(251, 191, 36, .15);
+            color: #fcd34d;
+            border: 1px solid rgba(251, 191, 36, .35);
+        }
+
+        .insp-badge.ai {
+            background: rgba(167, 139, 250, .15);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, .35);
+        }
+
+        .insp-badge.ingest {
+            background: rgba(34, 211, 238, .15);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .35);
+        }
+
+        .insp-badge.store {
+            background: rgba(52, 211, 153, .15);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, .35);
+        }
+
+        .insp-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 4px;
+        }
+
+        .insp-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #67e8f9;
+            margin: 0 0 14px;
+        }
+
+        .insp-desc {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin: 0 0 18px;
+        }
+
+        .insp-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #475569;
+            margin: 0 0 8px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, .9);
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        .insp-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #475569;
+        }
+
+        .clear-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #22d3ee;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            text-decoration: underline;
+        }
+
+        .insp-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-top: 14px;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+        }
+
+        .insp-stats span:first-child {
+            color: #475569;
+        }
+
+        .insp-stats span:last-child {
+            color: #67e8f9;
+        }
+
+        /* ---------- SVG node/edge styles ---------- */
+        .fc-node {
+            cursor: pointer;
+            transition: opacity .25s ease;
+        }
+
+        .fc-node:hover .fc-node-rect {
+            stroke-width: 2.2;
+            filter: drop-shadow(0 0 10px rgba(34, 211, 238, .45));
+        }
+
+        .fc-node.dimmed {
+            opacity: .18;
+        }
+
+        .fc-node.selected .fc-node-rect {
+            stroke-width: 2.6;
+            filter: drop-shadow(0 0 16px rgba(34, 211, 238, .85));
+        }
+
+        .fc-edge {
+            transition: opacity .25s ease;
+        }
+
+        .fc-edge.dimmed {
+            opacity: .1;
+        }
+
+        .fc-edge.highlighted {
+            stroke-width: 2.4;
+            opacity: 1;
+        }
+
+        /* ---------- Recap ---------- */
+        .recap-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .recap-card {
+            border-radius: 18px;
+            padding: 32px;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .recap-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 6px;
+        }
+
+        .recap-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0 0 22px;
+        }
+
+        table.recap {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table.recap th {
+            text-align: left;
+            padding: 10px 12px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        table.recap td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(30, 41, 59, .6);
+            color: #cbd5e1;
+            vertical-align: top;
+        }
+
+        table.recap td:first-child {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: #67e8f9;
+            white-space: nowrap;
+        }
+
+        table.recap tr:hover td {
+            background: rgba(34, 211, 238, .04);
+        }
+
+        footer.foot {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(148, 163, 184, .12);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #475569;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width:1040px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .inspector {
+                border-left: none;
+                border-top: 1px solid rgba(148, 163, 184, .12);
+            }
+
+            .stage {
+                height: 460px;
+            }
+        }
+
+        @media (max-width:640px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .stage {
+                height: 380px;
+            }
+
+            .stage-topbar {
+                padding: 12px 14px;
+            }
+
+            .stage-title {
+                font-size: 14px;
+            }
+
+            .tab {
+                font-size: 10.5px;
+                padding: 7px 10px;
+            }
+
+            .hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <!-- ================= HEADER ================= -->
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="#top">
+                <div class="brand-mark">AI</div>
+                <span class="brand-text">Gen AI · Agentic AI Study Guide</span>
+            </a>
+            <span class="top-badge">15 Animated Topics</span>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+        <div class="hero-tag">Interview Preparation · Explained Like a Teacher</div>
+        <h1>Every Gen AI &amp; Agentic AI topic,<br><span class="grad-text">animated and explained.</span></h1>
+        <p>
+            Each diagram below is a live flowchart. Glowing packets trace how data moves through the system.
+            <strong style="color:#e2e8f0;">Click any node</strong> to see its simple-English explanation, the exact tech
+            stack,
+            and its upstream/downstream lineage. Read it like a class — one topic at a time.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">15</div>
+                <div class="stat-lbl">Animated Diagrams</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">90+</div>
+                <div class="stat-lbl">Clickable Nodes</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-lbl">Plain-English</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">0</div>
+                <div class="stat-lbl">Images Needed</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TABS ================= -->
+    <div class="tabs-wrap">
+        <div class="tabs" id="tabs"></div>
+    </div>
+
+    <!-- ================= WORKSPACE ================= -->
+    <div class="workspace-wrap">
+        <div class="workspace">
+
+            <!-- Stage -->
+            <div class="stage-col">
+                <div class="stage-topbar">
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                            <h3 class="stage-title" id="stage-title">—</h3>
+                            <span class="stage-badge" id="stage-badge">—</span>
+                        </div>
+                        <p class="stage-sub" id="stage-sub">—</p>
+                    </div>
+                    <div class="controls">
+                        <button class="ctrl-btn" id="btn-play">⏸ Pause</button>
+                        <div class="ctrl-group" id="speed-group">
+                            <button data-speed="0.5">0.5x</button>
+                            <button data-speed="1" class="active">1x</button>
+                            <button data-speed="2">2x</button>
+                        </div>
+                        <div class="ctrl-group">
+                            <button id="btn-zoom-in" title="Zoom In">+</button>
+                            <button id="btn-zoom-out" title="Zoom Out">−</button>
+                            <button id="btn-reset" title="Reset View">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage" id="stage">
+                    <svg id="svg" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-violet" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-green" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-amber" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                            </marker>
+                            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                            </marker>
+                        </defs>
+                        <g id="viewport">
+                            <g id="edges-layer"></g>
+                            <g id="packets-layer"></g>
+                            <g id="nodes-layer"></g>
+                        </g>
+                    </svg>
+
+                    <div class="legend">
+                        <div class="legend-box">
+                            <span class="legend-item"><span class="dot" style="background:#22d3ee"></span>Input /
+                                Tool</span>
+                            <span class="legend-item"><span class="dot" style="background:#a78bfa"></span>AI /
+                                LLM</span>
+                            <span class="legend-item"><span class="dot" style="background:#34d399"></span>Storage</span>
+                            <span class="legend-item"><span class="dot"
+                                    style="background:#fbbf24"></span>Orchestrator</span>
+                        </div>
+                        <div class="hint">Drag to pan · Click a node to inspect</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inspector -->
+            <aside class="inspector" id="inspector"></aside>
+        </div>
+    </div>
+
+    <!-- ================= RECAP ================= -->
+    <section class="recap-wrap">
+        <div class="recap-card">
+            <h2>📋 Last-Minute <span class="grad-text">Recap</span></h2>
+            <p>One-line answers for every topic — perfect for the final 10 minutes before your interview.</p>
+            <table class="recap">
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>One-line answer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Agentic AI</td>
+                        <td>An LLM that can plan, call tools, observe results, and loop until a goal is met.</td>
+                    </tr>
+                    <tr>
+                        <td>Multi-Agent</td>
+                        <td>Several specialised agents collaborating, each with its own tools and prompt.</td>
+                    </tr>
+                    <tr>
+                        <td>Supervisor pattern</td>
+                        <td>A central LLM that routes tasks to specialists and synthesises their results.</td>
+                    </tr>
+                    <tr>
+                        <td>LangGraph</td>
+                        <td>Graph-based orchestration for stateful agents: nodes, conditional edges, and checkpoints.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>LangChain</td>
+                        <td>Standard components (prompts, models, retrievers, tools) glued into chains.</td>
+                    </tr>
+                    <tr>
+                        <td>LlamaIndex</td>
+                        <td>Data framework specialised for RAG: ingestion, indexing, and query engines.</td>
+                    </tr>
+                    <tr>
+                        <td>RAG</td>
+                        <td>Retrieve relevant chunks → add to prompt → generate a grounded answer.</td>
+                    </tr>
+                    <tr>
+                        <td>Re-ranking</td>
+                        <td>A cross-encoder re-scores retrieved chunks to keep only the truly relevant ones.</td>
+                    </tr>
+                    <tr>
+                        <td>Guardrails</td>
+                        <td>Checks at input, retrieval, and output to block injection, PII, and hallucinations.</td>
+                    </tr>
+                    <tr>
+                        <td>Hallucination control</td>
+                        <td>Grounded prompts, citation enforcement, self-consistency, and confidence thresholds.</td>
+                    </tr>
+                    <tr>
+                        <td>Prompt engineering</td>
+                        <td>Zero-shot, few-shot, chain-of-thought, ReAct, and role prompting.</td>
+                    </tr>
+                    <tr>
+                        <td>Structured outputs</td>
+                        <td>Force the model to fill a JSON schema so code can parse it reliably.</td>
+                    </tr>
+                    <tr>
+                        <td>Azure OpenAI</td>
+                        <td>OpenAI models inside Azure with private networking, RBAC, and compliance.</td>
+                    </tr>
+                    <tr>
+                        <td>OpenAI API</td>
+                        <td>Direct chat completions, function calling, JSON mode, and embeddings endpoints.</td>
+                    </tr>
+                    <tr>
+                        <td>Google Gemini</td>
+                        <td>Google's multimodal model family: text, image, audio, and video in one model.</td>
+                    </tr>
+                    <tr>
+                        <td>AWS Bedrock</td>
+                        <td>Managed multi-model API with built-in Knowledge Bases, guardrails, and agents.</td>
+                    </tr>
+                    <tr>
+                        <td>Classification</td>
+                        <td>Use the LLM to assign one label from a fixed set to a piece of text.</td>
+                    </tr>
+                    <tr>
+                        <td>Entity extraction</td>
+                        <td>Pull out names, dates, and organisations as structured spans.</td>
+                    </tr>
+                    <tr>
+                        <td>LoRA</td>
+                        <td>Fine-tune only small adapter matrices while freezing the base model.</td>
+                    </tr>
+                    <tr>
+                        <td>QLoRA</td>
+                        <td>LoRA + 4-bit quantised base, enabling fine-tuning on a single consumer GPU.</td>
+                    </tr>
+                    <tr>
+                        <td>vLLM</td>
+                        <td>High-throughput serving with continuous batching and PagedAttention.</td>
+                    </tr>
+                    <tr>
+                        <td>Ollama</td>
+                        <td>One-command local LLM runner for prototyping on a laptop.</td>
+                    </tr>
+                    <tr>
+                        <td>MLflow</td>
+                        <td>Experiment tracking, prompt versioning, and tracing for LLM apps.</td>
+                    </tr>
+                    <tr>
+                        <td>Hugging Face</td>
+                        <td>The hub for downloading and sharing models, datasets, and demos.</td>
+                    </tr>
+                    <tr>
+                        <td>Vector embeddings</td>
+                        <td>Numeric representations of meaning — similar texts have similar vectors.</td>
+                    </tr>
+                    <tr>
+                        <td>Semantic search</td>
+                        <td>Search by meaning using vector similarity instead of keyword matching.</td>
+                    </tr>
+                    <tr>
+                        <td>FAISS</td>
+                        <td>Meta's library for billion-scale similarity search (IVF, HNSW, PQ).</td>
+                    </tr>
+                    <tr>
+                        <td>pgvector</td>
+                        <td>Postgres extension adding vector storage and similarity search to a relational DB.</td>
+                    </tr>
+                    <tr>
+                        <td>Knowledge Graph</td>
+                        <td>Facts stored as nodes and edges — great for multi-hop reasoning.</td>
+                    </tr>
+                    <tr>
+                        <td>Neo4j</td>
+                        <td>The leading graph database, queried with Cypher.</td>
+                    </tr>
+                    <tr>
+                        <td>GraphRAG</td>
+                        <td>RAG over a knowledge graph — combines structured traversal with semantic retrieval.</td>
+                    </tr>
+                    <tr>
+                        <td>LLM evaluation</td>
+                        <td>Measure faithfulness, relevance, and correctness with RAGAS and LLM-as-judge.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="foot">
+        Gen AI &amp; Agentic AI — Animated Study Guide · Click nodes, trace lineage, teach it back. 🎓
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        /* ============================================================
+           CATEGORY STYLES
+           ============================================================ */
+        const CAT = {
+            ops: { stroke: '#fbbf24', fill: '#221a0c', dot: '#fbbf24', filter: 'url(#glow-amber)', cls: 'ops' },
+            ai: { stroke: '#a78bfa', fill: '#17112b', dot: '#a78bfa', filter: 'url(#glow-violet)', cls: 'ai' },
+            ingest: { stroke: '#22d3ee', fill: '#0b192c', dot: '#22d3ee', filter: 'url(#glow-cyan)', cls: 'ingest' },
+            store: { stroke: '#34d399', fill: '#091f1d', dot: '#34d399', filter: 'url(#glow-green)', cls: 'store' },
+        };
+        const CAT_LABEL = { ops: 'ORCHESTRATOR', ai: 'AI / LLM', ingest: 'INPUT / TOOL', store: 'STORAGE' };
+
+        /* ============================================================
+           ALL 15 DIAGRAMS
+           ============================================================ */
+        const DIAGRAMS = {
+
+            /* ---------- 1. AGENTIC LOOP ---------- */
+            agentic: {
+                tab: '1 · Agentic Loop',
+                title: 'Agentic AI — The Reasoning Loop',
+                badge: 'Plan → Act → Observe → Reflect',
+                sub: 'An agent is an LLM with tools, memory, and a loop. It keeps working until the goal is met.',
+                nodes: [
+                    {
+                        id: 'goal', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'User Goal', s: 'Plain-English objective',
+                        d: 'The user describes what they want in normal language. The goal is the anchor everything else points back to.', tech: ['Natural language', 'Goal state']
+                    },
+                    {
+                        id: 'plan', x: 330, y: 160, w: 170, h: 68, cat: 'ai', t: 'Planner (LLM)', s: 'Break goal into steps',
+                        d: 'The LLM reads the goal and writes a short plan: first search, then calculate, then summarise. It decides the next action.', tech: ['LLM', 'Chain-of-Thought', 'ReAct']
+                    },
+                    {
+                        id: 'mem', x: 330, y: 440, w: 160, h: 64, cat: 'store', t: 'Memory', s: 'Scratchpad + long-term',
+                        d: 'Short-term memory holds the current conversation. Long-term memory (usually a vector store) remembers facts across sessions.', tech: ['Conversation buffer', 'Vector store']
+                    },
+                    {
+                        id: 'tool', x: 570, y: 440, w: 160, h: 64, cat: 'ingest', t: 'Tool Call', s: 'API / DB / search',
+                        d: 'The agent calls an external function — a weather API, a database query, a calculator. This is how it touches the real world.', tech: ['Function calling', 'APIs', 'Code interpreter']
+                    },
+                    {
+                        id: 'obs', x: 570, y: 160, w: 160, h: 64, cat: 'ingest', t: 'Observation', s: 'Tool result returns',
+                        d: 'The tool sends back a result. The agent reads it and adds it to memory before deciding what to do next.', tech: ['Tool output', 'State update']
+                    },
+                    {
+                        id: 'reflect', x: 790, y: 300, w: 170, h: 68, cat: 'ai', t: 'Reflect / Check', s: 'Is the goal met?',
+                        d: 'The LLM checks its work. If the goal is met, it finishes. If not, it loops back to the planner with the new information.', tech: ['Self-critique', 'Stopping condition']
+                    },
+                    {
+                        id: 'answer', x: 980, y: 300, w: 150, h: 64, cat: 'ops', t: 'Final Answer', s: 'Delivered to user',
+                        d: 'The agent returns a grounded answer, often with citations to the tool outputs it used.', tech: ['Response', 'Citations']
+                    },
+                ],
+                edges: [['goal', 'plan'], ['plan', 'mem'], ['mem', 'tool'], ['tool', 'obs'], ['obs', 'reflect'], ['reflect', 'plan'], ['reflect', 'answer']]
+            },
+
+            /* ---------- 2. SUPERVISOR ---------- */
+            supervisor: {
+                tab: '2 · Supervisor',
+                title: 'Supervisor Agent Pattern',
+                badge: 'Manager + Specialists',
+                sub: 'A central LLM routes each task to the right specialist and stitches the results together.',
+                nodes: [
+                    {
+                        id: 'user', x: 110, y: 300, w: 150, h: 64, cat: 'ops', t: 'User Request', s: 'Incoming question',
+                        d: 'The user asks something that needs more than one skill — for example, research this and write a report.', tech: ['Chat', 'API request']
+                    },
+                    {
+                        id: 'sup', x: 340, y: 300, w: 180, h: 72, cat: 'ai', t: 'Supervisor Agent', s: 'Route + synthesise',
+                        d: 'The supervisor does not do the work itself. It reads the request, decides which specialist should handle it, and later combines their outputs.', tech: ['LLM router', 'LangGraph', 'State machine']
+                    },
+                    {
+                        id: 'res', x: 620, y: 130, w: 165, h: 64, cat: 'ingest', t: 'Researcher Agent', s: 'Web + docs',
+                        d: 'Specialist for search and retrieval. It has its own tools and a focused prompt.', tech: ['Search tool', 'RAG', 'Citations']
+                    },
+                    {
+                        id: 'code', x: 620, y: 250, w: 165, h: 64, cat: 'ingest', t: 'Coder Agent', s: 'Write + run code',
+                        d: 'Specialist for writing and executing code. It can call a sandbox or interpreter.', tech: ['Code interpreter', 'Sandbox']
+                    },
+                    {
+                        id: 'analyst', x: 620, y: 370, w: 165, h: 64, cat: 'ingest', t: 'Analyst Agent', s: 'Data + charts',
+                        d: 'Specialist for querying databases and producing analysis.', tech: ['SQL tool', 'Dataframes']
+                    },
+                    {
+                        id: 'reviewer', x: 620, y: 490, w: 165, h: 64, cat: 'ingest', t: 'Reviewer Agent', s: 'Check + critique',
+                        d: 'Reads the draft and flags errors. The supervisor can send work back for revision.', tech: ['Critique prompt', 'Rubric']
+                    },
+                    {
+                        id: 'mem', x: 340, y: 500, w: 165, h: 64, cat: 'store', t: 'Shared Memory', s: 'State across agents',
+                        d: 'A shared store so every specialist sees the same context and the supervisor can track progress.', tech: ['State dict', 'Vector store']
+                    },
+                    {
+                        id: 'final', x: 880, y: 300, w: 160, h: 64, cat: 'ops', t: 'Final Answer', s: 'Synthesised result',
+                        d: 'The supervisor merges the outputs of the specialists into one coherent answer for the user.', tech: ['Synthesis prompt']
+                    },
+                ],
+                edges: [['user', 'sup'], ['sup', 'res'], ['res', 'sup'], ['sup', 'code'], ['code', 'sup'], ['sup', 'analyst'], ['analyst', 'sup'], ['sup', 'reviewer'], ['sup', 'final'], ['sup', 'mem']]
+            },
+
+            /* ---------- 3. LANGGRAPH ---------- */
+            langgraph: {
+                tab: '3 · LangGraph',
+                title: 'LangGraph — Stateful Agent Graph',
+                badge: 'Nodes + Conditional Edges',
+                sub: 'A flowchart the LLM walks through. State travels between nodes; conditional edges decide the next step.',
+                nodes: [
+                    {
+                        id: 'start', x: 110, y: 300, w: 110, h: 56, cat: 'ops', t: 'START', s: 'Entry point',
+                        d: 'Where the graph begins. The initial state is created here.', tech: ['State init']
+                    },
+                    {
+                        id: 'router', x: 300, y: 300, w: 165, h: 68, cat: 'ai', t: 'Router Node', s: 'Conditional edge',
+                        d: 'Reads the state and decides which branch to take — retrieve, call a tool, or go straight to the LLM.', tech: ['Conditional edge', 'LLM routing']
+                    },
+                    {
+                        id: 'ret', x: 540, y: 130, w: 160, h: 64, cat: 'ingest', t: 'Retriever Node', s: 'Search vector DB',
+                        d: 'Pulls relevant documents and writes them into the shared state.', tech: ['Vector search', 'RAG']
+                    },
+                    {
+                        id: 'tool', x: 540, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Tool Node', s: 'External API',
+                        d: 'Runs a tool and stores the result in state for the next node.', tech: ['Function call']
+                    },
+                    {
+                        id: 'llm', x: 540, y: 470, w: 160, h: 64, cat: 'ai', t: 'LLM Node', s: 'Generate draft',
+                        d: 'Calls the model with the current state as context.', tech: ['Chat model']
+                    },
+                    {
+                        id: 'grade', x: 790, y: 300, w: 165, h: 68, cat: 'ai', t: 'Grader Node', s: 'Enough info?',
+                        d: 'Checks if the draft answers the question using the retrieved evidence. If not, it loops back to the router.', tech: ['Self-check', 'Rubric']
+                    },
+                    {
+                        id: 'end', x: 990, y: 300, w: 110, h: 56, cat: 'ops', t: 'END', s: 'Return answer',
+                        d: 'The graph finishes and returns the final state.', tech: ['Output']
+                    },
+                    {
+                        id: 'cp', x: 790, y: 510, w: 170, h: 64, cat: 'store', t: 'Checkpointer', s: 'Persist state',
+                        d: 'Saves the state at every step so you can pause, resume, or time-travel for debugging and human-in-the-loop.', tech: ['Postgres saver', 'Memory saver']
+                    },
+                ],
+                edges: [['start', 'router'], ['router', 'ret'], ['router', 'tool'], ['router', 'llm'], ['ret', 'grade'], ['tool', 'grade'], ['llm', 'grade'], ['grade', 'router', -130], ['grade', 'end'], ['grade', 'cp']]
+            },
+
+            /* ---------- 4. RAG ---------- */
+            rag: {
+                tab: '4 · RAG + Rerank',
+                title: 'RAG Pipeline with Re-ranking',
+                badge: 'Retrieve → Rerank → Generate',
+                sub: 'Give the LLM an open-book exam: fetch relevant chunks, rerank them, then answer from the evidence.',
+                nodes: [
+                    {
+                        id: 'q', x: 110, y: 130, w: 150, h: 60, cat: 'ops', t: 'User Query', s: 'Question arrives',
+                        d: 'The user asks something the model was not trained on — internal docs, fresh data, or private knowledge.', tech: ['Chat input']
+                    },
+                    {
+                        id: 'emb', x: 320, y: 130, w: 160, h: 60, cat: 'ai', t: 'Embed Query', s: 'Text → vector',
+                        d: 'The query is converted into a vector (a list of numbers) that captures its meaning.', tech: ['Embedding model']
+                    },
+                    {
+                        id: 'vdb', x: 540, y: 130, w: 180, h: 64, cat: 'store', t: 'Vector DB', s: 'FAISS / pgvector',
+                        d: 'Stores document vectors. Finds the chunks whose vectors are closest to the query vector.', tech: ['FAISS', 'pgvector', 'HNSW']
+                    },
+                    {
+                        id: 'topk', x: 540, y: 320, w: 170, h: 64, cat: 'store', t: 'Top-K Chunks', s: 'e.g. 20 candidates',
+                        d: 'Fast vector search returns a generous list of possibly relevant chunks.', tech: ['Cosine similarity', 'Top-K']
+                    },
+                    {
+                        id: 'rerank', x: 320, y: 320, w: 180, h: 68, cat: 'ai', t: 'Reranker', s: 'Keep best 3–5',
+                        d: 'A slower but smarter cross-encoder reads the query and each chunk together and scores true relevance. This dramatically improves precision.', tech: ['Cross-encoder', 'Cohere Rerank', 'BGE reranker']
+                    },
+                    {
+                        id: 'prompt', x: 320, y: 500, w: 170, h: 64, cat: 'ops', t: 'Prompt Builder', s: 'Context + question',
+                        d: 'The best chunks are pasted into the prompt as context, with instructions to answer only from them.', tech: ['Template', 'Citations']
+                    },
+                    {
+                        id: 'llm', x: 600, y: 500, w: 160, h: 64, cat: 'ai', t: 'LLM', s: 'Grounded answer',
+                        d: 'The model reads the context and writes an answer that cites the evidence.', tech: ['GPT-4o', 'Claude', 'Gemini']
+                    },
+                    {
+                        id: 'ans', x: 850, y: 320, w: 160, h: 64, cat: 'ops', t: 'Answer + Citations', s: 'To the user',
+                        d: 'The final response includes links or quotes back to the source chunks.', tech: ['Grounded output']
+                    },
+                ],
+                edges: [['q', 'emb'], ['emb', 'vdb'], ['vdb', 'topk'], ['topk', 'rerank'], ['rerank', 'prompt'], ['prompt', 'llm'], ['llm', 'ans']]
+            },
+
+            /* ---------- 5. GUARDRAILS ---------- */
+            guardrails: {
+                tab: '5 · Guardrails',
+                title: 'Guardrails & Hallucination Control',
+                badge: '3 Checkpoints',
+                sub: 'Safety rails at input, retrieval, and output. Catch bad inputs early, bad evidence in the middle, and bad answers at the end.',
+                nodes: [
+                    {
+                        id: 'in', x: 110, y: 300, w: 140, h: 60, cat: 'ops', t: 'User Input', s: 'Raw request',
+                        d: 'Anything the user sends — text, files, or tool arguments.', tech: ['Chat input']
+                    },
+                    {
+                        id: 'inrail', x: 290, y: 300, w: 170, h: 68, cat: 'ai', t: 'Input Rail', s: 'Injection · PII · toxicity',
+                        d: 'Checks the input for prompt injection (ignore previous instructions), leaked PII, and toxic language before it reaches the model.', tech: ['Injection filter', 'PII redaction', 'Moderation']
+                    },
+                    {
+                        id: 'ret', x: 510, y: 160, w: 160, h: 64, cat: 'ingest', t: 'Retrieval Rail', s: 'Relevance threshold',
+                        d: 'Drops retrieved chunks that are below a similarity score, so the model is not fed irrelevant evidence.', tech: ['Score threshold', 'Source trust']
+                    },
+                    {
+                        id: 'llm', x: 510, y: 440, w: 160, h: 64, cat: 'ai', t: 'LLM Generation', s: 'Draft answer',
+                        d: 'The model writes an answer using only the vetted context.', tech: ['Grounded prompt']
+                    },
+                    {
+                        id: 'outrail', x: 740, y: 300, w: 180, h: 68, cat: 'ai', t: 'Output Rail', s: 'Hallucination + policy',
+                        d: 'Checks whether every claim is supported by the retrieved context, and whether the answer follows policy and format rules.', tech: ['Faithfulness check', 'Policy filter', 'Schema check']
+                    },
+                    {
+                        id: 'ans', x: 960, y: 300, w: 130, h: 60, cat: 'ops', t: 'Safe Answer', s: 'Delivered',
+                        d: 'The answer passes all rails and is shown to the user.', tech: ['Response']
+                    },
+                    {
+                        id: 'block', x: 740, y: 510, w: 170, h: 64, cat: 'ops', t: 'Safe Refusal', s: 'Abstain or clarify',
+                        d: 'If any rail trips, the system declines or asks for clarification instead of guessing.', tech: ['Abstain', 'Clarify']
+                    },
+                ],
+                edges: [['in', 'inrail'], ['inrail', 'ret'], ['ret', 'llm'], ['llm', 'outrail'], ['outrail', 'ans'], ['outrail', 'block'], ['inrail', 'block']]
+            },
+
+            /* ---------- 6. PROMPTING ---------- */
+            prompt: {
+                tab: '6 · Prompting',
+                title: 'Prompt Engineering & Structured Outputs',
+                badge: 'Instructions → JSON',
+                sub: 'Clear instructions plus a schema. The model fills a form instead of writing free text.',
+                nodes: [
+                    {
+                        id: 'sys', x: 130, y: 120, w: 170, h: 64, cat: 'ops', t: 'System Prompt', s: 'Role + rules',
+                        d: 'Sets who the model is, what it must do, and what it must never do. This is the most important part of the prompt.', tech: ['Role', 'Constraints']
+                    },
+                    {
+                        id: 'few', x: 130, y: 300, w: 170, h: 64, cat: 'ops', t: 'Few-shot Examples', s: '2–3 input→output pairs',
+                        d: 'Showing examples is often more effective than explaining rules. The model copies the pattern.', tech: ['Examples', 'Pattern']
+                    },
+                    {
+                        id: 'user', x: 130, y: 480, w: 170, h: 64, cat: 'ops', t: 'User Question', s: 'The real request',
+                        d: 'The actual input to be processed.', tech: ['User message']
+                    },
+                    {
+                        id: 'asm', x: 360, y: 300, w: 170, h: 68, cat: 'ai', t: 'Prompt Assembly', s: 'Combine all parts',
+                        d: 'Merges system prompt, examples, and user question into one message list.', tech: ['Chat template']
+                    },
+                    {
+                        id: 'llm', x: 580, y: 300, w: 160, h: 64, cat: 'ai', t: 'LLM', s: 'Generate',
+                        d: 'The model produces a response. With schema guidance it fills a JSON object instead of free text.', tech: ['GPT-4o', 'JSON mode', 'Function calling']
+                    },
+                    {
+                        id: 'schema', x: 580, y: 120, w: 170, h: 64, cat: 'store', t: 'JSON Schema', s: 'Field definitions',
+                        d: 'Describes exactly which fields, types, and enums are allowed. The model must match this shape.', tech: ['JSON Schema', 'Pydantic']
+                    },
+                    {
+                        id: 'val', x: 810, y: 300, w: 170, h: 68, cat: 'ai', t: 'Validation', s: 'Parse + check types',
+                        d: 'The returned JSON is parsed and validated. If it fails, the error is sent back to the model to retry.', tech: ['Pydantic', 'Retry loop']
+                    },
+                    {
+                        id: 'app', x: 1000, y: 300, w: 140, h: 64, cat: 'ops', t: 'App / API', s: 'Consume result',
+                        d: 'The validated object is used by your code — no fragile regex, no parsing errors.', tech: ['Typed object']
+                    },
+                ],
+                edges: [['sys', 'asm'], ['few', 'asm'], ['user', 'asm'], ['schema', 'llm'], ['asm', 'llm'], ['llm', 'val'], ['val', 'app'], ['val', 'llm']]
+            },
+
+            /* ---------- 7. CLASSIFY + NER ---------- */
+            classify: {
+                tab: '7 · Classify + NER',
+                title: 'LLM Classification & Entity Extraction',
+                badge: 'Label + Extract',
+                sub: 'Use the LLM as a smart labeler: put text into buckets, or pull out names, dates, and organisations.',
+                nodes: [
+                    {
+                        id: 'text', x: 130, y: 300, w: 170, h: 64, cat: 'ingest', t: 'Raw Text', s: 'Ticket / email / doc',
+                        d: 'Any unstructured text — a support ticket, a contract, a news article.', tech: ['Text input']
+                    },
+                    {
+                        id: 'llm', x: 370, y: 300, w: 180, h: 68, cat: 'ai', t: 'LLM + Schema', s: 'Classify or extract',
+                        d: 'The prompt asks for either a single label or a list of entities. A JSON schema keeps the output parseable.', tech: ['Structured output', 'Few-shot']
+                    },
+                    {
+                        id: 'labels', x: 650, y: 150, w: 170, h: 64, cat: 'store', t: 'Classification', s: 'One label per text',
+                        d: 'The model picks from a fixed set of categories: billing, technical, refund, and so on.', tech: ['Enum labels']
+                    },
+                    {
+                        id: 'ents', x: 650, y: 450, w: 170, h: 64, cat: 'store', t: 'Entity Spans', s: 'PERSON · ORG · DATE',
+                        d: 'The model returns the exact text spans and their types, like highlighting with coloured pens.', tech: ['NER', 'Span offsets']
+                    },
+                    {
+                        id: 'out', x: 910, y: 300, w: 150, h: 64, cat: 'ops', t: 'Structured Output', s: 'JSON to downstream',
+                        d: 'The parsed result flows into a database, a router, or another agent.', tech: ['JSON', 'DB insert']
+                    },
+                ],
+                edges: [['text', 'llm'], ['llm', 'labels'], ['llm', 'ents'], ['labels', 'out'], ['ents', 'out']]
+            },
+
+            /* ---------- 8. LORA / QLORA ---------- */
+            lora: {
+                tab: '8 · LoRA / QLoRA',
+                title: 'LoRA & QLoRA Fine-Tuning',
+                badge: 'Train small, not everything',
+                sub: 'Freeze the giant base model and train tiny adapter matrices. QLoRA also compresses the base to 4-bit.',
+                nodes: [
+                    {
+                        id: 'base', x: 140, y: 150, w: 180, h: 68, cat: 'store', t: 'Frozen Base Model', s: 'Weights never change',
+                        d: 'The original model stays frozen. This saves enormous memory and prevents catastrophic forgetting.', tech: ['LLM weights', 'Frozen']
+                    },
+                    {
+                        id: 'quant', x: 140, y: 440, w: 180, h: 68, cat: 'store', t: '4-bit Quantized Base', s: 'QLoRA only',
+                        d: 'QLoRA compresses the frozen base to 4-bit precision before training, cutting memory by roughly 4x.', tech: ['BitsAndBytes', 'NF4']
+                    },
+                    {
+                        id: 'adapt', x: 420, y: 300, w: 180, h: 68, cat: 'ai', t: 'LoRA Adapters', s: 'Two tiny matrices A × B',
+                        d: 'Instead of updating a huge weight matrix, we learn two small low-rank matrices. Only these are trained.', tech: ['Rank r=8–64', 'Alpha', 'Dropout']
+                    },
+                    {
+                        id: 'train', x: 680, y: 300, w: 170, h: 68, cat: 'ai', t: 'Training Loop', s: 'Update adapters only',
+                        d: 'Gradients flow only into the adapter weights. A 7B model can be fine-tuned on a single 24GB GPU.', tech: ['SFTTrainer', 'Gradient checkpointing']
+                    },
+                    {
+                        id: 'merge', x: 900, y: 300, w: 160, h: 64, cat: 'ops', t: 'Adapted Model', s: 'Merge or attach',
+                        d: 'Adapters can be merged into the base for deployment, or kept separate and swapped per task.', tech: ['PEFT', 'Merge']
+                    },
+                ],
+                edges: [['base', 'adapt'], ['quant', 'adapt'], ['adapt', 'train'], ['train', 'merge']]
+            },
+
+            /* ---------- 9. SERVING ---------- */
+            serving: {
+                tab: '9 · vLLM / Ollama',
+                title: 'Serving LLMs — vLLM & Ollama',
+                badge: 'Production vs Local',
+                sub: 'Ollama is the one-command local runner. vLLM is the high-throughput production engine.',
+                nodes: [
+                    {
+                        id: 'client', x: 120, y: 300, w: 160, h: 64, cat: 'ops', t: 'Client App', s: 'Requests arrive',
+                        d: 'Your application sends chat completion requests.', tech: ['HTTP', 'OpenAI SDK']
+                    },
+                    {
+                        id: 'api', x: 330, y: 300, w: 180, h: 68, cat: 'ingest', t: 'OpenAI-compatible API', s: '/v1/chat/completions',
+                        d: 'Both vLLM and Ollama expose an OpenAI-style endpoint, so you can swap them without changing app code.', tech: ['FastAPI', 'OpenAI schema']
+                    },
+                    {
+                        id: 'sched', x: 560, y: 300, w: 190, h: 72, cat: 'ai', t: 'Continuous Batching', s: 'Mix requests per step',
+                        d: 'Instead of waiting for a whole batch to finish, vLLM adds and removes requests at every token step. Much higher throughput.', tech: ['Continuous batching']
+                    },
+                    {
+                        id: 'kv', x: 820, y: 170, w: 190, h: 70, cat: 'store', t: 'PagedAttention', s: 'KV cache in pages',
+                        d: 'The KV cache is stored in fixed-size pages, like virtual memory in an operating system. This drastically reduces wasted GPU memory.', tech: ['PagedAttention', 'KV cache']
+                    },
+                    {
+                        id: 'gpu', x: 820, y: 430, w: 180, h: 68, cat: 'ingest', t: 'GPU Compute', s: 'Forward pass',
+                        d: 'The model runs on the GPU. PagedAttention and batching keep utilisation high.', tech: ['CUDA', 'Tensor cores']
+                    },
+                    {
+                        id: 'stream', x: 1000, y: 300, w: 120, h: 60, cat: 'ops', t: 'Tokens Out', s: 'Streamed',
+                        d: 'Tokens stream back to the client as they are generated.', tech: ['SSE', 'Streaming']
+                    },
+                ],
+                edges: [['client', 'api'], ['api', 'sched'], ['sched', 'kv'], ['sched', 'gpu'], ['kv', 'stream'], ['gpu', 'stream']]
+            },
+
+            /* ---------- 10. EMBEDDINGS + VECTOR DB ---------- */
+            vectors: {
+                tab: '10 · Embeddings + Vector DB',
+                title: 'Embeddings, Semantic Search & Vector Databases',
+                badge: 'Meaning as numbers',
+                sub: 'Turn text into vectors so search works by meaning, not just keywords. Then store them in FAISS or pgvector.',
+                nodes: [
+                    {
+                        id: 'doc', x: 130, y: 150, w: 160, h: 64, cat: 'ingest', t: 'Documents', s: 'PDFs, pages, tickets',
+                        d: 'Any text corpus you want to search over.', tech: ['Source data']
+                    },
+                    {
+                        id: 'chunk', x: 340, y: 150, w: 150, h: 64, cat: 'ingest', t: 'Chunking', s: 'Split with overlap',
+                        d: 'Long documents are split into overlapping chunks so each chunk fits the embedding model and retrieval is precise.', tech: ['500–1000 tokens', 'Overlap']
+                    },
+                    {
+                        id: 'embed', x: 540, y: 150, w: 170, h: 64, cat: 'ai', t: 'Embedding Model', s: 'Text → vector',
+                        d: 'A model like text-embedding-3 or BGE converts each chunk into a vector.', tech: ['text-embedding-3', 'BGE', 'E5']
+                    },
+                    {
+                        id: 'vdb', x: 760, y: 150, w: 190, h: 68, cat: 'store', t: 'Vector DB', s: 'FAISS · pgvector',
+                        d: 'Stores vectors and an index (HNSW or IVF) for fast nearest-neighbor search.', tech: ['FAISS', 'pgvector', 'HNSW']
+                    },
+                    {
+                        id: 'q', x: 130, y: 440, w: 160, h: 64, cat: 'ops', t: 'User Query', s: 'Search question',
+                        d: 'The search query arrives as text.', tech: ['Query text']
+                    },
+                    {
+                        id: 'qemb', x: 340, y: 440, w: 150, h: 64, cat: 'ai', t: 'Embed Query', s: 'Same model',
+                        d: 'The query must be embedded with the same model used for the documents.', tech: ['Same embedding model']
+                    },
+                    {
+                        id: 'search', x: 540, y: 440, w: 170, h: 68, cat: 'store', t: 'Similarity Search', s: 'Nearest neighbors',
+                        d: 'The query vector is compared to stored vectors using cosine similarity or inner product.', tech: ['Cosine', 'Top-K', 'HNSW']
+                    },
+                    {
+                        id: 'res', x: 760, y: 440, w: 170, h: 64, cat: 'ops', t: 'Top-K Chunks', s: 'Closest meanings',
+                        d: 'Returns the chunks whose meaning is closest to the query, even with no shared keywords.', tech: ['Semantic results']
+                    },
+                ],
+                edges: [['doc', 'chunk'], ['chunk', 'embed'], ['embed', 'vdb'], ['q', 'qemb'], ['qemb', 'search'], ['vdb', 'search'], ['search', 'res']]
+            },
+
+            /* ---------- 11. KNOWLEDGE GRAPH ---------- */
+            kg: {
+                tab: '11 · Knowledge Graph',
+                title: 'Knowledge Graph & GraphRAG (Neo4j)',
+                badge: 'Entities + Relationships',
+                sub: 'Store facts as a network of nodes and edges. Then walk the graph to answer multi-hop questions.',
+                nodes: [
+                    {
+                        id: 'docs', x: 130, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Documents', s: 'Text + structured data',
+                        d: 'Source material that contains entities and relationships.', tech: ['Text', 'Tables']
+                    },
+                    {
+                        id: 'extract', x: 340, y: 300, w: 180, h: 68, cat: 'ai', t: 'Entity Extraction', s: 'LLM or NER',
+                        d: 'An LLM reads the text and outputs triples like (Company)-[SUPPLIES]->(Product).', tech: ['LLM extraction', 'NER', 'Schema']
+                    },
+                    {
+                        id: 'neo4j', x: 580, y: 300, w: 190, h: 72, cat: 'store', t: 'Neo4j Knowledge Graph', s: 'Nodes + edges',
+                        d: 'The graph database stores entities as nodes and relationships as edges. Cypher queries traverse them.', tech: ['Neo4j', 'Cypher', 'Graph DB']
+                    },
+                    {
+                        id: 'cypher', x: 840, y: 160, w: 170, h: 64, cat: 'ai', t: 'Cypher Traversal', s: 'Multi-hop query',
+                        d: 'A query like find all suppliers of this product who were affected by a recall follows edges across hops.', tech: ['Cypher', 'Traversal']
+                    },
+                    {
+                        id: 'vec', x: 840, y: 440, w: 170, h: 64, cat: 'ai', t: 'Vector Index', s: 'Semantic lookup',
+                        d: 'Node properties can also be vector-indexed, combining graph traversal with semantic similarity.', tech: ['Vector index', 'Hybrid']
+                    },
+                    {
+                        id: 'llm', x: 1010, y: 300, w: 130, h: 64, cat: 'ai', t: 'LLM Answer', s: 'Grounded',
+                        d: 'The retrieved subgraph is passed to the LLM as context for a grounded answer.', tech: ['Grounded prompt']
+                    },
+                ],
+                edges: [['docs', 'extract'], ['extract', 'neo4j'], ['neo4j', 'cypher'], ['neo4j', 'vec'], ['cypher', 'llm'], ['vec', 'llm']]
+            },
+
+            /* ---------- 12. CLOUD APIS ---------- */
+            cloud: {
+                tab: '12 · Cloud APIs',
+                title: 'Cloud Model APIs — Azure, OpenAI, Gemini, Bedrock',
+                badge: 'One gateway, many models',
+                sub: 'A model gateway lets you swap providers without rewriting your app. Each cloud has different strengths.',
+                nodes: [
+                    {
+                        id: 'app', x: 130, y: 300, w: 160, h: 64, cat: 'ops', t: 'Your App', s: 'One interface',
+                        d: 'Your application calls a single gateway instead of hard-coding one provider.', tech: ['SDK', 'HTTP']
+                    },
+                    {
+                        id: 'gw', x: 360, y: 300, w: 180, h: 68, cat: 'ai', t: 'Model Gateway', s: 'Route + fallback',
+                        d: 'Routes requests by cost, latency, or capability. Falls back if a provider is down.', tech: ['LiteLLM', 'Portkey', 'Custom']
+                    },
+                    {
+                        id: 'azure', x: 680, y: 120, w: 180, h: 68, cat: 'store', t: 'Azure OpenAI', s: 'Enterprise controls',
+                        d: 'GPT models inside Azure with private networking, RBAC, and compliance.', tech: ['Private endpoint', 'RBAC', 'Content filter']
+                    },
+                    {
+                        id: 'openai', x: 680, y: 270, w: 180, h: 64, cat: 'store', t: 'OpenAI API', s: 'Fastest to start',
+                        d: 'Direct access to GPT-4o, embeddings, function calling, and JSON mode.', tech: ['Chat completions', 'Embeddings']
+                    },
+                    {
+                        id: 'gemini', x: 680, y: 420, w: 180, h: 64, cat: 'store', t: 'Google Gemini', s: 'Multimodal first',
+                        d: 'Native handling of text, images, audio, and video with long context windows.', tech: ['Multimodal', 'Long context']
+                    },
+                    {
+                        id: 'bedrock', x: 680, y: 560, w: 180, h: 64, cat: 'store', t: 'AWS Bedrock', s: 'Managed model hub',
+                        d: 'One API for Claude, Llama, Titan, plus managed RAG, guardrails, and agents.', tech: ['Knowledge Bases', 'Guardrails', 'Agents']
+                    },
+                ],
+                edges: [['app', 'gw'], ['gw', 'azure'], ['gw', 'openai'], ['gw', 'gemini'], ['gw', 'bedrock']]
+            },
+
+            /* ---------- 13. LANGCHAIN + LLAMAINDEX ---------- */
+            frameworks: {
+                tab: '13 · LangChain / LlamaIndex',
+                title: 'LangChain & LlamaIndex',
+                badge: 'Glue + Data Layer',
+                sub: 'LangChain gives you standard components. LlamaIndex specialises in connecting LLMs to your data.',
+                nodes: [
+                    {
+                        id: 'prompt', x: 130, y: 300, w: 170, h: 64, cat: 'ops', t: 'Prompt Template', s: 'Reusable instructions',
+                        d: 'A parameterised prompt so you do not concatenate strings by hand.', tech: ['ChatPromptTemplate']
+                    },
+                    {
+                        id: 'llm', x: 360, y: 300, w: 180, h: 68, cat: 'ai', t: 'Model Interface', s: 'Swap providers',
+                        d: 'A common interface over OpenAI, Anthropic, Gemini, and local models.', tech: ['ChatOpenAI', 'ChatAnthropic']
+                    },
+                    {
+                        id: 'parser', x: 590, y: 300, w: 160, h: 64, cat: 'ai', t: 'Output Parser', s: 'Text → object',
+                        d: 'Parses the model output into a typed Python object.', tech: ['Pydantic parser']
+                    },
+                    {
+                        id: 'chain', x: 800, y: 300, w: 160, h: 64, cat: 'ops', t: 'Chain / Runnable', s: 'Compose steps',
+                        d: 'Combine prompt, model, and parser into one callable pipeline.', tech: ['LCEL', 'Runnable']
+                    },
+                    {
+                        id: 'mem', x: 360, y: 500, w: 160, h: 64, cat: 'store', t: 'Memory', s: 'Conversation state',
+                        d: 'Keeps the chat history so the model remembers earlier turns.', tech: ['Buffer memory', 'Summary memory']
+                    },
+                    {
+                        id: 'tools', x: 590, y: 500, w: 160, h: 64, cat: 'ingest', t: 'Tools', s: 'Callable functions',
+                        d: 'Functions the model can choose to call.', tech: ['@tool', 'Function calling']
+                    },
+                    {
+                        id: 'index', x: 800, y: 500, w: 180, h: 68, cat: 'store', t: 'Index / Retriever', s: 'LlamaIndex strength',
+                        d: 'LlamaIndex builds indexes over your documents and exposes query engines and retrievers.', tech: ['VectorStoreIndex', 'Query engine']
+                    },
+                ],
+                edges: [['prompt', 'llm'], ['llm', 'parser'], ['parser', 'chain'], ['mem', 'llm'], ['tools', 'llm'], ['index', 'chain']]
+            },
+
+            /* ---------- 14. MLFLOW + HUGGING FACE ---------- */
+            mlflow: {
+                tab: '14 · MLflow + HF',
+                title: 'MLflow & Hugging Face',
+                badge: 'Track + Share',
+                sub: 'Hugging Face is the model hub. MLflow is the lab notebook that tracks prompts, latency, and evaluation.',
+                nodes: [
+                    {
+                        id: 'hf', x: 130, y: 180, w: 180, h: 68, cat: 'store', t: 'Hugging Face Hub', s: 'Models + datasets',
+                        d: 'Download open-weight models and datasets, or share your own.', tech: ['Transformers', 'Datasets', 'Spaces']
+                    },
+                    {
+                        id: 'model', x: 360, y: 180, w: 170, h: 68, cat: 'ingest', t: 'Load Model', s: 'Local or API',
+                        d: 'Pull a model into your training or inference environment.', tech: ['AutoModel', 'vLLM']
+                    },
+                    {
+                        id: 'train', x: 360, y: 400, w: 170, h: 68, cat: 'ai', t: 'Fine-tune / Prompt', s: 'Experiment run',
+                        d: 'Run a training or prompting experiment.', tech: ['PEFT', 'SFTTrainer']
+                    },
+                    {
+                        id: 'mlflow', x: 610, y: 290, w: 180, h: 72, cat: 'ai', t: 'MLflow Tracking', s: 'Log everything',
+                        d: 'Logs parameters, metrics, prompts, token usage, latency, and artifacts for every run.', tech: ['MLflow Tracking', 'Tracing']
+                    },
+                    {
+                        id: 'eval', x: 850, y: 160, w: 160, h: 64, cat: 'ops', t: 'Evaluation', s: 'Compare runs',
+                        d: 'Compare runs side by side and pick the best prompt or model.', tech: ['RAGAS', 'DeepEval']
+                    },
+                    {
+                        id: 'deploy', x: 850, y: 420, w: 160, h: 64, cat: 'ops', t: 'Deploy', s: 'Serve the winner',
+                        d: 'Ship the winning configuration to production.', tech: ['vLLM', 'API']
+                    },
+                ],
+                edges: [['hf', 'model'], ['model', 'train'], ['train', 'mlflow'], ['model', 'mlflow'], ['mlflow', 'eval'], ['eval', 'deploy']]
+            },
+
+            /* ---------- 15. EVALUATION ---------- */
+            eval: {
+                tab: '15 · LLM Evaluation',
+                title: 'LLM Evaluation — The Report Card',
+                badge: 'Faithfulness · Relevance · Correctness',
+                sub: 'You cannot improve what you do not measure. Build a golden set and score every change.',
+                nodes: [
+                    {
+                        id: 'gold', x: 130, y: 300, w: 170, h: 64, cat: 'store', t: 'Golden Test Set', s: 'Q + expected answers',
+                        d: 'A curated set of real questions with known-good answers and source documents.', tech: ['Hand-curated', 'Synthetic']
+                    },
+                    {
+                        id: 'run', x: 360, y: 300, w: 160, h: 64, cat: 'ops', t: 'Run Your App', s: 'Generate answers',
+                        d: 'Run the current version of your app on the test set.', tech: ['Batch run']
+                    },
+                    {
+                        id: 'f', x: 620, y: 150, w: 170, h: 64, cat: 'ai', t: 'Faithfulness', s: 'Grounded in context?',
+                        d: 'Is every claim in the answer supported by the retrieved context?', tech: ['RAGAS', 'NLI model']
+                    },
+                    {
+                        id: 'r', x: 620, y: 300, w: 170, h: 64, cat: 'ai', t: 'Answer Relevance', s: 'Does it answer?',
+                        d: 'Does the response actually address the question the user asked?', tech: ['Embedding similarity']
+                    },
+                    {
+                        id: 'c', x: 620, y: 450, w: 170, h: 64, cat: 'ai', t: 'Correctness', s: 'Factually right?',
+                        d: 'Does the answer match the expected answer?', tech: ['LLM-as-judge', 'Exact match']
+                    },
+                    {
+                        id: 'judge', x: 850, y: 300, w: 170, h: 68, cat: 'ai', t: 'LLM-as-Judge', s: 'Score + explain',
+                        d: 'A strong model scores each answer against a rubric and explains its reasoning.', tech: ['GPT-4o judge', 'Rubric']
+                    },
+                    {
+                        id: 'rep', x: 1040, y: 300, w: 110, h: 64, cat: 'ops', t: 'Scorecard', s: 'Ship or fix',
+                        d: 'A dashboard of scores per metric. If a metric drops, you catch it before users do.', tech: ['Dashboard']
+                    },
+                ],
+                edges: [['gold', 'run'], ['run', 'f'], ['run', 'r'], ['run', 'c'], ['f', 'judge'], ['r', 'judge'], ['c', 'judge'], ['judge', 'rep']]
+            },
+
+        };
+
+        /* ============================================================
+           ENGINE
+           ============================================================ */
+        const svg = document.getElementById('svg');
+        const viewport = document.getElementById('viewport');
+        const edgesLayer = document.getElementById('edges-layer');
+        const packLayer = document.getElementById('packets-layer');
+        const nodesLayer = document.getElementById('nodes-layer');
+        const inspector = document.getElementById('inspector');
+        const tabsEl = document.getElementById('tabs');
+        const stageEl = document.getElementById('stage');
+
+        let currentKey = 'agentic';
+        let isPlaying = true;
+        let speed = 1;
+        let selectedId = null;
+        let panX = 0, panY = 0, scale = 1;
+        let dragging = false, dragStartX = 0, dragStartY = 0;
+        let packets = [];
+        let lastTime = performance.now();
+        const NS = 'http://www.w3.org/2000/svg';
+
+        /* ---------- Build Tabs ---------- */
+        Object.entries(DIAGRAMS).forEach(([key, d]) => {
+            const btn = document.createElement('button');
+            btn.className = 'tab';
+            btn.textContent = d.tab;
+            btn.dataset.key = key;
+            btn.addEventListener('click', () => renderDiagram(key));
+            tabsEl.appendChild(btn);
+        });
+
+        /* ---------- Edge path with optional bend ---------- */
+        function edgePath(src, dst, bend) {
+            const dx = dst.x - src.x, dy = dst.y - src.y;
+            let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
+            if (Math.abs(dx) >= Math.abs(dy)) {
+                const dir = dx >= 0 ? 1 : -1;
+                x1 = src.x + (src.w / 2) * dir; y1 = src.y;
+                x2 = dst.x - (dst.w / 2) * dir; y2 = dst.y;
+                const curve = Math.max(40, Math.abs(x2 - x1) * 0.48);
+                cx1 = x1 + curve * dir; cy1 = y1;
+                cx2 = x2 - curve * dir; cy2 = y2;
+                if (bend) { cy1 += bend; cy2 += bend; }
+            } else {
+                const dir = dy >= 0 ? 1 : -1;
+                x1 = src.x; y1 = src.y + (src.h / 2) * dir;
+                x2 = dst.x; y2 = dst.y - (dst.h / 2) * dir;
+                const curve = Math.max(35, Math.abs(y2 - y1) * 0.48);
+                cx1 = x1; cy1 = y1 + curve * dir;
+                cx2 = x2; cy2 = y2 - curve * dir;
+                if (bend) { cx1 += bend; cx2 += bend; }
+            }
+            return `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+        }
+
+        /* ---------- Inspector ---------- */
+        function renderInspector(node, diag) {
+            if (!node) {
+                inspector.innerHTML = `
+      <div>
+        <div class="insp-badge ai">STAGE INSPECTOR</div>
+        <h4 class="insp-title">${diag.title}</h4>
+        <p class="insp-desc" style="color:#94a3b8;">
+          Click any node in the diagram to highlight its upstream and downstream data lineage
+          and read a plain-English explanation of what that stage does.
+        </p>
+        <div class="insp-stats"><span>Stages</span><span>${diag.nodes.length}</span></div>
+        <div class="insp-stats"><span>Data Flows</span><span>${diag.edges.length}</span></div>
+        <div class="insp-stats"><span>Status</span><span style="color:#34d399;">Production</span></div>
+      </div>
+      <div class="insp-footer"><span>Lineage tracing: active</span></div>
+    `;
+                return;
+            }
+            const c = CAT[node.cat] || CAT.ingest;
+            inspector.innerHTML = `
+    <div>
+      <div class="insp-badge ${c.cls}">${CAT_LABEL[node.cat] || node.cat}</div>
+      <h4 class="insp-title">${node.t}</h4>
+      <p class="insp-sub">${node.s}</p>
+      <p class="insp-desc">${node.d}</p>
+      <div class="insp-label">Tech stack</div>
+      <div class="tech-tags">
+        ${node.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+      </div>
+    </div>
+    <div class="insp-footer">
+      <span>Lineage tracing: active</span>
+      <button class="clear-btn" id="clear-btn">Clear selection</button>
+    </div>
+  `;
+            const cb = document.getElementById('clear-btn');
+            if (cb) cb.addEventListener('click', () => selectNode(null));
+        }
+
+        /* ---------- Selection / lineage highlight ---------- */
+        function selectNode(id) {
+            selectedId = id;
+            const diag = DIAGRAMS[currentKey];
+            const allNodes = nodesLayer.querySelectorAll('.fc-node');
+            const allEdges = edgesLayer.querySelectorAll('.fc-edge');
+
+            if (!id) {
+                allNodes.forEach(n => n.classList.remove('dimmed', 'selected'));
+                allEdges.forEach(e => {
+                    e.classList.remove('dimmed', 'highlighted');
+                    e.setAttribute('stroke', '#334155');
+                    e.setAttribute('marker-end', 'url(#arrow-default)');
+                });
+                renderInspector(null, diag);
+                return;
+            }
+
+            const connected = new Set([id]);
+            const connEdges = new Set();
+
+            // downstream
+            let q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (u === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(v)) { connected.add(v); q.push(v); }
+                    }
+                });
+            }
+            // upstream
+            q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (v === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(u)) { connected.add(u); q.push(u); }
+                    }
+                });
+            }
+
+            allNodes.forEach(el => {
+                el.classList.toggle('selected', el.dataset.id === id);
+                el.classList.toggle('dimmed', !connected.has(el.dataset.id));
+            });
+            allEdges.forEach(el => {
+                const idx = Number(el.dataset.idx);
+                const active = connEdges.has(idx);
+                el.classList.toggle('highlighted', active);
+                el.classList.toggle('dimmed', !active);
+                el.setAttribute('stroke', active ? '#22d3ee' : '#334155');
+                el.setAttribute('marker-end', active ? 'url(#arrow-cyan)' : 'url(#arrow-default)');
+            });
+
+            const node = diag.nodes.find(n => n.id === id);
+            renderInspector(node, diag);
+        }
+
+        /* ---------- Render a diagram ---------- */
+        function renderDiagram(key) {
+            currentKey = key;
+            const diag = DIAGRAMS[key];
+            selectedId = null;
+            panX = 0; panY = 0; scale = 1;
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+
+            document.getElementById('stage-title').textContent = diag.title;
+            document.getElementById('stage-badge').textContent = diag.badge;
+            document.getElementById('stage-sub').textContent = diag.sub;
+
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.key === key);
+            });
+
+            edgesLayer.innerHTML = '';
+            packLayer.innerHTML = '';
+            nodesLayer.innerHTML = '';
+            packets = [];
+
+            const map = Object.fromEntries(diag.nodes.map(n => [n.id, n]));
+
+            /* Edges + animated packets */
+            diag.edges.forEach((edge, idx) => {
+                const [uId, vId, bend] = edge;
+                const src = map[uId], dst = map[vId];
+                if (!src || !dst) return;
+
+                const d = edgePath(src, dst, bend);
+                const path = document.createElementNS(NS, 'path');
+                path.setAttribute('d', d);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#334155');
+                path.setAttribute('stroke-width', '1.8');
+                path.setAttribute('stroke-dasharray', '5 4');
+                path.setAttribute('marker-end', 'url(#arrow-default)');
+                path.setAttribute('class', 'fc-edge');
+                path.dataset.idx = idx;
+                edgesLayer.appendChild(path);
+
+                const len = path.getTotalLength();
+                const c = CAT[src.cat] || CAT.ingest;
+                const dots = [];
+                const count = 2;
+                for (let i = 0; i < count; i++) {
+                    const circle = document.createElementNS(NS, 'circle');
+                    circle.setAttribute('r', '3.5');
+                    circle.setAttribute('fill', c.dot);
+                    circle.setAttribute('filter', c.filter);
+                    packLayer.appendChild(circle);
+                    dots.push({ circle, offset: i / count });
+                }
+                packets.push({ path, length: len, dots });
+            });
+
+            /* Nodes */
+            diag.nodes.forEach(node => {
+                const c = CAT[node.cat] || CAT.ingest;
+                const g = document.createElementNS(NS, 'g');
+                g.setAttribute('class', 'fc-node');
+                g.dataset.id = node.id;
+
+                const rect = document.createElementNS(NS, 'rect');
+                rect.setAttribute('x', node.x - node.w / 2);
+                rect.setAttribute('y', node.y - node.h / 2);
+                rect.setAttribute('width', node.w);
+                rect.setAttribute('height', node.h);
+                rect.setAttribute('rx', '12');
+                rect.setAttribute('fill', c.fill);
+                rect.setAttribute('stroke', c.stroke);
+                rect.setAttribute('stroke-width', '1.3');
+                rect.setAttribute('class', 'fc-node-rect');
+                g.appendChild(rect);
+
+                const bar = document.createElementNS(NS, 'rect');
+                bar.setAttribute('x', node.x - node.w / 2 + 12);
+                bar.setAttribute('y', node.y - node.h / 2);
+                bar.setAttribute('width', node.w - 24);
+                bar.setAttribute('height', '2.5');
+                bar.setAttribute('rx', '1');
+                bar.setAttribute('fill', c.stroke);
+                g.appendChild(bar);
+
+                const t1 = document.createElementNS(NS, 'text');
+                t1.setAttribute('x', node.x);
+                t1.setAttribute('y', node.y - 5);
+                t1.setAttribute('text-anchor', 'middle');
+                t1.setAttribute('fill', '#f8fafc');
+                t1.setAttribute('font-family', 'Space Grotesk, sans-serif');
+                t1.setAttribute('font-size', '11.5');
+                t1.setAttribute('font-weight', '600');
+                t1.textContent = node.t;
+                g.appendChild(t1);
+
+                const t2 = document.createElementNS(NS, 'text');
+                t2.setAttribute('x', node.x);
+                t2.setAttribute('y', node.y + 13);
+                t2.setAttribute('text-anchor', 'middle');
+                t2.setAttribute('fill', '#94a3b8');
+                t2.setAttribute('font-family', 'JetBrains Mono, monospace');
+                t2.setAttribute('font-size', '9');
+                t2.textContent = node.s;
+                g.appendChild(t2);
+
+                g.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectNode(selectedId === node.id ? null : node.id);
+                });
+
+                nodesLayer.appendChild(g);
+            });
+
+            renderInspector(null, diag);
+        }
+
+        /* ---------- Packet animation ---------- */
+        function animate(now) {
+            const dt = (now - lastTime) / 1000;
+            lastTime = now;
+
+            if (isPlaying) {
+                const speedPerSec = 0.28 * speed;
+                for (const p of packets) {
+                    for (const d of p.dots) {
+                        d.offset = (d.offset + speedPerSec * dt) % 1;
+                        const pt = p.path.getPointAtLength(d.offset * p.length);
+                        d.circle.setAttribute('cx', pt.x);
+                        d.circle.setAttribute('cy', pt.y);
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        /* ---------- Controls ---------- */
+        document.getElementById('btn-play').addEventListener('click', (e) => {
+            isPlaying = !isPlaying;
+            e.currentTarget.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+        });
+
+        document.querySelectorAll('#speed-group button').forEach(b => {
+            b.addEventListener('click', () => {
+                speed = Number(b.dataset.speed);
+                document.querySelectorAll('#speed-group button').forEach(x =>
+                    x.classList.toggle('active', x === b));
+            });
+        });
+
+        function updateTransform() {
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+        }
+        document.getElementById('btn-zoom-in').addEventListener('click', () => {
+            scale = Math.min(2.2, scale + 0.18); updateTransform();
+        });
+        document.getElementById('btn-zoom-out').addEventListener('click', () => {
+            scale = Math.max(0.55, scale - 0.18); updateTransform();
+        });
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            panX = 0; panY = 0; scale = 1; updateTransform(); selectNode(null);
+        });
+
+        /* ---------- Pan ---------- */
+        stageEl.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            dragging = true;
+            dragStartX = e.clientX - panX;
+            dragStartY = e.clientY - panY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            panX = e.clientX - dragStartX;
+            panY = e.clientY - dragStartY;
+            updateTransform();
+        });
+        window.addEventListener('mouseup', () => { dragging = false; });
+
+        stageEl.addEventListener('click', (e) => {
+            if (!e.target.closest('.fc-node') && selectedId) selectNode(null);
+        });
+
+        /* ---------- Touch pan ---------- */
+        let touchStartX = 0, touchStartY = 0, touchPanX = 0, touchPanY = 0;
+        stageEl.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            touchStartX = t.clientX; touchStartY = t.clientY;
+            touchPanX = panX; touchPanY = panY;
+        }, { passive: true });
+        stageEl.addEventListener('touchmove', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            panX = touchPanX + (t.clientX - touchStartX);
+            panY = touchPanY + (t.clientY - touchStartY);
+            updateTransform();
+        }, { passive: true });
+
+        /* ---------- Init ---------- */
+        window.addEventListener('load', () => {
+            renderDiagram('agentic');
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+
+</html>

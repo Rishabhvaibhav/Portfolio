@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Scraping & Data Acquisition — Animated Visual Study Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #050811;
+            --surface: #0b1120;
+            --cyan: #22d3ee;
+            --violet: #a78bfa;
+            --green: #34d399;
+            --amber: #fbbf24;
+            --border: #1e293b;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(34, 211, 238, .08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(167, 139, 250, .08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(34, 211, 238, .05) 0%, transparent 50%);
+        }
+
+        .grad-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050811;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Header */
+        header.top {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: rgba(5, 8, 17, .8);
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+        }
+
+        .top-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #22d3ee, #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #050811;
+            font-size: 14px;
+        }
+
+        .brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 15px;
+        }
+
+        .top-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #22d3ee;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .1);
+            border: 1px solid rgba(34, 211, 238, .25);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 64px 24px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #22d3ee;
+            margin-bottom: 16px;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: #22d3ee;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 44px;
+            line-height: 1.1;
+            font-weight: 700;
+            margin: 0 0 16px;
+            letter-spacing: -.02em;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0 0 28px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stat {
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: rgba(11, 17, 32, .7);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        /* Tabs */
+        .tabs-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            color: #94a3b8;
+            transition: all .18s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, rgba(34, 211, 238, .2), rgba(167, 139, 250, .2));
+            border-color: rgba(34, 211, 238, .5);
+            color: #a5f3fc;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(34, 211, 238, .12);
+        }
+
+        /* Workspace */
+        .workspace-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+
+        .stage-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .stage-topbar {
+            padding: 16px 22px;
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(15, 23, 42, .5);
+        }
+
+        .stage-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .stage-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+        }
+
+        .stage-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin: 4px 0 0;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ctrl-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+            transition: .15s;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(34, 211, 238, .22);
+        }
+
+        .ctrl-group {
+            display: inline-flex;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .ctrl-group button {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 10px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            border: none;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .ctrl-group button:hover {
+            color: #fff;
+            background: #1e293b;
+        }
+
+        .ctrl-group button.active {
+            background: rgba(34, 211, 238, .2);
+            color: #67e8f9;
+            font-weight: 600;
+        }
+
+        .ctrl-group button+button {
+            border-left: 1px solid #334155;
+        }
+
+        /* SVG Stage */
+        .stage {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(34, 211, 238, .04) 0%, transparent 70%),
+                linear-gradient(rgba(148, 163, 184, .04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, .04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            background-color: #060a14;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .stage:active {
+            cursor: grabbing;
+        }
+
+        .stage svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .legend-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .hint {
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        /* Inspector */
+        .inspector {
+            border-left: 1px solid rgba(148, 163, 184, .12);
+            background: rgba(2, 6, 16, .7);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .insp-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .insp-badge.ops {
+            background: rgba(251, 191, 36, .15);
+            color: #fcd34d;
+            border: 1px solid rgba(251, 191, 36, .35);
+        }
+
+        .insp-badge.ai {
+            background: rgba(167, 139, 250, .15);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, .35);
+        }
+
+        .insp-badge.ingest {
+            background: rgba(34, 211, 238, .15);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .35);
+        }
+
+        .insp-badge.store {
+            background: rgba(52, 211, 153, .15);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, .35);
+        }
+
+        .insp-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 4px;
+        }
+
+        .insp-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #67e8f9;
+            margin: 0 0 14px;
+        }
+
+        .insp-desc {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin: 0 0 18px;
+        }
+
+        .insp-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #475569;
+            margin: 0 0 8px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, .9);
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        .insp-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #475569;
+        }
+
+        .clear-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #22d3ee;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            text-decoration: underline;
+        }
+
+        .insp-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-top: 14px;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+        }
+
+        .insp-stats span:first-child {
+            color: #475569;
+        }
+
+        .insp-stats span:last-child {
+            color: #67e8f9;
+        }
+
+        /* SVG node/edge styles */
+        .fc-node {
+            cursor: pointer;
+            transition: opacity .25s ease;
+        }
+
+        .fc-node:hover .fc-node-rect {
+            stroke-width: 2.2;
+            filter: drop-shadow(0 0 10px rgba(34, 211, 238, .45));
+        }
+
+        .fc-node.dimmed {
+            opacity: .18;
+        }
+
+        .fc-node.selected .fc-node-rect {
+            stroke-width: 2.6;
+            filter: drop-shadow(0 0 16px rgba(34, 211, 238, .85));
+        }
+
+        .fc-edge {
+            transition: opacity .25s ease;
+        }
+
+        .fc-edge.dimmed {
+            opacity: .1;
+        }
+
+        .fc-edge.highlighted {
+            stroke-width: 2.4;
+            opacity: 1;
+        }
+
+        /* Recap */
+        .recap-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .recap-card {
+            border-radius: 18px;
+            padding: 32px;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .recap-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 6px;
+        }
+
+        .recap-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0 0 22px;
+        }
+
+        table.recap {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table.recap th {
+            text-align: left;
+            padding: 10px 12px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        table.recap td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(30, 41, 59, .6);
+            color: #cbd5e1;
+            vertical-align: top;
+        }
+
+        table.recap td:first-child {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: #67e8f9;
+            white-space: nowrap;
+        }
+
+        table.recap tr:hover td {
+            background: rgba(34, 211, 238, .04);
+        }
+
+        footer.foot {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(148, 163, 184, .12);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #475569;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width:1040px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .inspector {
+                border-left: none;
+                border-top: 1px solid rgba(148, 163, 184, .12);
+            }
+
+            .stage {
+                height: 460px;
+            }
+        }
+
+        @media (max-width:640px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .stage {
+                height: 380px;
+            }
+
+            .stage-topbar {
+                padding: 12px 14px;
+            }
+
+            .stage-title {
+                font-size: 14px;
+            }
+
+            .tab {
+                font-size: 10.5px;
+                padding: 7px 10px;
+            }
+
+            .hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <!-- Header -->
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="#top">
+                <div class="brand-mark">WS</div>
+                <span class="brand-text">Web Scraping & Acquisition · Animated Guide</span>
+            </a>
+            <span class="top-badge">10 Animated Topics</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="hero-tag">Interview Preparation · Explained Like a Teacher</div>
+        <h1>Web Scraping &amp; Data Acquisition,<br><span class="grad-text">animated and explained.</span></h1>
+        <p>
+            From simple HTTP requests to Playwright, Scrapy, anti-bot bypass, CAPTCHA solving, proxy rotation, and OCR.
+            <strong style="color:#e2e8f0;">Click any node</strong> to inspect the tech stack, read a plain-English
+            explanation,
+            and trace upstream/downstream data flow.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">10</div>
+                <div class="stat-lbl">Animated Diagrams</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">60+</div>
+                <div class="stat-lbl">Clickable Nodes</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-lbl">Plain-English</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">0</div>
+                <div class="stat-lbl">Images Needed</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs-wrap">
+        <div class="tabs" id="tabs"></div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace-wrap">
+        <div class="workspace">
+            <div class="stage-col">
+                <div class="stage-topbar">
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                            <h3 class="stage-title" id="stage-title">—</h3>
+                            <span class="stage-badge" id="stage-badge">—</span>
+                        </div>
+                        <p class="stage-sub" id="stage-sub">—</p>
+                    </div>
+                    <div class="controls">
+                        <button class="ctrl-btn" id="btn-play">⏸ Pause</button>
+                        <div class="ctrl-group" id="speed-group">
+                            <button data-speed="0.5">0.5x</button>
+                            <button data-speed="1" class="active">1x</button>
+                            <button data-speed="2">2x</button>
+                        </div>
+                        <div class="ctrl-group">
+                            <button id="btn-zoom-in" title="Zoom In">+</button>
+                            <button id="btn-zoom-out" title="Zoom Out">−</button>
+                            <button id="btn-reset" title="Reset View">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage" id="stage">
+                    <svg id="svg" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-violet" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-green" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-amber" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                            </marker>
+                            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                            </marker>
+                        </defs>
+                        <g id="viewport">
+                            <g id="edges-layer"></g>
+                            <g id="packets-layer"></g>
+                            <g id="nodes-layer"></g>
+                        </g>
+                    </svg>
+
+                    <div class="legend">
+                        <div class="legend-box">
+                            <span class="legend-item"><span class="dot" style="background:#22d3ee"></span>Target /
+                                HTTP</span>
+                            <span class="legend-item"><span class="dot" style="background:#a78bfa"></span>Parser /
+                                Browser</span>
+                            <span class="legend-item"><span class="dot" style="background:#34d399"></span>Storage /
+                                Output</span>
+                            <span class="legend-item"><span class="dot" style="background:#fbbf24"></span>Orchestrator /
+                                Anti-Bot</span>
+                        </div>
+                        <div class="hint">Drag to pan · Click a node to inspect</div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="inspector" id="inspector"></aside>
+        </div>
+    </div>
+
+    <!-- Recap -->
+    <section class="recap-wrap">
+        <div class="recap-card">
+            <h2>📋 Last-Minute <span class="grad-text">Recap</span></h2>
+            <p>One-line answers for every Web Scraping & Data Acquisition skill — perfect for the final 10 minutes
+                before your interview.</p>
+            <table class="recap">
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>One-line answer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Web Scraping</td>
+                        <td>Extracting specific structured data from web pages.</td>
+                    </tr>
+                    <tr>
+                        <td>Web Crawling</td>
+                        <td>Automatically discovering and navigating links across a website.</td>
+                    </tr>
+                    <tr>
+                        <td>Data Extraction</td>
+                        <td>Pulling structured fields (text, prices, links) from raw HTML/JSON.</td>
+                    </tr>
+                    <tr>
+                        <td>Playwright</td>
+                        <td>Modern browser automation supporting Chromium, Firefox, WebKit with auto-waiting.</td>
+                    </tr>
+                    <tr>
+                        <td>Selenium</td>
+                        <td>Classic browser automation via WebDriver; slower but widely supported.</td>
+                    </tr>
+                    <tr>
+                        <td>Scrapy</td>
+                        <td>Fast asynchronous crawling framework with spiders, pipelines, and middlewares.</td>
+                    </tr>
+                    <tr>
+                        <td>BeautifulSoup</td>
+                        <td>Python HTML parser for navigating the DOM tree easily.</td>
+                    </tr>
+                    <tr>
+                        <td>Requests</td>
+                        <td>Synchronous HTTP library — simple, blocking calls.</td>
+                    </tr>
+                    <tr>
+                        <td>httpx</td>
+                        <td>Modern HTTP client with sync + async support and HTTP/2.</td>
+                    </tr>
+                    <tr>
+                        <td>lxml</td>
+                        <td>Fast C-based XML/HTML parser; supports XPath natively.</td>
+                    </tr>
+                    <tr>
+                        <td>XPath</td>
+                        <td>Query language for navigating XML/HTML nodes by path and predicates.</td>
+                    </tr>
+                    <tr>
+                        <td>CSS Selectors</td>
+                        <td>Patterns like <code>.price</code> or <code>div#main &gt; a</code> to select elements.</td>
+                    </tr>
+                    <tr>
+                        <td>asyncio</td>
+                        <td>Python event loop for concurrent I/O without threads.</td>
+                    </tr>
+                    <tr>
+                        <td>Crawl4AI</td>
+                        <td>LLM-friendly crawler that converts web pages into clean Markdown.</td>
+                    </tr>
+                    <tr>
+                        <td>Firecrawl</td>
+                        <td>Managed API that crawls, scrapes, and returns LLM-ready structured data.</td>
+                    </tr>
+                    <tr>
+                        <td>Apify</td>
+                        <td>Cloud platform of pre-built scrapers ("Actors") and proxy infrastructure.</td>
+                    </tr>
+                    <tr>
+                        <td>Appium</td>
+                        <td>Mobile automation framework for iOS/Android apps (like Selenium for mobile).</td>
+                    </tr>
+                    <tr>
+                        <td>BFS/DFS Crawling</td>
+                        <td>Breadth-first (level by level) vs depth-first (follow one branch deep) link traversal.</td>
+                    </tr>
+                    <tr>
+                        <td>Incremental Crawling</td>
+                        <td>Only re-crawl changed/new pages using hashes, ETags, or timestamps.</td>
+                    </tr>
+                    <tr>
+                        <td>API Reverse Engineering</td>
+                        <td>Inspecting network calls to find hidden JSON endpoints and call them directly.</td>
+                    </tr>
+                    <tr>
+                        <td>Anti-Bot Bypass</td>
+                        <td>Evading Cloudflare, Akamai, DataDome via stealth browsers, TLS spoofing, and proxies.</td>
+                    </tr>
+                    <tr>
+                        <td>CAPTCHA Solving</td>
+                        <td>Using human farms, ML models, or token replay to pass challenges.</td>
+                    </tr>
+                    <tr>
+                        <td>CAPTCHA Reverse Eng</td>
+                        <td>Extracting site keys and submitting tokens via the provider's JS API.</td>
+                    </tr>
+                    <tr>
+                        <td>Proxy Rotation</td>
+                        <td>Switching IPs per request to avoid rate limits and bans.</td>
+                    </tr>
+                    <tr>
+                        <td>Bright Data</td>
+                        <td>Enterprise proxy network with residential, datacenter, and scraping APIs.</td>
+                    </tr>
+                    <tr>
+                        <td>TLS Fingerprinting</td>
+                        <td>Matching browser JA3/JA4 TLS signatures using <code>curl_cffi</code>.</td>
+                    </tr>
+                    <tr>
+                        <td>Headless Browsers</td>
+                        <td>Chrome/Firefox running without a visible UI — fast but detectable unless stealth-patched.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>OCR (Tesseract)</td>
+                        <td>Open-source OCR engine converting images/scanned PDFs to text.</td>
+                    </tr>
+                    <tr>
+                        <td>OCR (RapidOCR)</td>
+                        <td>Fast ONNX-based OCR alternative supporting many languages and layouts.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="foot">
+        Web Scraping &amp; Data Acquisition — Animated Study Guide · Click nodes, trace lineage, teach it back. 🎓
+    </footer>
+
+    <script>
+        /* ============================================================
+           CATEGORY STYLES
+           ============================================================ */
+        const CAT = {
+            ops: { stroke: '#fbbf24', fill: '#221a0c', dot: '#fbbf24', filter: 'url(#glow-amber)', cls: 'ops' },
+            ai: { stroke: '#a78bfa', fill: '#17112b', dot: '#a78bfa', filter: 'url(#glow-violet)', cls: 'ai' },
+            ingest: { stroke: '#22d3ee', fill: '#0b192c', dot: '#22d3ee', filter: 'url(#glow-cyan)', cls: 'ingest' },
+            store: { stroke: '#34d399', fill: '#091f1d', dot: '#34d399', filter: 'url(#glow-green)', cls: 'store' },
+        };
+        const CAT_LABEL = { ops: 'ORCHESTRATOR / DEFENSE', ai: 'PARSER / ENGINE', ingest: 'TARGET / HTTP', store: 'STORAGE / OUTPUT' };
+
+        /* ============================================================
+           ALL 10 DIAGRAMS
+           ============================================================ */
+        const DIAGRAMS = {
+
+            /* 1. Scraping vs Crawling vs Extraction */
+            basics: {
+                tab: '1 · Scrape vs Crawl',
+                title: 'Scraping, Crawling & Extraction — The Basics',
+                badge: 'Discover → Fetch → Extract',
+                sub: 'Crawling discovers URLs, scraping fetches pages, extraction pulls structured fields. BFS/DFS and incremental crawling control the traversal.',
+                nodes: [
+                    {
+                        id: 'seed', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Seed URLs', s: 'Starting points',
+                        d: 'The first URLs you give the crawler. Everything else is discovered from these.', tech: ['URL queue', 'Frontier']
+                    },
+                    {
+                        id: 'crawl', x: 310, y: 160, w: 170, h: 64, cat: 'ai', t: 'Web Crawler', s: 'BFS / DFS traversal',
+                        d: 'Finds links on each page and decides what to visit next. BFS goes level-by-level; DFS goes deep down one branch.', tech: ['BFS', 'DFS', 'Link extractor']
+                    },
+                    {
+                        id: 'incr', x: 310, y: 440, w: 170, h: 64, cat: 'ai', t: 'Incremental Crawl', s: 'Only changed pages',
+                        d: 'Avoid re-fetching unchanged pages by comparing ETag, Last-Modified, or content hashes.', tech: ['ETag', 'Hash', 'Timestamp']
+                    },
+                    {
+                        id: 'fetch', x: 530, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Fetch Page', s: 'HTTP / Browser',
+                        d: 'Download the HTML, JSON, or render it in a headless browser for JS-heavy sites.', tech: ['httpx', 'Playwright']
+                    },
+                    {
+                        id: 'extract', x: 730, y: 300, w: 170, h: 64, cat: 'ai', t: 'Data Extraction', s: 'DOM → fields',
+                        d: 'Parse HTML using CSS selectors or XPath to pull out titles, prices, links, and text.', tech: ['BeautifulSoup', 'lxml', 'XPath']
+                    },
+                    {
+                        id: 'out', x: 940, y: 300, w: 150, h: 60, cat: 'store', t: 'Structured Output', s: 'JSON / DB',
+                        d: 'Clean records are written to JSON, CSV, Parquet, or a database.', tech: ['JSON', 'CSV', 'Parquet']
+                    },
+                ],
+                edges: [['seed', 'crawl'], ['crawl', 'incr'], ['crawl', 'fetch'], ['incr', 'fetch'], ['fetch', 'extract'], ['extract', 'out']]
+            },
+
+            /* 2. HTTP & Parsing Stack */
+            httpstack: {
+                tab: '2 · HTTP + Parsing',
+                title: 'HTTP Clients & HTML Parsing Stack',
+                badge: 'Requests · httpx · asyncio → BS4 / lxml',
+                sub: 'Fetch raw HTML with Requests or async httpx, then parse it with BeautifulSoup, lxml, XPath, or CSS selectors.',
+                nodes: [
+                    {
+                        id: 'url', x: 110, y: 300, w: 140, h: 60, cat: 'ingest', t: 'Target URL', s: 'Page to fetch',
+                        d: 'The URL you want to download.', tech: ['http(s)']
+                    },
+                    {
+                        id: 'req', x: 290, y: 180, w: 160, h: 64, cat: 'ingest', t: 'Requests', s: 'Sync · simple',
+                        d: 'Simple blocking HTTP client. Great for small scripts and sequential scraping.', tech: ['requests.get', 'Session']
+                    },
+                    {
+                        id: 'httpx', x: 290, y: 420, w: 160, h: 64, cat: 'ingest', t: 'httpx + asyncio', s: 'Async · HTTP/2',
+                        d: 'Async client for high concurrency. Fetch hundreds of pages in parallel with asyncio.gather.', tech: ['httpx.AsyncClient', 'asyncio']
+                    },
+                    {
+                        id: 'html', x: 500, y: 300, w: 150, h: 64, cat: 'store', t: 'Raw HTML', s: 'Response body',
+                        d: 'The downloaded HTML or JSON payload.', tech: ['HTML', 'JSON']
+                    },
+                    {
+                        id: 'bs4', x: 700, y: 160, w: 170, h: 64, cat: 'ai', t: 'BeautifulSoup', s: 'DOM navigation',
+                        d: 'Easy Pythonic tree navigation: find(), find_all(), .select(). Wraps lxml or html.parser.', tech: ['bs4', 'html.parser']
+                    },
+                    {
+                        id: 'lxml', x: 700, y: 320, w: 170, h: 64, cat: 'ai', t: 'lxml + XPath', s: 'Fast C parser',
+                        d: 'Very fast C parser with native XPath support for complex queries.', tech: ['lxml', 'XPath']
+                    },
+                    {
+                        id: 'css', x: 700, y: 480, w: 170, h: 64, cat: 'ai', t: 'CSS Selectors', s: 'div.price > span',
+                        d: 'Short selector syntax supported by bs4, lxml, and Playwright.', tech: ['select()', 'querySelector']
+                    },
+                    {
+                        id: 'data', x: 940, y: 300, w: 150, h: 60, cat: 'store', t: 'Extracted Data', s: 'Dict / rows',
+                        d: 'Parsed fields ready for validation and storage.', tech: ['Python dict', 'List']
+                    },
+                ],
+                edges: [['url', 'req'], ['url', 'httpx'], ['req', 'html'], ['httpx', 'html'], ['html', 'bs4'], ['html', 'lxml'], ['html', 'css'], ['bs4', 'data'], ['lxml', 'data'], ['css', 'data']]
+            },
+
+            /* 3. Browser Automation */
+            browsers: {
+                tab: '3 · Browsers',
+                title: 'Browser Automation — Playwright, Selenium, Appium',
+                badge: 'Headless · JS-rendered · Mobile',
+                sub: 'When a site relies on JavaScript, you need a real browser. Playwright is fast and modern; Selenium is the classic; Appium handles mobile apps.',
+                nodes: [
+                    {
+                        id: 'task', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'Scraping Task', s: 'JS-heavy site',
+                        d: 'A site where the data only appears after JavaScript runs, or requires clicks/scrolling.', tech: ['SPA', 'React', 'Infinite scroll']
+                    },
+                    {
+                        id: 'pw', x: 340, y: 160, w: 180, h: 66, cat: 'ai', t: 'Playwright', s: 'Chromium · Firefox · WebKit',
+                        d: 'Modern automation with auto-waiting, network interception, and fast parallel contexts.', tech: ['Chromium', 'Firefox', 'WebKit', 'Auto-wait']
+                    },
+                    {
+                        id: 'sel', x: 340, y: 320, w: 180, h: 66, cat: 'ai', t: 'Selenium', s: 'WebDriver classic',
+                        d: 'Long-standing standard. Works with every major browser via WebDriver protocol.', tech: ['WebDriver', 'ChromeDriver']
+                    },
+                    {
+                        id: 'app', x: 340, y: 480, w: 180, h: 66, cat: 'ai', t: 'Appium', s: 'Mobile iOS / Android',
+                        d: 'Automates native and hybrid mobile apps using WebDriver-based protocol.', tech: ['iOS', 'Android', 'XCUITest', 'UiAutomator']
+                    },
+                    {
+                        id: 'headless', x: 600, y: 160, w: 170, h: 64, cat: 'ops', t: 'Headless Mode', s: 'No visible UI',
+                        d: 'Browser runs in the background without a window. Faster, but easier to detect unless stealth-patched.', tech: ['--headless', 'Chromium']
+                    },
+                    {
+                        id: 'render', x: 600, y: 360, w: 170, h: 64, cat: 'ingest', t: 'Rendered DOM', s: 'JS executed',
+                        d: 'The fully rendered HTML after JavaScript has loaded dynamic content.', tech: ['DOM', 'Network']
+                    },
+                    {
+                        id: 'extract', x: 850, y: 260, w: 160, h: 64, cat: 'store', t: 'Extract & Store', s: 'Selectors / JSON',
+                        d: 'Pull data from the rendered DOM using CSS or XPath, then store it.', tech: ['CSS', 'XPath', 'JSON']
+                    },
+                ],
+                edges: [['task', 'pw'], ['task', 'sel'], ['task', 'app'], ['pw', 'headless'], ['sel', 'headless'], ['headless', 'render'], ['render', 'extract'], ['app', 'extract']]
+            },
+
+            /* 4. Scrapy & AI Scrapers */
+            aiscrapers: {
+                tab: '4 · Scrapy + AI Scrapers',
+                title: 'Scrapy, Crawl4AI, Firecrawl & Apify',
+                badge: 'Frameworks & Managed APIs',
+                sub: 'Scrapy is the fast async framework. Crawl4AI and Firecrawl turn pages into LLM-ready Markdown; Apify offers pre-built cloud actors.',
+                nodes: [
+                    {
+                        id: 'sites', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Target Sites', s: 'Many URLs',
+                        d: 'Large sets of URLs or whole domains to scrape at scale.', tech: ['Domains', 'Sitemaps']
+                    },
+                    {
+                        id: 'scrapy', x: 340, y: 150, w: 180, h: 66, cat: 'ai', t: 'Scrapy', s: 'Async spiders + pipelines',
+                        d: 'High-performance framework with spiders, middlewares, item pipelines, and concurrency built in.', tech: ['Spiders', 'Middlewares', 'Pipelines']
+                    },
+                    {
+                        id: 'crawl4ai', x: 340, y: 320, w: 180, h: 66, cat: 'ai', t: 'Crawl4AI', s: 'LLM-friendly Markdown',
+                        d: 'Crawls and converts pages into clean Markdown ready for RAG and LLMs.', tech: ['Markdown', 'LLM extraction']
+                    },
+                    {
+                        id: 'firecrawl', x: 340, y: 490, w: 180, h: 66, cat: 'ai', t: 'Firecrawl', s: 'Managed crawl API',
+                        d: 'Cloud API that crawls, renders JS, and returns structured or Markdown content.', tech: ['Crawl API', 'Scrape API']
+                    },
+                    {
+                        id: 'apify', x: 600, y: 180, w: 170, h: 64, cat: 'store', t: 'Apify Actors', s: 'Pre-built scrapers',
+                        d: 'Marketplace of ready-made scrapers with built-in proxies and schedulers.', tech: ['Actors', 'Proxy', 'Scheduler']
+                    },
+                    {
+                        id: 'proxy', x: 600, y: 380, w: 170, h: 64, cat: 'ops', t: 'Residential Proxy', s: 'Anti-ban layer',
+                        d: 'Managed proxy pools for the frameworks and APIs above.', tech: ['Bright Data', 'Smart proxy']
+                    },
+                    {
+                        id: 'out', x: 850, y: 280, w: 160, h: 64, cat: 'store', t: 'Clean Output', s: 'JSON / Markdown',
+                        d: 'Final structured records or LLM-ready text passed to downstream systems.', tech: ['JSON', 'Markdown', 'S3']
+                    },
+                ],
+                edges: [['sites', 'scrapy'], ['sites', 'crawl4ai'], ['sites', 'firecrawl'], ['scrapy', 'apify'], ['crawl4ai', 'proxy'], ['firecrawl', 'proxy'], ['apify', 'out'], ['proxy', 'out']]
+            },
+
+            /* 5. API Reverse Engineering */
+            apireverse: {
+                tab: '5 · API Reverse Eng',
+                title: 'API Reverse Engineering',
+                badge: 'Find the hidden JSON endpoint',
+                sub: 'Instead of parsing ugly HTML, inspect network calls and call the backend API directly for clean JSON.',
+                nodes: [
+                    {
+                        id: 'page', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Web Page', s: 'Loads data via XHR',
+                        d: 'The visible page fetches its data from a hidden backend API.', tech: ['SPA', 'Fetch/XHR']
+                    },
+                    {
+                        id: 'devtools', x: 310, y: 300, w: 170, h: 64, cat: 'ops', t: 'DevTools Network', s: 'Inspect requests',
+                        d: 'Open the browser Network tab, filter XHR/Fetch, and watch the calls the page makes.', tech: ['Chrome DevTools', 'mitmproxy']
+                    },
+                    {
+                        id: 'endpoint', x: 510, y: 300, w: 180, h: 64, cat: 'ingest', t: 'JSON Endpoint', s: '/api/v1/items?page=1',
+                        d: 'The backend URL that returns clean JSON, often with pagination parameters.', tech: ['REST', 'GraphQL']
+                    },
+                    {
+                        id: 'params', x: 730, y: 300, w: 170, h: 64, cat: 'ai', t: 'Auth & Params', s: 'Headers · tokens',
+                        d: 'Copy required headers, cookies, API keys, or reverse-engineer the signature.', tech: ['Headers', 'Bearer token', 'Signature']
+                    },
+                    {
+                        id: 'direct', x: 940, y: 300, w: 150, h: 60, cat: 'store', t: 'Direct Request', s: 'Clean JSON',
+                        d: 'Call the endpoint directly with httpx or requests — faster and far more stable than DOM scraping.', tech: ['httpx', 'requests']
+                    },
+                ],
+                edges: [['page', 'devtools'], ['devtools', 'endpoint'], ['endpoint', 'params'], ['params', 'direct']]
+            },
+
+            /* 6. Anti-Bot Bypass */
+            antibot: {
+                tab: '6 · Anti-Bot Bypass',
+                title: 'Anti-Bot Detection Bypass',
+                badge: 'Cloudflare · Akamai · DataDome',
+                sub: 'Defeat WAFs with stealth browsers, TLS fingerprint spoofing (curl_cffi), realistic headers, and residential proxies.',
+                nodes: [
+                    {
+                        id: 'req', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Scraper Request', s: 'Browser or HTTP',
+                        d: 'The request arriving at the target website. Bots look different from real browsers.', tech: ['httpx', 'Playwright']
+                    },
+                    {
+                        id: 'waf', x: 320, y: 300, w: 180, h: 66, cat: 'ops', t: 'WAF / Bot Manager', s: 'Cloudflare · Akamai · DataDome',
+                        d: 'Inspects TLS fingerprint, IP reputation, headers, and JS behaviour to challenge or block bots.', tech: ['Cloudflare', 'Akamai', 'DataDome']
+                    },
+                    {
+                        id: 'tls', x: 570, y: 140, w: 170, h: 64, cat: 'ai', t: 'TLS Fingerprint', s: 'curl_cffi impersonate',
+                        d: 'curl_cffi mimics real Chrome/Firefox JA3/JA4 TLS signatures so requests look like a real browser.', tech: ['curl_cffi', 'JA3/JA4']
+                    },
+                    {
+                        id: 'stealth', x: 570, y: 300, w: 170, h: 64, cat: 'ai', t: 'Stealth Browser', s: 'Patch automation flags',
+                        d: 'Hide navigator.webdriver, fake plugins, and use real Chrome profiles to pass JS challenges.', tech: ['Playwright stealth', 'Nodriver']
+                    },
+                    {
+                        id: 'proxy', x: 570, y: 460, w: 170, h: 64, cat: 'ops', t: 'Residential Proxy', s: 'Clean IP reputation',
+                        d: 'Rotate through residential IPs (Bright Data) so the WAF does not see one IP hammering it.', tech: ['Bright Data', 'IP classifier']
+                    },
+                    {
+                        id: 'pass', x: 830, y: 300, w: 160, h: 64, cat: 'store', t: 'Page Access', s: '200 OK · Data',
+                        d: 'Once the challenge is passed, the real page or API response is returned.', tech: ['Cookies', 'cf_clearance']
+                    },
+                ],
+                edges: [['req', 'waf'], ['waf', 'tls'], ['waf', 'stealth'], ['waf', 'proxy'], ['tls', 'pass'], ['stealth', 'pass'], ['proxy', 'pass']]
+            },
+
+            /* 7. CAPTCHA Solving */
+            captcha: {
+                tab: '7 · CAPTCHA',
+                title: 'CAPTCHA Solving & Reverse Engineering',
+                badge: 'Token replay · Solving APIs · ML',
+                sub: 'Understand how challenges work and how to pass them with human farms, solving APIs, or token replay.',
+                nodes: [
+                    {
+                        id: 'page', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Protected Page', s: 'Shows CAPTCHA',
+                        d: 'The site presents a CAPTCHA challenge when it suspects bot traffic.', tech: ['reCAPTCHA', 'hCaptcha', 'Turnstile']
+                    },
+                    {
+                        id: 'analyze', x: 310, y: 300, w: 170, h: 64, cat: 'ai', t: 'Reverse Engineer', s: 'Find sitekey + API',
+                        d: 'Inspect the page JS to find the sitekey, callback function, and token submission endpoint.', tech: ['DevTools', 'JS analysis']
+                    },
+                    {
+                        id: 'solve', x: 530, y: 160, w: 170, h: 64, cat: 'ai', t: 'Solving API', s: '2Captcha · Anti-Captcha',
+                        d: 'Send the sitekey and URL to a human/ML solving service; it returns a valid token.', tech: ['2Captcha', 'CapSolver']
+                    },
+                    {
+                        id: 'ml', x: 530, y: 440, w: 170, h: 64, cat: 'ai', t: 'Local ML Model', s: 'Image / audio solver',
+                        d: 'For image challenges, an OCR or CNN model predicts the answer locally.', tech: ['CNN', 'Audio transcription']
+                    },
+                    {
+                        id: 'token', x: 760, y: 300, w: 170, h: 64, cat: 'store', t: 'Submit Token', s: 'Callback / hidden field',
+                        d: 'Inject the solved token into the page’s callback or hidden form field and submit.', tech: ['g-recaptcha-response', 'Callback']
+                    },
+                    {
+                        id: 'cookie', x: 960, y: 300, w: 140, h: 60, cat: 'store', t: 'Session Cookie', s: 'Passed challenge',
+                        d: 'The site sets a session cookie; subsequent requests are allowed.', tech: ['Cookie jar']
+                    },
+                ],
+                edges: [['page', 'analyze'], ['analyze', 'solve'], ['analyze', 'ml'], ['solve', 'token'], ['ml', 'token'], ['token', 'cookie']]
+            },
+
+            /* 8. Proxy Rotation & Bright Data */
+            proxies: {
+                tab: '8 · Proxy Rotation',
+                title: 'Proxy Rotation & Bright Data',
+                badge: 'Residential · Datacenter · Mobile',
+                sub: 'Rotate IPs so no single address gets rate-limited or banned. Classify IPs and fail over to premium pools.',
+                nodes: [
+                    {
+                        id: 'scraper', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Scraper Worker', s: 'Requests / Browser',
+                        d: 'The worker needs an IP to make requests without being blocked.', tech: ['httpx', 'Playwright']
+                    },
+                    {
+                        id: 'manager', x: 320, y: 300, w: 170, h: 64, cat: 'ops', t: 'Proxy Manager', s: 'Select IP per request',
+                        d: 'Chooses the next proxy: datacenter, residential, or mobile, with sticky sessions if needed.', tech: ['Rotating pool', 'Sticky session']
+                    },
+                    {
+                        id: 'dc', x: 560, y: 140, w: 170, h: 64, cat: 'store', t: 'Datacenter Proxies', s: 'Fast · cheap · detectable',
+                        d: 'Cheap and fast, but their IP ranges are well known and often blocked.', tech: ['DC IPs', 'High speed']
+                    },
+                    {
+                        id: 'res', x: 560, y: 300, w: 170, h: 64, cat: 'store', t: 'Residential Proxies', s: 'Real home IPs',
+                        d: 'Real user IPs — much harder to detect, but slower and more expensive.', tech: ['Residential', 'ISP']
+                    },
+                    {
+                        id: 'bd', x: 560, y: 460, w: 170, h: 64, cat: 'store', t: 'Bright Data', s: 'Enterprise proxy network',
+                        d: 'Large commercial pool with scraping APIs, CAPTCHA solving, and IP rotation.', tech: ['Bright Data', 'Scraping Browser']
+                    },
+                    {
+                        id: 'classifier', x: 810, y: 300, w: 170, h: 64, cat: 'ai', t: 'IP Classifier', s: 'Datacenter vs residential',
+                        d: 'In-house check to score IP quality and avoid burnt IPs.', tech: ['ASN lookup', 'Blocklist']
+                    },
+                    {
+                        id: 'target', x: 1010, y: 300, w: 120, h: 60, cat: 'ingest', t: 'Target Site', s: '200 OK',
+                        d: 'The request reaches the target with a clean, believable IP.', tech: ['HTTP 200']
+                    },
+                ],
+                edges: [['scraper', 'manager'], ['manager', 'dc'], ['manager', 'res'], ['manager', 'bd'], ['dc', 'classifier'], ['res', 'classifier'], ['bd', 'classifier'], ['classifier', 'target']]
+            },
+
+            /* 9. OCR & Document Extraction */
+            ocr: {
+                tab: '9 · OCR + Docs',
+                title: 'OCR & Document Extraction — Tesseract, RapidOCR',
+                badge: 'Images & Scanned PDFs → Text',
+                sub: 'When the data is locked inside images or scanned PDFs, OCR converts pixels into searchable text.',
+                nodes: [
+                    {
+                        id: 'pdf', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Scanned PDF / Image', s: 'No text layer',
+                        d: 'A PDF made of page images, a photo, or a screenshot — there is no selectable text.', tech: ['JPEG', 'PNG', 'Scanned PDF']
+                    },
+                    {
+                        id: 'prep', x: 310, y: 300, w: 160, h: 64, cat: 'ai', t: 'Preprocess', s: 'Deskew · threshold',
+                        d: 'Convert to grayscale, deskew, remove noise, and binarize to improve OCR accuracy.', tech: ['OpenCV', 'Pillow']
+                    },
+                    {
+                        id: 'tess', x: 530, y: 160, w: 170, h: 64, cat: 'ai', t: 'Tesseract', s: 'Open-source OCR',
+                        d: 'Classic open-source OCR engine. Works offline, supports 100+ languages.', tech: ['Tesseract', 'Lang packs']
+                    },
+                    {
+                        id: 'rapid', x: 530, y: 440, w: 170, h: 64, cat: 'ai', t: 'RapidOCR', s: 'ONNX fast inference',
+                        d: 'Fast ONNX-based OCR (PaddleOCR models) with great layout detection.', tech: ['ONNX', 'PaddleOCR']
+                    },
+                    {
+                        id: 'clean', x: 760, y: 300, w: 170, h: 64, cat: 'ai', t: 'Post-process', s: 'Fix errors · layout',
+                        d: 'Correct common OCR errors, restore reading order, and preserve section hierarchy.', tech: ['LLM cleanup', 'Regex']
+                    },
+                    {
+                        id: 'text', x: 960, y: 300, w: 140, h: 60, cat: 'store', t: 'Text Output', s: 'Searchable',
+                        d: 'Clean extracted text ready for RAG, indexing, or database storage.', tech: ['JSON', 'Markdown']
+                    },
+                ],
+                edges: [['pdf', 'prep'], ['prep', 'tess'], ['prep', 'rapid'], ['tess', 'clean'], ['rapid', 'clean'], ['clean', 'text']]
+            },
+
+            /* 10. Full Production Pipeline */
+            pipeline: {
+                tab: '10 · Full Pipeline',
+                title: 'Production Scraper Pipeline — End to End',
+                badge: 'Schedule → Bypass → Parse → Validate → Store',
+                sub: 'A real production scraper combines scheduling, proxy rotation, anti-bot bypass, parsing, validation, and storage.',
+                nodes: [
+                    {
+                        id: 'sched', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'Scheduler', s: 'Airflow · cron',
+                        d: 'Triggers crawls on a schedule with retry and alerting.', tech: ['Airflow', 'Cron', 'n8n']
+                    },
+                    {
+                        id: 'queue', x: 310, y: 300, w: 150, h: 60, cat: 'store', t: 'URL Frontier', s: 'Queue + dedup',
+                        d: 'Holds URLs to visit, deduplicates, and controls BFS/DFS order and politeness delay.', tech: ['Redis', 'Queue']
+                    },
+                    {
+                        id: 'fetch', x: 510, y: 160, w: 170, h: 64, cat: 'ingest', t: 'Fetch Layer', s: 'httpx / Playwright',
+                        d: 'Makes the request using the right tool: fast HTTP for static pages, browser for JS pages.', tech: ['httpx', 'Playwright', 'Scrapy']
+                    },
+                    {
+                        id: 'bypass', x: 510, y: 440, w: 170, h: 64, cat: 'ops', t: 'Anti-Bot & Proxy', s: 'curl_cffi · CAPTCHA',
+                        d: 'Handles TLS fingerprinting, proxy rotation, CAPTCHA solving, and stealth browser flags.', tech: ['curl_cffi', 'Bright Data', '2Captcha']
+                    },
+                    {
+                        id: 'parse', x: 740, y: 300, w: 170, h: 64, cat: 'ai', t: 'Parser', s: 'CSS / XPath / OCR',
+                        d: 'Extracts structured fields, falling back to OCR if the content is an image or scanned PDF.', tech: ['BS4', 'lxml', 'Tesseract']
+                    },
+                    {
+                        id: 'validate', x: 950, y: 180, w: 150, h: 64, cat: 'ai', t: 'Validate', s: 'Pydantic schema',
+                        d: 'Validates types, required fields, and deduplicates before writing.', tech: ['Pydantic', 'Dedup']
+                    },
+                    {
+                        id: 'store', x: 950, y: 420, w: 150, h: 64, cat: 'store', t: 'Storage', s: 'S3 / Delta / DB',
+                        d: 'Stores raw snapshots and clean structured records for downstream use.', tech: ['S3', 'Delta', 'Postgres']
+                    },
+                ],
+                edges: [['sched', 'queue'], ['queue', 'fetch'], ['fetch', 'bypass'], ['bypass', 'parse'], ['parse', 'validate'], ['validate', 'store'], ['store', 'sched']]
+            },
+
+        };
+
+        /* ============================================================
+           ENGINE
+           ============================================================ */
+        const svg = document.getElementById('svg');
+        const viewport = document.getElementById('viewport');
+        const edgesLayer = document.getElementById('edges-layer');
+        const packLayer = document.getElementById('packets-layer');
+        const nodesLayer = document.getElementById('nodes-layer');
+        const inspector = document.getElementById('inspector');
+        const tabsEl = document.getElementById('tabs');
+        const stageEl = document.getElementById('stage');
+
+        let currentKey = 'basics';
+        let isPlaying = true;
+        let speed = 1;
+        let selectedId = null;
+        let panX = 0, panY = 0, scale = 1;
+        let dragging = false, dragStartX = 0, dragStartY = 0;
+        let packets = [];
+        let lastTime = performance.now();
+        const NS = 'http://www.w3.org/2000/svg';
+
+        /* Tabs */
+        Object.entries(DIAGRAMS).forEach(([key, d]) => {
+            const btn = document.createElement('button');
+            btn.className = 'tab';
+            btn.textContent = d.tab;
+            btn.dataset.key = key;
+            btn.addEventListener('click', () => renderDiagram(key));
+            tabsEl.appendChild(btn);
+        });
+
+        /* Edge path */
+        function edgePath(src, dst, bend) {
+            const dx = dst.x - src.x, dy = dst.y - src.y;
+            let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
+            if (Math.abs(dx) >= Math.abs(dy)) {
+                const dir = dx >= 0 ? 1 : -1;
+                x1 = src.x + (src.w / 2) * dir; y1 = src.y;
+                x2 = dst.x - (dst.w / 2) * dir; y2 = dst.y;
+                const curve = Math.max(40, Math.abs(x2 - x1) * 0.48);
+                cx1 = x1 + curve * dir; cy1 = y1;
+                cx2 = x2 - curve * dir; cy2 = y2;
+                if (bend) { cy1 += bend; cy2 += bend; }
+            } else {
+                const dir = dy >= 0 ? 1 : -1;
+                x1 = src.x; y1 = src.y + (src.h / 2) * dir;
+                x2 = dst.x; y2 = dst.y - (dst.h / 2) * dir;
+                const curve = Math.max(35, Math.abs(y2 - y1) * 0.48);
+                cx1 = x1; cy1 = y1 + curve * dir;
+                cx2 = x2; cy2 = y2 - curve * dir;
+                if (bend) { cx1 += bend; cx2 += bend; }
+            }
+            return `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+        }
+
+        /* Inspector */
+        function renderInspector(node, diag) {
+            if (!node) {
+                inspector.innerHTML = `
+      <div>
+        <div class="insp-badge ai">STAGE INSPECTOR</div>
+        <h4 class="insp-title">${diag.title}</h4>
+        <p class="insp-desc" style="color:#94a3b8;">
+          Click any node in the diagram to highlight its upstream and downstream data lineage
+          and read a plain-English explanation of what that stage does.
+        </p>
+        <div class="insp-stats"><span>Stages</span><span>${diag.nodes.length}</span></div>
+        <div class="insp-stats"><span>Data Flows</span><span>${diag.edges.length}</span></div>
+        <div class="insp-stats"><span>Status</span><span style="color:#34d399;">Production</span></div>
+      </div>
+      <div class="insp-footer"><span>Lineage tracing: active</span></div>
+    `;
+                return;
+            }
+            const c = CAT[node.cat] || CAT.ingest;
+            inspector.innerHTML = `
+    <div>
+      <div class="insp-badge ${c.cls}">${CAT_LABEL[node.cat] || node.cat}</div>
+      <h4 class="insp-title">${node.t}</h4>
+      <p class="insp-sub">${node.s}</p>
+      <p class="insp-desc">${node.d}</p>
+      <div class="insp-label">Tech stack</div>
+      <div class="tech-tags">
+        ${node.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+      </div>
+    </div>
+    <div class="insp-footer">
+      <span>Lineage tracing: active</span>
+      <button class="clear-btn" id="clear-btn">Clear selection</button>
+    </div>
+  `;
+            const cb = document.getElementById('clear-btn');
+            if (cb) cb.addEventListener('click', () => selectNode(null));
+        }
+
+        /* Selection */
+        function selectNode(id) {
+            selectedId = id;
+            const diag = DIAGRAMS[currentKey];
+            const allNodes = nodesLayer.querySelectorAll('.fc-node');
+            const allEdges = edgesLayer.querySelectorAll('.fc-edge');
+
+            if (!id) {
+                allNodes.forEach(n => n.classList.remove('dimmed', 'selected'));
+                allEdges.forEach(e => {
+                    e.classList.remove('dimmed', 'highlighted');
+                    e.setAttribute('stroke', '#334155');
+                    e.setAttribute('marker-end', 'url(#arrow-default)');
+                });
+                renderInspector(null, diag);
+                return;
+            }
+
+            const connected = new Set([id]);
+            const connEdges = new Set();
+
+            let q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (u === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(v)) { connected.add(v); q.push(v); }
+                    }
+                });
+            }
+            q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (v === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(u)) { connected.add(u); q.push(u); }
+                    }
+                });
+            }
+
+            allNodes.forEach(el => {
+                el.classList.toggle('selected', el.dataset.id === id);
+                el.classList.toggle('dimmed', !connected.has(el.dataset.id));
+            });
+            allEdges.forEach(el => {
+                const idx = Number(el.dataset.idx);
+                const active = connEdges.has(idx);
+                el.classList.toggle('highlighted', active);
+                el.classList.toggle('dimmed', !active);
+                el.setAttribute('stroke', active ? '#22d3ee' : '#334155');
+                el.setAttribute('marker-end', active ? 'url(#arrow-cyan)' : 'url(#arrow-default)');
+            });
+
+            const node = diag.nodes.find(n => n.id === id);
+            renderInspector(node, diag);
+        }
+
+        /* Render diagram */
+        function renderDiagram(key) {
+            currentKey = key;
+            const diag = DIAGRAMS[key];
+            selectedId = null;
+            panX = 0; panY = 0; scale = 1;
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+
+            document.getElementById('stage-title').textContent = diag.title;
+            document.getElementById('stage-badge').textContent = diag.badge;
+            document.getElementById('stage-sub').textContent = diag.sub;
+
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.key === key);
+            });
+
+            edgesLayer.innerHTML = '';
+            packLayer.innerHTML = '';
+            nodesLayer.innerHTML = '';
+            packets = [];
+
+            const map = Object.fromEntries(diag.nodes.map(n => [n.id, n]));
+
+            diag.edges.forEach((edge, idx) => {
+                const [uId, vId, bend] = edge;
+                const src = map[uId], dst = map[vId];
+                if (!src || !dst) return;
+
+                const d = edgePath(src, dst, bend);
+                const path = document.createElementNS(NS, 'path');
+                path.setAttribute('d', d);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#334155');
+                path.setAttribute('stroke-width', '1.8');
+                path.setAttribute('stroke-dasharray', '5 4');
+                path.setAttribute('marker-end', 'url(#arrow-default)');
+                path.setAttribute('class', 'fc-edge');
+                path.dataset.idx = idx;
+                edgesLayer.appendChild(path);
+
+                const len = path.getTotalLength();
+                const c = CAT[src.cat] || CAT.ingest;
+                const dots = [];
+                const count = 2;
+                for (let i = 0; i < count; i++) {
+                    const circle = document.createElementNS(NS, 'circle');
+                    circle.setAttribute('r', '3.5');
+                    circle.setAttribute('fill', c.dot);
+                    circle.setAttribute('filter', c.filter);
+                    packLayer.appendChild(circle);
+                    dots.push({ circle, offset: i / count });
+                }
+                packets.push({ path, length: len, dots });
+            });
+
+            diag.nodes.forEach(node => {
+                const c = CAT[node.cat] || CAT.ingest;
+                const g = document.createElementNS(NS, 'g');
+                g.setAttribute('class', 'fc-node');
+                g.dataset.id = node.id;
+
+                const rect = document.createElementNS(NS, 'rect');
+                rect.setAttribute('x', node.x - node.w / 2);
+                rect.setAttribute('y', node.y - node.h / 2);
+                rect.setAttribute('width', node.w);
+                rect.setAttribute('height', node.h);
+                rect.setAttribute('rx', '12');
+                rect.setAttribute('fill', c.fill);
+                rect.setAttribute('stroke', c.stroke);
+                rect.setAttribute('stroke-width', '1.3');
+                rect.setAttribute('class', 'fc-node-rect');
+                g.appendChild(rect);
+
+                const bar = document.createElementNS(NS, 'rect');
+                bar.setAttribute('x', node.x - node.w / 2 + 12);
+                bar.setAttribute('y', node.y - node.h / 2);
+                bar.setAttribute('width', node.w - 24);
+                bar.setAttribute('height', '2.5');
+                bar.setAttribute('rx', '1');
+                bar.setAttribute('fill', c.stroke);
+                g.appendChild(bar);
+
+                const t1 = document.createElementNS(NS, 'text');
+                t1.setAttribute('x', node.x);
+                t1.setAttribute('y', node.y - 5);
+                t1.setAttribute('text-anchor', 'middle');
+                t1.setAttribute('fill', '#f8fafc');
+                t1.setAttribute('font-family', 'Space Grotesk, sans-serif');
+                t1.setAttribute('font-size', '11.5');
+                t1.setAttribute('font-weight', '600');
+                t1.textContent = node.t;
+                g.appendChild(t1);
+
+                const t2 = document.createElementNS(NS, 'text');
+                t2.setAttribute('x', node.x);
+                t2.setAttribute('y', node.y + 13);
+                t2.setAttribute('text-anchor', 'middle');
+                t2.setAttribute('fill', '#94a3b8');
+                t2.setAttribute('font-family', 'JetBrains Mono, monospace');
+                t2.setAttribute('font-size', '9');
+                t2.textContent = node.s;
+                g.appendChild(t2);
+
+                g.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectNode(selectedId === node.id ? null : node.id);
+                });
+
+                nodesLayer.appendChild(g);
+            });
+
+            renderInspector(null, diag);
+        }
+
+        /* Animation */
+        function animate(now) {
+            const dt = (now - lastTime) / 1000;
+            lastTime = now;
+
+            if (isPlaying) {
+                const speedPerSec = 0.28 * speed;
+                for (const p of packets) {
+                    for (const d of p.dots) {
+                        d.offset = (d.offset + speedPerSec * dt) % 1;
+                        const pt = p.path.getPointAtLength(d.offset * p.length);
+                        d.circle.setAttribute('cx', pt.x);
+                        d.circle.setAttribute('cy', pt.y);
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        /* Controls */
+        document.getElementById('btn-play').addEventListener('click', (e) => {
+            isPlaying = !isPlaying;
+            e.currentTarget.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+        });
+
+        document.querySelectorAll('#speed-group button').forEach(b => {
+            b.addEventListener('click', () => {
+                speed = Number(b.dataset.speed);
+                document.querySelectorAll('#speed-group button').forEach(x =>
+                    x.classList.toggle('active', x === b));
+            });
+        });
+
+        function updateTransform() {
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+        }
+        document.getElementById('btn-zoom-in').addEventListener('click', () => {
+            scale = Math.min(2.2, scale + 0.18); updateTransform();
+        });
+        document.getElementById('btn-zoom-out').addEventListener('click', () => {
+            scale = Math.max(0.55, scale - 0.18); updateTransform();
+        });
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            panX = 0; panY = 0; scale = 1; updateTransform(); selectNode(null);
+        });
+
+        /* Pan */
+        stageEl.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            dragging = true;
+            dragStartX = e.clientX - panX;
+            dragStartY = e.clientY - panY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            panX = e.clientX - dragStartX;
+            panY = e.clientY - dragStartY;
+            updateTransform();
+        });
+        window.addEventListener('mouseup', () => { dragging = false; });
+
+        stageEl.addEventListener('click', (e) => {
+            if (!e.target.closest('.fc-node') && selectedId) selectNode(null);
+        });
+
+        /* Touch pan */
+        let touchStartX = 0, touchStartY = 0, touchPanX = 0, touchPanY = 0;
+        stageEl.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            touchStartX = t.clientX; touchStartY = t.clientY;
+            touchPanX = panX; touchPanY = panY;
+        }, { passive: true });
+        stageEl.addEventListener('touchmove', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            panX = touchPanX + (t.clientX - touchStartX);
+            panY = touchPanY + (t.clientY - touchStartY);
+            updateTransform();
+        }, { passive: true });
+
+        /* Init */
+        window.addEventListener('load', () => {
+            renderDiagram('basics');
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+
+</html>
