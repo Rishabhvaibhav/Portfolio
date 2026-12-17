@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevOps & Tools — Animated Visual Study Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #050811;
+            --surface: #0b1120;
+            --cyan: #22d3ee;
+            --violet: #a78bfa;
+            --green: #34d399;
+            --amber: #fbbf24;
+            --border: #1e293b;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(34, 211, 238, .08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(167, 139, 250, .08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(34, 211, 238, .05) 0%, transparent 50%);
+        }
+
+        .grad-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050811;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Header */
+        header.top {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: rgba(5, 8, 17, .8);
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+        }
+
+        .top-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #22d3ee, #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #050811;
+            font-size: 14px;
+        }
+
+        .brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 15px;
+        }
+
+        .top-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #22d3ee;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .1);
+            border: 1px solid rgba(34, 211, 238, .25);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 64px 24px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #22d3ee;
+            margin-bottom: 16px;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: #22d3ee;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 44px;
+            line-height: 1.1;
+            font-weight: 700;
+            margin: 0 0 16px;
+            letter-spacing: -.02em;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0 0 28px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stat {
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: rgba(11, 17, 32, .7);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        /* Tabs */
+        .tabs-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            color: #94a3b8;
+            transition: all .18s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, rgba(34, 211, 238, .2), rgba(167, 139, 250, .2));
+            border-color: rgba(34, 211, 238, .5);
+            color: #a5f3fc;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(34, 211, 238, .12);
+        }
+
+        /* Workspace */
+        .workspace-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+
+        .stage-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .stage-topbar {
+            padding: 16px 22px;
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(15, 23, 42, .5);
+        }
+
+        .stage-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .stage-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+        }
+
+        .stage-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin: 4px 0 0;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ctrl-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+            transition: .15s;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(34, 211, 238, .22);
+        }
+
+        .ctrl-group {
+            display: inline-flex;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .ctrl-group button {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 10px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            border: none;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .ctrl-group button:hover {
+            color: #fff;
+            background: #1e293b;
+        }
+
+        .ctrl-group button.active {
+            background: rgba(34, 211, 238, .2);
+            color: #67e8f9;
+            font-weight: 600;
+        }
+
+        .ctrl-group button+button {
+            border-left: 1px solid #334155;
+        }
+
+        /* SVG Stage */
+        .stage {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(34, 211, 238, .04) 0%, transparent 70%),
+                linear-gradient(rgba(148, 163, 184, .04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, .04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            background-color: #060a14;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .stage:active {
+            cursor: grabbing;
+        }
+
+        .stage svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .legend-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .hint {
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        /* Inspector */
+        .inspector {
+            border-left: 1px solid rgba(148, 163, 184, .12);
+            background: rgba(2, 6, 16, .7);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .insp-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .insp-badge.ops {
+            background: rgba(251, 191, 36, .15);
+            color: #fcd34d;
+            border: 1px solid rgba(251, 191, 36, .35);
+        }
+
+        .insp-badge.ai {
+            background: rgba(167, 139, 250, .15);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, .35);
+        }
+
+        .insp-badge.ingest {
+            background: rgba(34, 211, 238, .15);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .35);
+        }
+
+        .insp-badge.store {
+            background: rgba(52, 211, 153, .15);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, .35);
+        }
+
+        .insp-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 4px;
+        }
+
+        .insp-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #67e8f9;
+            margin: 0 0 14px;
+        }
+
+        .insp-desc {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin: 0 0 18px;
+        }
+
+        .insp-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #475569;
+            margin: 0 0 8px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, .9);
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        .insp-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #475569;
+        }
+
+        .clear-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #22d3ee;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            text-decoration: underline;
+        }
+
+        .insp-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-top: 14px;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+        }
+
+        .insp-stats span:first-child {
+            color: #475569;
+        }
+
+        .insp-stats span:last-child {
+            color: #67e8f9;
+        }
+
+        /* SVG node/edge styles */
+        .fc-node {
+            cursor: pointer;
+            transition: opacity .25s ease;
+        }
+
+        .fc-node:hover .fc-node-rect {
+            stroke-width: 2.2;
+            filter: drop-shadow(0 0 10px rgba(34, 211, 238, .45));
+        }
+
+        .fc-node.dimmed {
+            opacity: .18;
+        }
+
+        .fc-node.selected .fc-node-rect {
+            stroke-width: 2.6;
+            filter: drop-shadow(0 0 16px rgba(34, 211, 238, .85));
+        }
+
+        .fc-edge {
+            transition: opacity .25s ease;
+        }
+
+        .fc-edge.dimmed {
+            opacity: .1;
+        }
+
+        .fc-edge.highlighted {
+            stroke-width: 2.4;
+            opacity: 1;
+        }
+
+        /* Recap */
+        .recap-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .recap-card {
+            border-radius: 18px;
+            padding: 32px;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .recap-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 6px;
+        }
+
+        .recap-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0 0 22px;
+        }
+
+        table.recap {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table.recap th {
+            text-align: left;
+            padding: 10px 12px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        table.recap td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(30, 41, 59, .6);
+            color: #cbd5e1;
+            vertical-align: top;
+        }
+
+        table.recap td:first-child {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: #67e8f9;
+            white-space: nowrap;
+        }
+
+        table.recap tr:hover td {
+            background: rgba(34, 211, 238, .04);
+        }
+
+        footer.foot {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(148, 163, 184, .12);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #475569;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width:1040px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .inspector {
+                border-left: none;
+                border-top: 1px solid rgba(148, 163, 184, .12);
+            }
+
+            .stage {
+                height: 460px;
+            }
+        }
+
+        @media (max-width:640px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .stage {
+                height: 380px;
+            }
+
+            .stage-topbar {
+                padding: 12px 14px;
+            }
+
+            .stage-title {
+                font-size: 14px;
+            }
+
+            .tab {
+                font-size: 10.5px;
+                padding: 7px 10px;
+            }
+
+            .hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <!-- Header -->
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="#top">
+                <div class="brand-mark">OP</div>
+                <span class="brand-text">DevOps & Tools · Animated Study Guide</span>
+            </a>
+            <span class="top-badge">7 Animated Topics</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="hero-tag">Interview Preparation · Explained Like a Teacher</div>
+        <h1>DevOps &amp; Tools skills,<br><span class="grad-text">animated and explained.</span></h1>
+        <p>
+            Containers, Kubernetes, CI/CD, testing, observability, and AI coding assistants.
+            <strong style="color:#e2e8f0;">Click any node</strong> to inspect the tech stack, read a plain-English
+            explanation,
+            and trace upstream/downstream flow.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">7</div>
+                <div class="stat-lbl">Animated Diagrams</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">45+</div>
+                <div class="stat-lbl">Clickable Nodes</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-lbl">Plain-English</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">0</div>
+                <div class="stat-lbl">Images Needed</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs-wrap">
+        <div class="tabs" id="tabs"></div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace-wrap">
+        <div class="workspace">
+            <div class="stage-col">
+                <div class="stage-topbar">
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                            <h3 class="stage-title" id="stage-title">—</h3>
+                            <span class="stage-badge" id="stage-badge">—</span>
+                        </div>
+                        <p class="stage-sub" id="stage-sub">—</p>
+                    </div>
+                    <div class="controls">
+                        <button class="ctrl-btn" id="btn-play">⏸ Pause</button>
+                        <div class="ctrl-group" id="speed-group">
+                            <button data-speed="0.5">0.5x</button>
+                            <button data-speed="1" class="active">1x</button>
+                            <button data-speed="2">2x</button>
+                        </div>
+                        <div class="ctrl-group">
+                            <button id="btn-zoom-in" title="Zoom In">+</button>
+                            <button id="btn-zoom-out" title="Zoom Out">−</button>
+                            <button id="btn-reset" title="Reset View">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage" id="stage">
+                    <svg id="svg" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-violet" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-green" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-amber" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                            </marker>
+                            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                            </marker>
+                        </defs>
+                        <g id="viewport">
+                            <g id="edges-layer"></g>
+                            <g id="packets-layer"></g>
+                            <g id="nodes-layer"></g>
+                        </g>
+                    </svg>
+
+                    <div class="legend">
+                        <div class="legend-box">
+                            <span class="legend-item"><span class="dot" style="background:#22d3ee"></span>Client /
+                                Code</span>
+                            <span class="legend-item"><span class="dot" style="background:#a78bfa"></span>Engine /
+                                Tool</span>
+                            <span class="legend-item"><span class="dot" style="background:#34d399"></span>Storage /
+                                Artifact</span>
+                            <span class="legend-item"><span class="dot" style="background:#fbbf24"></span>Ops /
+                                Automation</span>
+                        </div>
+                        <div class="hint">Drag to pan · Click a node to inspect</div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="inspector" id="inspector"></aside>
+        </div>
+    </div>
+
+    <!-- Recap -->
+    <section class="recap-wrap">
+        <div class="recap-card">
+            <h2>📋 Last-Minute <span class="grad-text">Recap</span></h2>
+            <p>One-line answers for every DevOps & Tools skill — perfect for the final 10 minutes before your interview.
+            </p>
+            <table class="recap">
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>One-line answer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Docker</td>
+                        <td>Packages an app and dependencies into a portable container image.</td>
+                    </tr>
+                    <tr>
+                        <td>Kubernetes</td>
+                        <td>Orchestrates containers: scheduling, scaling, self-healing, and service discovery.</td>
+                    </tr>
+                    <tr>
+                        <td>Helm</td>
+                        <td>Kubernetes package manager: templated YAML charts for repeatable deployments.</td>
+                    </tr>
+                    <tr>
+                        <td>Linux (Hetzner)</td>
+                        <td>Runs the OS, systemd, Docker, Nginx, firewalls, and logs on cheap cloud VPS/instances.</td>
+                    </tr>
+                    <tr>
+                        <td>Git</td>
+                        <td>Distributed version control for tracking code changes and collaborating via branches.</td>
+                    </tr>
+                    <tr>
+                        <td>GitLab CI/CD</td>
+                        <td>YAML pipelines with runners for build, test, and deploy stages.</td>
+                    </tr>
+                    <tr>
+                        <td>GitHub Actions</td>
+                        <td>Event-driven YAML workflows on GitHub-hosted or self-hosted runners.</td>
+                    </tr>
+                    <tr>
+                        <td>SonarQube</td>
+                        <td>Static analysis for bugs, code smells, vulnerabilities, and coverage gates.</td>
+                    </tr>
+                    <tr>
+                        <td>pytest</td>
+                        <td>Python testing framework with fixtures, parametrization, and coverage plugins.</td>
+                    </tr>
+                    <tr>
+                        <td>Sentry</td>
+                        <td>Real-time error tracking and performance monitoring via SDK event capture.</td>
+                    </tr>
+                    <tr>
+                        <td>GitHub Copilot</td>
+                        <td>AI pair programmer that suggests inline completions and chat answers in the IDE.</td>
+                    </tr>
+                    <tr>
+                        <td>Cursor</td>
+                        <td>AI-first code editor with multi-file chat editing and codebase context.</td>
+                    </tr>
+                    <tr>
+                        <td>Claude</td>
+                        <td>Long-context LLM assistant for reasoning, review, refactoring, and architecture.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="foot">
+        DevOps &amp; Tools — Animated Study Guide · Click nodes, trace lineage, teach it back. 🎓
+    </footer>
+
+    <script>
+        /* ============================================================
+           CATEGORY STYLES
+           ============================================================ */
+        const CAT = {
+            ops: { stroke: '#fbbf24', fill: '#221a0c', dot: '#fbbf24', filter: 'url(#glow-amber)', cls: 'ops' },
+            ai: { stroke: '#a78bfa', fill: '#17112b', dot: '#a78bfa', filter: 'url(#glow-violet)', cls: 'ai' },
+            ingest: { stroke: '#22d3ee', fill: '#0b192c', dot: '#22d3ee', filter: 'url(#glow-cyan)', cls: 'ingest' },
+            store: { stroke: '#34d399', fill: '#091f1d', dot: '#34d399', filter: 'url(#glow-green)', cls: 'store' },
+        };
+        const CAT_LABEL = { ops: 'OPS / AUTOMATION', ai: 'ENGINE / TOOL', ingest: 'CLIENT / CODE', store: 'STORAGE / ARTIFACT' };
+
+        /* ============================================================
+           ALL 7 DIAGRAMS
+           ============================================================ */
+        const DIAGRAMS = {
+
+            /* 1. Docker */
+            docker: {
+                tab: '1 · Docker',
+                title: 'Docker & Containerization',
+                badge: 'Dockerfile → Image → Container',
+                sub: 'A Dockerfile describes how to build an image. An image is a read-only template. A container is a running instance of that image.',
+                nodes: [
+                    {
+                        id: 'dockerfile', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Dockerfile', s: 'Build instructions',
+                        d: 'A text file with steps: FROM base image, COPY code, RUN install, CMD start. Each line creates a cached layer.', tech: ['FROM', 'RUN', 'COPY', 'CMD']
+                    },
+                    {
+                        id: 'build', x: 310, y: 300, w: 160, h: 64, cat: 'ai', t: 'docker build', s: 'Layer cache',
+                        d: 'Docker builds the image layer by layer. Unchanged layers are reused from cache, making rebuilds fast.', tech: ['Layer cache', 'BuildKit']
+                    },
+                    {
+                        id: 'image', x: 520, y: 160, w: 170, h: 64, cat: 'store', t: 'Docker Image', s: 'Read-only template',
+                        d: 'A packaged filesystem + metadata. Portable across any machine that has Docker installed.', tech: ['Image', 'Tag', 'Digest']
+                    },
+                    {
+                        id: 'registry', x: 520, y: 440, w: 170, h: 64, cat: 'store', t: 'Container Registry', s: 'ECR · Docker Hub',
+                        d: 'Stores tagged images so other machines or CI runners can pull the exact version.', tech: ['AWS ECR', 'Docker Hub', 'GHCR']
+                    },
+                    {
+                        id: 'container', x: 750, y: 300, w: 170, h: 64, cat: 'ai', t: 'Container', s: 'Running instance',
+                        d: 'A live process with its own isolated filesystem, network, and resource limits.', tech: ['docker run', 'Namespace', 'Cgroups']
+                    },
+                    {
+                        id: 'vol', x: 950, y: 300, w: 140, h: 60, cat: 'ops', t: 'Volumes + Network', s: 'Persist + isolate',
+                        d: 'Volumes persist data beyond the container lifecycle. Networks control which containers can talk.', tech: ['Volume', 'Bridge network']
+                    },
+                ],
+                edges: [['dockerfile', 'build'], ['build', 'image'], ['image', 'registry'], ['image', 'container'], ['registry', 'container'], ['container', 'vol']]
+            },
+
+            /* 2. Kubernetes & Helm */
+            k8s: {
+                tab: '2 · K8s + Helm',
+                title: 'Kubernetes & Helm',
+                badge: 'Control Plane → Pods → Services',
+                sub: 'Helm templates your Kubernetes YAML. The control plane schedules pods onto worker nodes and routes traffic through services.',
+                nodes: [
+                    {
+                        id: 'helm', x: 110, y: 300, w: 160, h: 64, cat: 'ops', t: 'Helm Chart', s: 'Templated YAML',
+                        d: 'A Helm chart packages Kubernetes manifests with values.yaml so you can deploy the same app to dev/staging/prod.', tech: ['Chart', 'values.yaml', 'helm upgrade']
+                    },
+                    {
+                        id: 'api', x: 310, y: 300, w: 170, h: 64, cat: 'ai', t: 'Kube API Server', s: 'Validate + store state',
+                        d: 'All kubectl and Helm calls hit the API server, which validates and writes desired state to etcd.', tech: ['kube-apiserver', 'etcd']
+                    },
+                    {
+                        id: 'control', x: 520, y: 150, w: 170, h: 64, cat: 'ops', t: 'Control Plane', s: 'Scheduler + controllers',
+                        d: 'The scheduler decides which node runs each pod. Controllers reconcile desired vs actual state.', tech: ['Scheduler', 'Controller manager']
+                    },
+                    {
+                        id: 'nodes', x: 520, y: 450, w: 170, h: 64, cat: 'ai', t: 'Worker Nodes', s: 'kubelet + kube-proxy',
+                        d: 'Each node runs kubelet (starts pods) and kube-proxy (networking). Pods are scheduled here.', tech: ['kubelet', 'kube-proxy', 'Node']
+                    },
+                    {
+                        id: 'pods', x: 750, y: 300, w: 170, h: 64, cat: 'ingest', t: 'Pods / Deployments', s: 'Running containers',
+                        d: 'A Pod is the smallest deployable unit — one or more containers sharing network and storage.', tech: ['Pod', 'Deployment', 'ReplicaSet']
+                    },
+                    {
+                        id: 'svc', x: 950, y: 300, w: 140, h: 60, cat: 'store', t: 'Service + Ingress', s: 'Load balancing',
+                        d: 'Services give pods a stable DNS name and load-balance traffic. Ingress exposes them via HTTP(S).', tech: ['ClusterIP', 'Ingress', 'LoadBalancer']
+                    },
+                ],
+                edges: [['helm', 'api'], ['api', 'control'], ['control', 'nodes'], ['nodes', 'pods'], ['pods', 'svc']]
+            },
+
+            /* 3. Git + CI/CD */
+            cicd: {
+                tab: '3 · Git + CI/CD',
+                title: 'Git, GitHub Actions & GitLab CI/CD',
+                badge: 'Commit → Push → Pipeline → Deploy',
+                sub: 'Git tracks changes. Pushing to GitHub or GitLab triggers YAML pipelines that build, test, and deploy automatically.',
+                nodes: [
+                    {
+                        id: 'code', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Local Code', s: 'Working directory',
+                        d: 'You edit files locally, stage them with git add, and commit with a message.', tech: ['git add', 'git commit']
+                    },
+                    {
+                        id: 'git', x: 290, y: 300, w: 160, h: 64, cat: 'ai', t: 'Git Push', s: 'Branch → remote',
+                        d: 'Push your branch to the remote repository. This event triggers the CI pipeline.', tech: ['git push', 'Branch', 'PR']
+                    },
+                    {
+                        id: 'repo', x: 480, y: 300, w: 170, h: 64, cat: 'store', t: 'Remote Repo', s: 'GitHub / GitLab',
+                        d: 'Central source of truth. Branch protection can require checks before merging.', tech: ['GitHub', 'GitLab', 'Webhook']
+                    },
+                    {
+                        id: 'ci', x: 680, y: 160, w: 170, h: 64, cat: 'ops', t: 'CI Pipeline', s: 'GitHub Actions / GitLab CI',
+                        d: 'A YAML file defines jobs: build, test, lint, and deploy. Runs on every push or PR.', tech: ['.github/workflows', '.gitlab-ci.yml']
+                    },
+                    {
+                        id: 'runner', x: 680, y: 440, w: 170, h: 64, cat: 'ai', t: 'Runner', s: 'Execute jobs',
+                        d: 'Runners are machines (hosted or self-hosted) that execute pipeline jobs inside clean environments.', tech: ['GitHub-hosted', 'Self-hosted']
+                    },
+                    {
+                        id: 'deploy', x: 920, y: 300, w: 160, h: 64, cat: 'store', t: 'Build & Deploy', s: 'Image / artifact',
+                        d: 'Successful pipelines build a Docker image, push to the registry, and deploy to Kubernetes.', tech: ['docker build', 'kubectl', 'helm']
+                    },
+                ],
+                edges: [['code', 'git'], ['git', 'repo'], ['repo', 'ci'], ['ci', 'runner'], ['runner', 'deploy'], ['repo', 'deploy']]
+            },
+
+            /* 4. Linux & Hetzner */
+            linux: {
+                tab: '4 · Linux + Hetzner',
+                title: 'Linux & Hetzner Infrastructure',
+                badge: 'SSH → Firewall → Systemd → Nginx',
+                sub: 'Hetzner gives you cheap, fast VPS instances. You SSH in, lock down the firewall, run services with systemd or Docker, and put Nginx in front.',
+                nodes: [
+                    {
+                        id: 'ssh', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'SSH Client', s: 'Key-based login',
+                        d: 'Connect to the server with an SSH key. Disable password login for security.', tech: ['ssh', 'Ed25519']
+                    },
+                    {
+                        id: 'hetzner', x: 310, y: 300, w: 160, h: 64, cat: 'ops', t: 'Hetzner Cloud', s: 'Ubuntu / Debian VPS',
+                        d: 'A virtual private server in Hetzner’s cloud — cheap, fast, and API-manageable.', tech: ['Hetzner VPS', 'hcloud']
+                    },
+                    {
+                        id: 'fw', x: 520, y: 150, w: 170, h: 64, cat: 'ops', t: 'Firewall / UFW', s: 'Allow only needed ports',
+                        d: 'Only expose 22 (SSH), 80 (HTTP), and 443 (HTTPS). Block everything else by default.', tech: ['UFW', 'iptables', 'Cloud firewall']
+                    },
+                    {
+                        id: 'systemd', x: 520, y: 450, w: 170, h: 64, cat: 'ai', t: 'Systemd / Docker', s: 'Run services',
+                        d: 'Systemd manages long-running processes. Docker runs containerized apps with restart policies.', tech: ['systemd', 'docker compose']
+                    },
+                    {
+                        id: 'nginx', x: 750, y: 300, w: 170, h: 64, cat: 'store', t: 'Nginx Reverse Proxy', s: 'TLS + routing',
+                        d: 'Terminates TLS with Let’s Encrypt and forwards requests to the app or container.', tech: ['Nginx', 'Certbot', 'proxy_pass']
+                    },
+                    {
+                        id: 'logs', x: 950, y: 300, w: 140, h: 60, cat: 'store', t: 'Logs & Disk', s: 'journalctl · volumes',
+                        d: 'Use journalctl for systemd logs and monitor disk usage so volumes do not fill up.', tech: ['journalctl', 'df -h']
+                    },
+                ],
+                edges: [['ssh', 'hetzner'], ['hetzner', 'fw'], ['fw', 'systemd'], ['systemd', 'nginx'], ['nginx', 'logs']]
+            },
+
+            /* 5. SonarQube & pytest */
+            quality: {
+                tab: '5 · Quality + pytest',
+                title: 'SonarQube & pytest — Quality Gates',
+                badge: 'Tests → Static Analysis → Gate',
+                sub: 'pytest runs your unit and integration tests. SonarQube reads the code and coverage, then a quality gate decides if the merge is allowed.',
+                nodes: [
+                    {
+                        id: 'pr', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Pull Request', s: 'New code arrives',
+                        d: 'Every PR triggers tests and static analysis before it can be merged.', tech: ['PR', 'Branch']
+                    },
+                    {
+                        id: 'pytest', x: 310, y: 160, w: 170, h: 64, cat: 'ai', t: 'pytest', s: 'Unit + integration tests',
+                        d: 'Tests exercise the code with fixtures and assertions. Failing tests block the pipeline.', tech: ['pytest', 'fixtures', 'parametrize']
+                    },
+                    {
+                        id: 'coverage', x: 310, y: 440, w: 170, h: 64, cat: 'store', t: 'Coverage Report', s: 'Lines hit %',
+                        d: 'pytest-cov produces XML coverage data that SonarQube ingests to calculate coverage on new code.', tech: ['pytest-cov', 'coverage.xml']
+                    },
+                    {
+                        id: 'sonar', x: 580, y: 300, w: 170, h: 64, cat: 'ai', t: 'SonarQube', s: 'Bugs · smells · vulnerabilities',
+                        d: 'Static analysis flags bugs, code smells, security hotspots, and duplication.', tech: ['SonarScanner', 'Rules']
+                    },
+                    {
+                        id: 'gate', x: 800, y: 300, w: 170, h: 64, cat: 'ops', t: 'Quality Gate', s: 'Pass / fail threshold',
+                        d: 'A gate checks thresholds: coverage on new code, zero new bugs, no critical vulnerabilities.', tech: ['Quality Gate', 'New code']
+                    },
+                    {
+                        id: 'merge', x: 990, y: 300, w: 100, h: 60, cat: 'store', t: 'Merge / Block', s: 'Safe to ship',
+                        d: 'Pass: merge and deploy. Fail: the PR is blocked until issues are fixed.', tech: ['Protected branch']
+                    },
+                ],
+                edges: [['pr', 'pytest'], ['pr', 'sonar'], ['pytest', 'coverage'], ['coverage', 'gate'], ['sonar', 'gate'], ['gate', 'merge']]
+            },
+
+            /* 6. Sentry */
+            sentry: {
+                tab: '6 · Sentry',
+                title: 'Sentry — Observability & Error Tracking',
+                badge: 'SDK → Events → Issues → Alerts',
+                sub: 'Sentry captures exceptions and performance traces in real time, groups them into issues, and alerts the right on-call engineer.',
+                nodes: [
+                    {
+                        id: 'app', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'App / API', s: 'Real user traffic',
+                        d: 'Your web or mobile app processes requests. Errors happen in production.', tech: ['Web', 'Mobile', 'Backend']
+                    },
+                    {
+                        id: 'sdk', x: 310, y: 300, w: 170, h: 64, cat: 'ai', t: 'Sentry SDK', s: 'Capture exceptions',
+                        d: 'Initialize Sentry in your app. It automatically catches unhandled exceptions and tracks breadcrumbs.', tech: ['sentry-sdk', 'breadcrumbs']
+                    },
+                    {
+                        id: 'ingest', x: 520, y: 300, w: 170, h: 64, cat: 'store', t: 'Event Ingestion', s: 'Envelope payload',
+                        d: 'Events include stack traces, tags, user context, and traces. Sentry receives them over HTTPS.', tech: ['Event', 'Envelope']
+                    },
+                    {
+                        id: 'group', x: 730, y: 300, w: 170, h: 64, cat: 'ai', t: 'Issue Grouping', s: 'Deduplicate stack traces',
+                        d: 'Similar errors are grouped into one issue, so you see one bug affecting thousands of users.', tech: ['Fingerprint', 'Issue']
+                    },
+                    {
+                        id: 'alert', x: 930, y: 160, w: 160, h: 64, cat: 'ops', t: 'Alerts', s: 'Slack · PagerDuty',
+                        d: 'Rules trigger notifications when new issues appear or error rates spike.', tech: ['Alert rules', 'PagerDuty', 'Slack']
+                    },
+                    {
+                        id: 'perf', x: 930, y: 440, w: 160, h: 64, cat: 'store', t: 'Performance Trace', s: 'Latency + spans',
+                        d: 'Distributed traces show slow endpoints, slow DB queries, and slow external calls.', tech: ['Tracing', 'Spans', 'Apdex']
+                    },
+                ],
+                edges: [['app', 'sdk'], ['sdk', 'ingest'], ['ingest', 'group'], ['group', 'alert'], ['group', 'perf']]
+            },
+
+            /* 7. AI Coding Tools */
+            aicoding: {
+                tab: '7 · AI Coding',
+                title: 'GitHub Copilot, Cursor & Claude',
+                badge: 'Autocomplete + Chat + Multi-file',
+                sub: 'Copilot suggests inline code. Cursor gives chat and multi-file edits with codebase context. Claude handles long-context reasoning and reviews.',
+                nodes: [
+                    {
+                        id: 'ide', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'IDE / Editor', s: 'VS Code · Cursor',
+                        d: 'Where you write code, inspect errors, and run tests. All AI tools plug in here.', tech: ['VS Code', 'Cursor', 'JetBrains']
+                    },
+                    {
+                        id: 'copilot', x: 330, y: 150, w: 170, h: 64, cat: 'ai', t: 'GitHub Copilot', s: 'Inline autocomplete',
+                        d: 'As you type, Copilot suggests the next line or whole function based on surrounding context and comments.', tech: ['Inline completion', 'Copilot Chat']
+                    },
+                    {
+                        id: 'cursor', x: 330, y: 300, w: 170, h: 64, cat: 'ai', t: 'Cursor', s: 'Chat + multi-file edit',
+                        d: 'Select code, ask Cursor to refactor across multiple files. It indexes the codebase for context.', tech: ['Codebase index', 'Cmd+K', 'Composer']
+                    },
+                    {
+                        id: 'claude', x: 330, y: 450, w: 170, h: 64, cat: 'ai', t: 'Claude', s: 'Long-context reasoning',
+                        d: 'Great for architecture discussions, large diffs, log analysis, and reviewing complex logic with a long context window.', tech: ['Long context', 'Artifacts', 'Review']
+                    },
+                    {
+                        id: 'review', x: 600, y: 300, w: 170, h: 64, cat: 'ops', t: 'Human Review', s: 'Check logic + tests',
+                        d: 'AI suggestions are drafts. You must read, test, and validate before committing — especially for security-critical code.', tech: ['Code review', 'Unit tests']
+                    },
+                    {
+                        id: 'repo', x: 830, y: 300, w: 170, h: 64, cat: 'store', t: 'Git Repo', s: 'Commit & push',
+                        d: 'After review and tests pass, commit the change and open a pull request.', tech: ['git commit', 'PR']
+                    },
+                ],
+                edges: [['ide', 'copilot'], ['ide', 'cursor'], ['ide', 'claude'], ['copilot', 'review'], ['cursor', 'review'], ['claude', 'review'], ['review', 'repo']]
+            },
+
+        };
+
+        /* ============================================================
+           ENGINE
+           ============================================================ */
+        const svg = document.getElementById('svg');
+        const viewport = document.getElementById('viewport');
+        const edgesLayer = document.getElementById('edges-layer');
+        const packLayer = document.getElementById('packets-layer');
+        const nodesLayer = document.getElementById('nodes-layer');
+        const inspector = document.getElementById('inspector');
+        const tabsEl = document.getElementById('tabs');
+        const stageEl = document.getElementById('stage');
+
+        let currentKey = 'docker';
+        let isPlaying = true;
+        let speed = 1;
+        let selectedId = null;
+        let panX = 0, panY = 0, scale = 1;
+        let dragging = false, dragStartX = 0, dragStartY = 0;
+        let packets = [];
+        let lastTime = performance.now();
+        const NS = 'http://www.w3.org/2000/svg';
+
+        /* Tabs */
+        Object.entries(DIAGRAMS).forEach(([key, d]) => {
+            const btn = document.createElement('button');
+            btn.className = 'tab';
+            btn.textContent = d.tab;
+            btn.dataset.key = key;
+            btn.addEventListener('click', () => renderDiagram(key));
+            tabsEl.appendChild(btn);
+        });
+
+        /* Edge path */
+        function edgePath(src, dst, bend) {
+            const dx = dst.x - src.x, dy = dst.y - src.y;
+            let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
+            if (Math.abs(dx) >= Math.abs(dy)) {
+                const dir = dx >= 0 ? 1 : -1;
+                x1 = src.x + (src.w / 2) * dir; y1 = src.y;
+                x2 = dst.x - (dst.w / 2) * dir; y2 = dst.y;
+                const curve = Math.max(40, Math.abs(x2 - x1) * 0.48);
+                cx1 = x1 + curve * dir; cy1 = y1;
+                cx2 = x2 - curve * dir; cy2 = y2;
+                if (bend) { cy1 += bend; cy2 += bend; }
+            } else {
+                const dir = dy >= 0 ? 1 : -1;
+                x1 = src.x; y1 = src.y + (src.h / 2) * dir;
+                x2 = dst.x; y2 = dst.y - (dst.h / 2) * dir;
+                const curve = Math.max(35, Math.abs(y2 - y1) * 0.48);
+                cx1 = x1; cy1 = y1 + curve * dir;
+                cx2 = x2; cy2 = y2 - curve * dir;
+                if (bend) { cx1 += bend; cx2 += bend; }
+            }
+            return `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+        }
+
+        /* Inspector */
+        function renderInspector(node, diag) {
+            if (!node) {
+                inspector.innerHTML = `
+      <div>
+        <div class="insp-badge ai">STAGE INSPECTOR</div>
+        <h4 class="insp-title">${diag.title}</h4>
+        <p class="insp-desc" style="color:#94a3b8;">
+          Click any node in the diagram to highlight its upstream and downstream lineage
+          and read a plain-English explanation of what that stage does.
+        </p>
+        <div class="insp-stats"><span>Stages</span><span>${diag.nodes.length}</span></div>
+        <div class="insp-stats"><span>Data Flows</span><span>${diag.edges.length}</span></div>
+        <div class="insp-stats"><span>Status</span><span style="color:#34d399;">Production</span></div>
+      </div>
+      <div class="insp-footer"><span>Lineage tracing: active</span></div>
+    `;
+                return;
+            }
+            const c = CAT[node.cat] || CAT.ingest;
+            inspector.innerHTML = `
+    <div>
+      <div class="insp-badge ${c.cls}">${CAT_LABEL[node.cat] || node.cat}</div>
+      <h4 class="insp-title">${node.t}</h4>
+      <p class="insp-sub">${node.s}</p>
+      <p class="insp-desc">${node.d}</p>
+      <div class="insp-label">Tech stack</div>
+      <div class="tech-tags">
+        ${node.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+      </div>
+    </div>
+    <div class="insp-footer">
+      <span>Lineage tracing: active</span>
+      <button class="clear-btn" id="clear-btn">Clear selection</button>
+    </div>
+  `;
+            const cb = document.getElementById('clear-btn');
+            if (cb) cb.addEventListener('click', () => selectNode(null));
+        }
+
+        /* Selection */
+        function selectNode(id) {
+            selectedId = id;
+            const diag = DIAGRAMS[currentKey];
+            const allNodes = nodesLayer.querySelectorAll('.fc-node');
+            const allEdges = edgesLayer.querySelectorAll('.fc-edge');
+
+            if (!id) {
+                allNodes.forEach(n => n.classList.remove('dimmed', 'selected'));
+                allEdges.forEach(e => {
+                    e.classList.remove('dimmed', 'highlighted');
+                    e.setAttribute('stroke', '#334155');
+                    e.setAttribute('marker-end', 'url(#arrow-default)');
+                });
+                renderInspector(null, diag);
+                return;
+            }
+
+            const connected = new Set([id]);
+            const connEdges = new Set();
+
+            let q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (u === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(v)) { connected.add(v); q.push(v); }
+                    }
+                });
+            }
+            q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (v === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(u)) { connected.add(u); q.push(u); }
+                    }
+                });
+            }
+
+            allNodes.forEach(el => {
+                el.classList.toggle('selected', el.dataset.id === id);
+                el.classList.toggle('dimmed', !connected.has(el.dataset.id));
+            });
+            allEdges.forEach(el => {
+                const idx = Number(el.dataset.idx);
+                const active = connEdges.has(idx);
+                el.classList.toggle('highlighted', active);
+                el.classList.toggle('dimmed', !active);
+                el.setAttribute('stroke', active ? '#22d3ee' : '#334155');
+                el.setAttribute('marker-end', active ? 'url(#arrow-cyan)' : 'url(#arrow-default)');
+            });
+
+            const node = diag.nodes.find(n => n.id === id);
+            renderInspector(node, diag);
+        }
+
+        /* Render diagram */
+        function renderDiagram(key) {
+            currentKey = key;
+            const diag = DIAGRAMS[key];
+            selectedId = null;
+            panX = 0; panY = 0; scale = 1;
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+
+            document.getElementById('stage-title').textContent = diag.title;
+            document.getElementById('stage-badge').textContent = diag.badge;
+            document.getElementById('stage-sub').textContent = diag.sub;
+
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.key === key);
+            });
+
+            edgesLayer.innerHTML = '';
+            packLayer.innerHTML = '';
+            nodesLayer.innerHTML = '';
+            packets = [];
+
+            const map = Object.fromEntries(diag.nodes.map(n => [n.id, n]));
+
+            diag.edges.forEach((edge, idx) => {
+                const [uId, vId, bend] = edge;
+                const src = map[uId], dst = map[vId];
+                if (!src || !dst) return;
+
+                const d = edgePath(src, dst, bend);
+                const path = document.createElementNS(NS, 'path');
+                path.setAttribute('d', d);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#334155');
+                path.setAttribute('stroke-width', '1.8');
+                path.setAttribute('stroke-dasharray', '5 4');
+                path.setAttribute('marker-end', 'url(#arrow-default)');
+                path.setAttribute('class', 'fc-edge');
+                path.dataset.idx = idx;
+                edgesLayer.appendChild(path);
+
+                const len = path.getTotalLength();
+                const c = CAT[src.cat] || CAT.ingest;
+                const dots = [];
+                const count = 2;
+                for (let i = 0; i < count; i++) {
+                    const circle = document.createElementNS(NS, 'circle');
+                    circle.setAttribute('r', '3.5');
+                    circle.setAttribute('fill', c.dot);
+                    circle.setAttribute('filter', c.filter);
+                    packLayer.appendChild(circle);
+                    dots.push({ circle, offset: i / count });
+                }
+                packets.push({ path, length: len, dots });
+            });
+
+            diag.nodes.forEach(node => {
+                const c = CAT[node.cat] || CAT.ingest;
+                const g = document.createElementNS(NS, 'g');
+                g.setAttribute('class', 'fc-node');
+                g.dataset.id = node.id;
+
+                const rect = document.createElementNS(NS, 'rect');
+                rect.setAttribute('x', node.x - node.w / 2);
+                rect.setAttribute('y', node.y - node.h / 2);
+                rect.setAttribute('width', node.w);
+                rect.setAttribute('height', node.h);
+                rect.setAttribute('rx', '12');
+                rect.setAttribute('fill', c.fill);
+                rect.setAttribute('stroke', c.stroke);
+                rect.setAttribute('stroke-width', '1.3');
+                rect.setAttribute('class', 'fc-node-rect');
+                g.appendChild(rect);
+
+                const bar = document.createElementNS(NS, 'rect');
+                bar.setAttribute('x', node.x - node.w / 2 + 12);
+                bar.setAttribute('y', node.y - node.h / 2);
+                bar.setAttribute('width', node.w - 24);
+                bar.setAttribute('height', '2.5');
+                bar.setAttribute('rx', '1');
+                bar.setAttribute('fill', c.stroke);
+                g.appendChild(bar);
+
+                const t1 = document.createElementNS(NS, 'text');
+                t1.setAttribute('x', node.x);
+                t1.setAttribute('y', node.y - 5);
+                t1.setAttribute('text-anchor', 'middle');
+                t1.setAttribute('fill', '#f8fafc');
+                t1.setAttribute('font-family', 'Space Grotesk, sans-serif');
+                t1.setAttribute('font-size', '11.5');
+                t1.setAttribute('font-weight', '600');
+                t1.textContent = node.t;
+                g.appendChild(t1);
+
+                const t2 = document.createElementNS(NS, 'text');
+                t2.setAttribute('x', node.x);
+                t2.setAttribute('y', node.y + 13);
+                t2.setAttribute('text-anchor', 'middle');
+                t2.setAttribute('fill', '#94a3b8');
+                t2.setAttribute('font-family', 'JetBrains Mono, monospace');
+                t2.setAttribute('font-size', '9');
+                t2.textContent = node.s;
+                g.appendChild(t2);
+
+                g.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectNode(selectedId === node.id ? null : node.id);
+                });
+
+                nodesLayer.appendChild(g);
+            });
+
+            renderInspector(null, diag);
+        }
+
+        /* Animation */
+        function animate(now) {
+            const dt = (now - lastTime) / 1000;
+            lastTime = now;
+
+            if (isPlaying) {
+                const speedPerSec = 0.28 * speed;
+                for (const p of packets) {
+                    for (const d of p.dots) {
+                        d.offset = (d.offset + speedPerSec * dt) % 1;
+                        const pt = p.path.getPointAtLength(d.offset * p.length);
+                        d.circle.setAttribute('cx', pt.x);
+                        d.circle.setAttribute('cy', pt.y);
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        /* Controls */
+        document.getElementById('btn-play').addEventListener('click', (e) => {
+            isPlaying = !isPlaying;
+            e.currentTarget.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+        });
+
+        document.querySelectorAll('#speed-group button').forEach(b => {
+            b.addEventListener('click', () => {
+                speed = Number(b.dataset.speed);
+                document.querySelectorAll('#speed-group button').forEach(x =>
+                    x.classList.toggle('active', x === b));
+            });
+        });
+
+        function updateTransform() {
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+        }
+        document.getElementById('btn-zoom-in').addEventListener('click', () => {
+            scale = Math.min(2.2, scale + 0.18); updateTransform();
+        });
+        document.getElementById('btn-zoom-out').addEventListener('click', () => {
+            scale = Math.max(0.55, scale - 0.18); updateTransform();
+        });
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            panX = 0; panY = 0; scale = 1; updateTransform(); selectNode(null);
+        });
+
+        /* Pan */
+        stageEl.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            dragging = true;
+            dragStartX = e.clientX - panX;
+            dragStartY = e.clientY - panY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            panX = e.clientX - dragStartX;
+            panY = e.clientY - dragStartY;
+            updateTransform();
+        });
+        window.addEventListener('mouseup', () => { dragging = false; });
+
+        stageEl.addEventListener('click', (e) => {
+            if (!e.target.closest('.fc-node') && selectedId) selectNode(null);
+        });
+
+        /* Touch pan */
+        let touchStartX = 0, touchStartY = 0, touchPanX = 0, touchPanY = 0;
+        stageEl.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            touchStartX = t.clientX; touchStartY = t.clientY;
+            touchPanX = panX; touchPanY = panY;
+        }, { passive: true });
+        stageEl.addEventListener('touchmove', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            panX = touchPanX + (t.clientX - touchStartX);
+            panY = touchPanY + (t.clientY - touchStartY);
+            updateTransform();
+        }, { passive: true });
+
+        /* Init */
+        window.addEventListener('load', () => {
+            renderDiagram('docker');
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+
+</html>

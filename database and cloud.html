@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Databases & Cloud — Animated Visual Study Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #050811;
+            --surface: #0b1120;
+            --cyan: #22d3ee;
+            --violet: #a78bfa;
+            --green: #34d399;
+            --amber: #fbbf24;
+            --border: #1e293b;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(34, 211, 238, .08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(167, 139, 250, .08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(34, 211, 238, .05) 0%, transparent 50%);
+        }
+
+        .grad-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050811;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Header */
+        header.top {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: rgba(5, 8, 17, .8);
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+        }
+
+        .top-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #22d3ee, #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #050811;
+            font-size: 14px;
+        }
+
+        .brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 15px;
+        }
+
+        .top-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #22d3ee;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .1);
+            border: 1px solid rgba(34, 211, 238, .25);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 64px 24px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #22d3ee;
+            margin-bottom: 16px;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: #22d3ee;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 44px;
+            line-height: 1.1;
+            font-weight: 700;
+            margin: 0 0 16px;
+            letter-spacing: -.02em;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0 0 28px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stat {
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: rgba(11, 17, 32, .7);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        /* Tabs */
+        .tabs-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            color: #94a3b8;
+            transition: all .18s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, rgba(34, 211, 238, .2), rgba(167, 139, 250, .2));
+            border-color: rgba(34, 211, 238, .5);
+            color: #a5f3fc;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(34, 211, 238, .12);
+        }
+
+        /* Workspace */
+        .workspace-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+
+        .stage-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .stage-topbar {
+            padding: 16px 22px;
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(15, 23, 42, .5);
+        }
+
+        .stage-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .stage-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+        }
+
+        .stage-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin: 4px 0 0;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ctrl-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: rgba(34, 211, 238, .12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .3);
+            transition: .15s;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(34, 211, 238, .22);
+        }
+
+        .ctrl-group {
+            display: inline-flex;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .ctrl-group button {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 10px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            border: none;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .ctrl-group button:hover {
+            color: #fff;
+            background: #1e293b;
+        }
+
+        .ctrl-group button.active {
+            background: rgba(34, 211, 238, .2);
+            color: #67e8f9;
+            font-weight: 600;
+        }
+
+        .ctrl-group button+button {
+            border-left: 1px solid #334155;
+        }
+
+        /* SVG Stage */
+        .stage {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(34, 211, 238, .04) 0%, transparent 70%),
+                linear-gradient(rgba(148, 163, 184, .04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, .04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            background-color: #060a14;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .stage:active {
+            cursor: grabbing;
+        }
+
+        .stage svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .legend-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .hint {
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(5, 8, 17, .88);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        /* Inspector */
+        .inspector {
+            border-left: 1px solid rgba(148, 163, 184, .12);
+            background: rgba(2, 6, 16, .7);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .insp-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .insp-badge.ops {
+            background: rgba(251, 191, 36, .15);
+            color: #fcd34d;
+            border: 1px solid rgba(251, 191, 36, .35);
+        }
+
+        .insp-badge.ai {
+            background: rgba(167, 139, 250, .15);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, .35);
+        }
+
+        .insp-badge.ingest {
+            background: rgba(34, 211, 238, .15);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, .35);
+        }
+
+        .insp-badge.store {
+            background: rgba(52, 211, 153, .15);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, .35);
+        }
+
+        .insp-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 4px;
+        }
+
+        .insp-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #67e8f9;
+            margin: 0 0 14px;
+        }
+
+        .insp-desc {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin: 0 0 18px;
+        }
+
+        .insp-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #475569;
+            margin: 0 0 8px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, .9);
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        .insp-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #475569;
+        }
+
+        .clear-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #22d3ee;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            text-decoration: underline;
+        }
+
+        .insp-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-top: 14px;
+            background: rgba(15, 23, 42, .7);
+            border: 1px solid #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+        }
+
+        .insp-stats span:first-child {
+            color: #475569;
+        }
+
+        .insp-stats span:last-child {
+            color: #67e8f9;
+        }
+
+        /* SVG node/edge styles */
+        .fc-node {
+            cursor: pointer;
+            transition: opacity .25s ease;
+        }
+
+        .fc-node:hover .fc-node-rect {
+            stroke-width: 2.2;
+            filter: drop-shadow(0 0 10px rgba(34, 211, 238, .45));
+        }
+
+        .fc-node.dimmed {
+            opacity: .18;
+        }
+
+        .fc-node.selected .fc-node-rect {
+            stroke-width: 2.6;
+            filter: drop-shadow(0 0 16px rgba(34, 211, 238, .85));
+        }
+
+        .fc-edge {
+            transition: opacity .25s ease;
+        }
+
+        .fc-edge.dimmed {
+            opacity: .1;
+        }
+
+        .fc-edge.highlighted {
+            stroke-width: 2.4;
+            opacity: 1;
+        }
+
+        /* Recap */
+        .recap-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .recap-card {
+            border-radius: 18px;
+            padding: 32px;
+            background: rgba(11, 17, 32, .68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, .14);
+        }
+
+        .recap-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 6px;
+        }
+
+        .recap-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0 0 22px;
+        }
+
+        table.recap {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table.recap th {
+            text-align: left;
+            padding: 10px 12px;
+            background: rgba(15, 23, 42, .8);
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        table.recap td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(30, 41, 59, .6);
+            color: #cbd5e1;
+            vertical-align: top;
+        }
+
+        table.recap td:first-child {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: #67e8f9;
+            white-space: nowrap;
+        }
+
+        table.recap tr:hover td {
+            background: rgba(34, 211, 238, .04);
+        }
+
+        footer.foot {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(148, 163, 184, .12);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #475569;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width:1040px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .inspector {
+                border-left: none;
+                border-top: 1px solid rgba(148, 163, 184, .12);
+            }
+
+            .stage {
+                height: 460px;
+            }
+        }
+
+        @media (max-width:640px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .stage {
+                height: 380px;
+            }
+
+            .stage-topbar {
+                padding: 12px 14px;
+            }
+
+            .stage-title {
+                font-size: 14px;
+            }
+
+            .tab {
+                font-size: 10.5px;
+                padding: 7px 10px;
+            }
+
+            .hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <!-- Header -->
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="#top">
+                <div class="brand-mark">DB</div>
+                <span class="brand-text">Databases & Cloud · Animated Study Guide</span>
+            </a>
+            <span class="top-badge">7 Animated Topics</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="hero-tag">Interview Preparation · Explained Like a Teacher</div>
+        <h1>Databases &amp; Cloud skills,<br><span class="grad-text">animated and explained.</span></h1>
+        <p>
+            From SQL and PostgreSQL to ClickHouse, Neo4j, Redis, plus AWS, Azure, and GCP services.
+            <strong style="color:#e2e8f0;">Click any node</strong> to inspect the tech stack, read a plain-English
+            explanation,
+            and trace upstream/downstream data flow.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">7</div>
+                <div class="stat-lbl">Animated Diagrams</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">50+</div>
+                <div class="stat-lbl">Clickable Nodes</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-lbl">Plain-English</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">0</div>
+                <div class="stat-lbl">Images Needed</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs-wrap">
+        <div class="tabs" id="tabs"></div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace-wrap">
+        <div class="workspace">
+            <div class="stage-col">
+                <div class="stage-topbar">
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                            <h3 class="stage-title" id="stage-title">—</h3>
+                            <span class="stage-badge" id="stage-badge">—</span>
+                        </div>
+                        <p class="stage-sub" id="stage-sub">—</p>
+                    </div>
+                    <div class="controls">
+                        <button class="ctrl-btn" id="btn-play">⏸ Pause</button>
+                        <div class="ctrl-group" id="speed-group">
+                            <button data-speed="0.5">0.5x</button>
+                            <button data-speed="1" class="active">1x</button>
+                            <button data-speed="2">2x</button>
+                        </div>
+                        <div class="ctrl-group">
+                            <button id="btn-zoom-in" title="Zoom In">+</button>
+                            <button id="btn-zoom-out" title="Zoom Out">−</button>
+                            <button id="btn-reset" title="Reset View">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage" id="stage">
+                    <svg id="svg" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-violet" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-green" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <filter id="glow-amber" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                            <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                            </marker>
+                            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                            </marker>
+                        </defs>
+                        <g id="viewport">
+                            <g id="edges-layer"></g>
+                            <g id="packets-layer"></g>
+                            <g id="nodes-layer"></g>
+                        </g>
+                    </svg>
+
+                    <div class="legend">
+                        <div class="legend-box">
+                            <span class="legend-item"><span class="dot" style="background:#22d3ee"></span>Client /
+                                Query</span>
+                            <span class="legend-item"><span class="dot" style="background:#a78bfa"></span>DB / Compute
+                                Engine</span>
+                            <span class="legend-item"><span class="dot" style="background:#34d399"></span>Storage /
+                                Database</span>
+                            <span class="legend-item"><span class="dot" style="background:#fbbf24"></span>Cloud Control
+                                / Security</span>
+                        </div>
+                        <div class="hint">Drag to pan · Click a node to inspect</div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="inspector" id="inspector"></aside>
+        </div>
+    </div>
+
+    <!-- Recap -->
+    <section class="recap-wrap">
+        <div class="recap-card">
+            <h2>📋 Last-Minute <span class="grad-text">Recap</span></h2>
+            <p>One-line answers for every Databases & Cloud skill — perfect for the final 10 minutes before your
+                interview.</p>
+            <table class="recap">
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>One-line answer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SQL</td>
+                        <td>Structured Query Language for querying and managing relational databases.</td>
+                    </tr>
+                    <tr>
+                        <td>PostgreSQL</td>
+                        <td>Open-source advanced relational DB: JSONB, extensions, ACID, strong indexing.</td>
+                    </tr>
+                    <tr>
+                        <td>Azure SQL</td>
+                        <td>Managed PostgreSQL/SQL Server in Azure with automated backups and HA.</td>
+                    </tr>
+                    <tr>
+                        <td>AWS RDS</td>
+                        <td>Managed relational DB service (Postgres, MySQL, SQL Server, Aurora).</td>
+                    </tr>
+                    <tr>
+                        <td>ClickHouse</td>
+                        <td>Columnar OLAP database for sub-second analytics on billions of rows.</td>
+                    </tr>
+                    <tr>
+                        <td>Neo4j</td>
+                        <td>Graph database storing entities as nodes and relationships as edges; queried with Cypher.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Redis</td>
+                        <td>In-memory key-value store used for caching, queues, and real-time counters.</td>
+                    </tr>
+                    <tr>
+                        <td>AWS S3</td>
+                        <td>Object storage (data lake) with versioning and lifecycle policies.</td>
+                    </tr>
+                    <tr>
+                        <td>AWS EKS</td>
+                        <td>Managed Kubernetes service for running containerized workloads.</td>
+                    </tr>
+                    <tr>
+                        <td>AWS ECR</td>
+                        <td>Managed Docker image registry for EKS and ECS deployments.</td>
+                    </tr>
+                    <tr>
+                        <td>AWS IAM</td>
+                        <td>Identity and access management: users, roles, policies, and least privilege.</td>
+                    </tr>
+                    <tr>
+                        <td>AWS EC2</td>
+                        <td>Virtual servers in the cloud for general-purpose compute.</td>
+                    </tr>
+                    <tr>
+                        <td>AWS Bedrock</td>
+                        <td>Managed multi-model LLM API with Knowledge Bases, guardrails, and agents.</td>
+                    </tr>
+                    <tr>
+                        <td>Azure OpenAI</td>
+                        <td>OpenAI models hosted in Azure with enterprise security and private networking.</td>
+                    </tr>
+                    <tr>
+                        <td>Azure SQL Database</td>
+                        <td>Fully managed relational SQL database in Azure.</td>
+                    </tr>
+                    <tr>
+                        <td>Azure VM</td>
+                        <td>Virtual machines for custom compute, apps, or self-managed databases.</td>
+                    </tr>
+                    <tr>
+                        <td>GCP BigQuery</td>
+                        <td>Serverless columnar data warehouse for petabyte-scale SQL analytics.</td>
+                    </tr>
+                    <tr>
+                        <td>GCP Cloud Storage</td>
+                        <td>Object storage (buckets) for unstructured data and data lake landing zones.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="foot">
+        Databases &amp; Cloud — Animated Study Guide · Click nodes, trace lineage, teach it back. 🎓
+    </footer>
+
+    <script>
+        /* ============================================================
+           CATEGORY STYLES
+           ============================================================ */
+        const CAT = {
+            ops: { stroke: '#fbbf24', fill: '#221a0c', dot: '#fbbf24', filter: 'url(#glow-amber)', cls: 'ops' },
+            ai: { stroke: '#a78bfa', fill: '#17112b', dot: '#a78bfa', filter: 'url(#glow-violet)', cls: 'ai' },
+            ingest: { stroke: '#22d3ee', fill: '#0b192c', dot: '#22d3ee', filter: 'url(#glow-cyan)', cls: 'ingest' },
+            store: { stroke: '#34d399', fill: '#091f1d', dot: '#34d399', filter: 'url(#glow-green)', cls: 'store' },
+        };
+        const CAT_LABEL = { ops: 'CLOUD / SECURITY', ai: 'ENGINE / COMPUTE', ingest: 'CLIENT / QUERY', store: 'STORAGE / DATABASE' };
+
+        /* ============================================================
+           ALL 7 DIAGRAMS
+           ============================================================ */
+        const DIAGRAMS = {
+
+            /* 1. Relational SQL + RDS / Azure SQL */
+            sqlrel: {
+                tab: '1 · SQL + RDS / Azure SQL',
+                title: 'SQL, PostgreSQL, Azure SQL & AWS RDS',
+                badge: 'Relational · Managed · Read Replicas',
+                sub: 'Write SQL, run on PostgreSQL, and let RDS or Azure SQL handle backups, HA, and scaling.',
+                nodes: [
+                    {
+                        id: 'client', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'App / Client', s: 'Connection pool',
+                        d: 'Your application opens a pooled connection to the database and sends SQL queries.', tech: ['SQL', 'Driver', 'Pool']
+                    },
+                    {
+                        id: 'sql', x: 310, y: 300, w: 160, h: 64, cat: 'ai', t: 'SQL Query', s: 'SELECT · JOIN · CTE',
+                        d: 'The query is parsed, planned, and optimized before execution.', tech: ['SQL', 'Window', 'CTE']
+                    },
+                    {
+                        id: 'pg', x: 530, y: 160, w: 170, h: 64, cat: 'store', t: 'PostgreSQL', s: 'ACID · JSONB',
+                        d: 'Open-source relational engine with strong ACID, indexes, extensions, and JSONB.', tech: ['PostgreSQL', 'MVCC']
+                    },
+                    {
+                        id: 'rds', x: 530, y: 440, w: 170, h: 64, cat: 'ops', t: 'AWS RDS', s: 'Managed Postgres',
+                        d: 'AWS RDS runs Postgres for you, with automated backups, failover, and read replicas.', tech: ['RDS', 'Multi-AZ', 'Replicas']
+                    },
+                    {
+                        id: 'azsql', x: 760, y: 300, w: 170, h: 64, cat: 'store', t: 'Azure SQL', s: 'Managed in Azure',
+                        d: 'Azure’s managed relational DB with built-in HA, backups, and private networking.', tech: ['Azure SQL', 'DTU/vCore']
+                    },
+                    {
+                        id: 'replica', x: 960, y: 300, w: 140, h: 60, cat: 'store', t: 'Read Replica', s: 'Scale reads',
+                        d: 'Read-only copies absorb analytics and reporting traffic without loading the primary.', tech: ['Read replica', 'Lag']
+                    },
+                ],
+                edges: [['client', 'sql'], ['sql', 'pg'], ['sql', 'azsql'], ['pg', 'rds'], ['rds', 'replica'], ['azsql', 'replica']]
+            },
+
+            /* 2. ClickHouse OLAP */
+            clickhouse: {
+                tab: '2 · ClickHouse',
+                title: 'ClickHouse — Columnar OLAP Database',
+                badge: 'MergeTree · Materialized Views',
+                sub: 'ClickHouse stores columns and compresses aggressively, so aggregations over billions of rows run in milliseconds.',
+                nodes: [
+                    {
+                        id: 'events', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Raw Events', s: 'Logs · clicks · reviews',
+                        d: 'High-volume append-only events arriving from scraping, apps, or Kafka.', tech: ['Kafka', 'Batch files']
+                    },
+                    {
+                        id: 'ingest', x: 310, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Batch Insert', s: 'Compress + partition',
+                        d: 'ClickHouse prefers large batch inserts. Data is written into partitions and column chunks.', tech: ['INSERT', 'Batch', 'Partition']
+                    },
+                    {
+                        id: 'merge', x: 530, y: 160, w: 170, h: 64, cat: 'store', t: 'MergeTree Engine', s: 'Sorted by key',
+                        d: 'The core table engine keeps rows sorted by the ORDER BY key and merges parts in the background.', tech: ['MergeTree', 'ORDER BY']
+                    },
+                    {
+                        id: 'mv', x: 530, y: 440, w: 170, h: 64, cat: 'ai', t: 'Materialized View', s: 'Pre-aggregate',
+                        d: 'Incremental aggregations are computed on insert, so dashboard queries read tiny tables.', tech: ['MATERIALIZED VIEW', 'SummingMergeTree']
+                    },
+                    {
+                        id: 'query', x: 760, y: 300, w: 170, h: 64, cat: 'ai', t: 'OLAP Query', s: 'GROUP BY scan',
+                        d: 'Columnar layout means only the needed columns are read — massively faster than row stores.', tech: ['Vectorized', 'SIMD']
+                    },
+                    {
+                        id: 'bi', x: 960, y: 300, w: 140, h: 60, cat: 'ops', t: 'BI Dashboard', s: 'Sub-second charts',
+                        d: 'Dashboards query ClickHouse directly for near real-time analytics.', tech: ['Grafana', 'Superset']
+                    },
+                ],
+                edges: [['events', 'ingest'], ['ingest', 'merge'], ['ingest', 'mv'], ['merge', 'query'], ['mv', 'query'], ['query', 'bi']]
+            },
+
+            /* 3. Neo4j + Redis */
+            graphcache: {
+                tab: '3 · Neo4j + Redis',
+                title: 'Neo4j Knowledge Graph & Redis Cache',
+                badge: 'Graph traversal + Sub-ms cache',
+                sub: 'Redis serves hot data in microseconds. Neo4j answers multi-hop questions that SQL and vector stores cannot.',
+                nodes: [
+                    {
+                        id: 'app', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Application', s: 'Request',
+                        d: 'Incoming request needs a fast lookup and possibly a relationship query.', tech: ['API', 'Service']
+                    },
+                    {
+                        id: 'redis', x: 310, y: 160, w: 170, h: 64, cat: 'store', t: 'Redis Cache', s: 'In-memory KV',
+                        d: 'Checks Redis first. A hit returns in under a millisecond and skips the database.', tech: ['Redis', 'TTL', 'Hash']
+                    },
+                    {
+                        id: 'miss', x: 310, y: 440, w: 170, h: 64, cat: 'ops', t: 'Cache Miss', s: 'Fallback to DB',
+                        d: 'If the key is missing or expired, the request falls through to the persistent store.', tech: ['Miss', 'Warm-up']
+                    },
+                    {
+                        id: 'neo4j', x: 560, y: 160, w: 180, h: 64, cat: 'store', t: 'Neo4j Graph', s: 'Nodes + edges',
+                        d: 'Stores entities and relationships. Cypher queries traverse multi-hop paths quickly.', tech: ['Neo4j', 'Cypher', 'Graph']
+                    },
+                    {
+                        id: 'pg', x: 560, y: 440, w: 180, h: 64, cat: 'store', t: 'PostgreSQL', s: 'System of record',
+                        d: 'Relational source of truth for transactional data and audit trails.', tech: ['PostgreSQL', 'ACID']
+                    },
+                    {
+                        id: 'resp', x: 830, y: 300, w: 160, h: 64, cat: 'ai', t: 'Merge Response', s: 'Cache + return',
+                        d: 'The result is written back to Redis with a TTL and returned to the application.', tech: ['Write-through', 'TTL']
+                    },
+                ],
+                edges: [['app', 'redis'], ['redis', 'miss'], ['redis', 'neo4j'], ['miss', 'pg'], ['neo4j', 'resp'], ['pg', 'resp']]
+            },
+
+            /* 4. AWS Stack */
+            aws: {
+                tab: '4 · AWS Stack',
+                title: 'AWS Cloud Stack — S3, EKS, ECR, IAM, EC2, Bedrock',
+                badge: 'IAM · Compute · Storage · LLM',
+                sub: 'IAM gates access. EC2 and EKS run compute. ECR stores images. S3 holds data. Bedrock serves managed LLMs.',
+                nodes: [
+                    {
+                        id: 'user', x: 110, y: 300, w: 150, h: 60, cat: 'ingest', t: 'Client / CI-CD', s: 'Assume role',
+                        d: 'Users or pipelines authenticate with IAM credentials or roles.', tech: ['STS', 'OIDC', 'Access key']
+                    },
+                    {
+                        id: 'iam', x: 310, y: 300, w: 160, h: 64, cat: 'ops', t: 'IAM', s: 'Roles + policies',
+                        d: 'Identity and Access Management enforces least-privilege permissions across AWS services.', tech: ['IAM role', 'Policy', 'Least privilege']
+                    },
+                    {
+                        id: 'ecr', x: 530, y: 140, w: 170, h: 64, cat: 'store', t: 'ECR', s: 'Container registry',
+                        d: 'Stores Docker images built by CI so EKS can pull the exact version.', tech: ['ECR', 'Docker', 'Image tag']
+                    },
+                    {
+                        id: 'eks', x: 530, y: 300, w: 170, h: 64, cat: 'ai', t: 'EKS / EC2', s: 'Kubernetes + VMs',
+                        d: 'EKS runs containerized pods; EC2 provides virtual servers when you need full control.', tech: ['EKS', 'EC2', 'Node group']
+                    },
+                    {
+                        id: 's3', x: 530, y: 460, w: 170, h: 64, cat: 'store', t: 'S3 Data Lake', s: 'Raw + processed',
+                        d: 'Object storage for raw scrapes, Parquet files, model artifacts, and logs.', tech: ['S3', 'Parquet', 'Versioning']
+                    },
+                    {
+                        id: 'bedrock', x: 790, y: 300, w: 170, h: 64, cat: 'ai', t: 'AWS Bedrock', s: 'Managed LLMs',
+                        d: 'Calls Claude, Llama, and Titan through one API with knowledge bases and guardrails.', tech: ['Bedrock', 'Knowledge Bases', 'Guardrails']
+                    },
+                    {
+                        id: 'out', x: 990, y: 300, w: 100, h: 60, cat: 'store', t: 'Response', s: 'Data / Answer',
+                        d: 'The result is returned to the application or written back to S3.', tech: ['JSON', 'API']
+                    },
+                ],
+                edges: [['user', 'iam'], ['iam', 'ecr'], ['iam', 'eks'], ['iam', 's3'], ['iam', 'bedrock'], ['ecr', 'eks'], ['eks', 's3'], ['eks', 'bedrock'], ['bedrock', 'out']]
+            },
+
+            /* 5. Azure Stack */
+            azure: {
+                tab: '5 · Azure Stack',
+                title: 'Azure Cloud Stack — OpenAI, SQL Database, VM',
+                badge: 'Enterprise AI + Managed SQL',
+                sub: 'Azure VMs run apps and tools, Azure SQL stores relational data, and Azure OpenAI serves GPT models with private networking.',
+                nodes: [
+                    {
+                        id: 'app', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Enterprise App', s: 'User request',
+                        d: 'A business application or internal tool running inside the corporate network.', tech: ['Web app', 'API']
+                    },
+                    {
+                        id: 'vm', x: 330, y: 300, w: 170, h: 64, cat: 'ai', t: 'Azure VM', s: 'Compute / backend',
+                        d: 'Virtual machines for custom services, scrapers, or self-managed software.', tech: ['Azure VM', 'VNet']
+                    },
+                    {
+                        id: 'sql', x: 560, y: 160, w: 170, h: 64, cat: 'store', t: 'Azure SQL Database', s: 'Managed relational',
+                        d: 'Fully managed SQL database with automated backups, HA, and threat protection.', tech: ['Azure SQL', 'Private endpoint']
+                    },
+                    {
+                        id: 'openai', x: 560, y: 440, w: 170, h: 64, cat: 'ai', t: 'Azure OpenAI', s: 'GPT-4o · Embeddings',
+                        d: 'OpenAI models hosted in Azure with private networking, RBAC, and content filtering.', tech: ['GPT-4o', 'Embeddings', 'RBAC']
+                    },
+                    {
+                        id: 'vnet', x: 780, y: 300, w: 170, h: 64, cat: 'ops', t: 'Private Endpoint', s: 'VNet + firewall',
+                        d: 'Traffic stays inside the virtual network; no public exposure.', tech: ['Private Link', 'NSG']
+                    },
+                    {
+                        id: 'out', x: 980, y: 300, w: 110, h: 60, cat: 'store', t: 'Response', s: 'Grounded output',
+                        d: 'The combined relational and AI result is returned securely to the app.', tech: ['JSON', 'Audit log']
+                    },
+                ],
+                edges: [['app', 'vm'], ['vm', 'sql'], ['vm', 'openai'], ['sql', 'vnet'], ['openai', 'vnet'], ['vnet', 'out']]
+            },
+
+            /* 6. GCP Stack */
+            gcp: {
+                tab: '6 · GCP Stack',
+                title: 'GCP Cloud Stack — BigQuery, Cloud Storage',
+                badge: 'Serverless Warehouse + Buckets',
+                sub: 'Land raw files in Cloud Storage, then run petabyte-scale SQL in BigQuery with no infrastructure to manage.',
+                nodes: [
+                    {
+                        id: 'src', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Data Sources', s: 'Apps · Streams',
+                        d: 'Batch files or streaming events arrive from applications and external feeds.', tech: ['Pub/Sub', 'Batch', 'Dataflow']
+                    },
+                    {
+                        id: 'gcs', x: 330, y: 300, w: 170, h: 64, cat: 'store', t: 'Cloud Storage', s: 'Buckets · Parquet',
+                        d: 'Object storage for raw and processed files, used as a data lake landing zone.', tech: ['GCS', 'Bucket', 'Parquet']
+                    },
+                    {
+                        id: 'bq', x: 560, y: 300, w: 170, h: 64, cat: 'store', t: 'BigQuery', s: 'Serverless OLAP',
+                        d: 'Columnar warehouse that scales automatically. Load tables straight from GCS.', tech: ['BigQuery', 'Partitioning', 'Clustering']
+                    },
+                    {
+                        id: 'sql', x: 790, y: 160, w: 170, h: 64, cat: 'ai', t: 'BigQuery SQL', s: 'Standard SQL',
+                        d: 'Run analytical SQL over petabytes with on-demand or flat-rate pricing.', tech: ['Standard SQL', 'BI Engine']
+                    },
+                    {
+                        id: 'looker', x: 790, y: 440, w: 170, h: 64, cat: 'ops', t: 'BI / Looker', s: 'Dashboards',
+                        d: 'Connect Looker, Grafana, or notebooks to BigQuery for reporting.', tech: ['Looker', 'Grafana']
+                    },
+                    {
+                        id: 'out', x: 990, y: 300, w: 100, h: 60, cat: 'store', t: 'Insights', s: 'Results',
+                        d: 'Aggregated tables and dashboards drive business decisions.', tech: ['Views', 'Materialized']
+                    },
+                ],
+                edges: [['src', 'gcs'], ['gcs', 'bq'], ['bq', 'sql'], ['bq', 'looker'], ['sql', 'out'], ['looker', 'out']]
+            },
+
+            /* 7. Multi-Cloud Architecture */
+            multi: {
+                tab: '7 · Multi-Cloud',
+                title: 'Multi-Cloud Architecture — AWS + Azure + GCP',
+                badge: 'One app, three clouds',
+                sub: 'Real production systems often combine AWS S3/EKS, Azure OpenAI/SQL, and GCP BigQuery behind a common IAM and observability layer.',
+                nodes: [
+                    {
+                        id: 'global', x: 110, y: 300, w: 160, h: 64, cat: 'ingest', t: 'Global App', s: 'Users worldwide',
+                        d: 'The front door that routes requests to the right cloud service.', tech: ['CDN', 'API Gateway']
+                    },
+                    {
+                        id: 'auth', x: 310, y: 300, w: 160, h: 64, cat: 'ops', t: 'Identity / IAM', s: 'SSO · OIDC',
+                        d: 'Central identity across clouds — AWS IAM roles, Azure Entra ID, GCP service accounts.', tech: ['IAM', 'Entra ID', 'OIDC']
+                    },
+                    {
+                        id: 'aws_s3', x: 540, y: 120, w: 170, h: 64, cat: 'store', t: 'AWS S3 + EKS', s: 'Data lake + compute',
+                        d: 'S3 stores raw and processed data; EKS runs the microservices and scrapers.', tech: ['S3', 'EKS', 'ECR']
+                    },
+                    {
+                        id: 'az', x: 540, y: 300, w: 170, h: 64, cat: 'ai', t: 'Azure OpenAI + SQL', s: 'LLMs + relational',
+                        d: 'Azure OpenAI handles generation and embeddings; Azure SQL stores transactional records.', tech: ['Azure OpenAI', 'Azure SQL']
+                    },
+                    {
+                        id: 'gcp', x: 540, y: 480, w: 170, h: 64, cat: 'store', t: 'GCP BigQuery + GCS', s: 'Analytics warehouse',
+                        d: 'Cloud Storage lands raw analytics files; BigQuery runs petabyte-scale aggregations.', tech: ['BigQuery', 'Cloud Storage']
+                    },
+                    {
+                        id: 'orchestr', x: 800, y: 300, w: 170, h: 64, cat: 'ai', t: 'Orchestration Layer', s: 'Airflow · LangGraph',
+                        d: 'Coordinates cross-cloud pipelines, model calls, and data movement.', tech: ['Airflow', 'LangGraph', 'MLflow']
+                    },
+                    {
+                        id: 'out', x: 990, y: 300, w: 100, h: 60, cat: 'store', t: 'Unified Output', s: 'Answer + insights',
+                        d: 'A single response combines relational data, graph facts, and LLM synthesis.', tech: ['API', 'Dashboard']
+                    },
+                ],
+                edges: [['global', 'auth'], ['auth', 'aws_s3'], ['auth', 'az'], ['auth', 'gcp'], ['aws_s3', 'orchestr'], ['az', 'orchestr'], ['gcp', 'orchestr'], ['orchestr', 'out']]
+            },
+
+        };
+
+        /* ============================================================
+           ENGINE
+           ============================================================ */
+        const svg = document.getElementById('svg');
+        const viewport = document.getElementById('viewport');
+        const edgesLayer = document.getElementById('edges-layer');
+        const packLayer = document.getElementById('packets-layer');
+        const nodesLayer = document.getElementById('nodes-layer');
+        const inspector = document.getElementById('inspector');
+        const tabsEl = document.getElementById('tabs');
+        const stageEl = document.getElementById('stage');
+
+        let currentKey = 'sqlrel';
+        let isPlaying = true;
+        let speed = 1;
+        let selectedId = null;
+        let panX = 0, panY = 0, scale = 1;
+        let dragging = false, dragStartX = 0, dragStartY = 0;
+        let packets = [];
+        let lastTime = performance.now();
+        const NS = 'http://www.w3.org/2000/svg';
+
+        /* Tabs */
+        Object.entries(DIAGRAMS).forEach(([key, d]) => {
+            const btn = document.createElement('button');
+            btn.className = 'tab';
+            btn.textContent = d.tab;
+            btn.dataset.key = key;
+            btn.addEventListener('click', () => renderDiagram(key));
+            tabsEl.appendChild(btn);
+        });
+
+        /* Edge path */
+        function edgePath(src, dst, bend) {
+            const dx = dst.x - src.x, dy = dst.y - src.y;
+            let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
+            if (Math.abs(dx) >= Math.abs(dy)) {
+                const dir = dx >= 0 ? 1 : -1;
+                x1 = src.x + (src.w / 2) * dir; y1 = src.y;
+                x2 = dst.x - (dst.w / 2) * dir; y2 = dst.y;
+                const curve = Math.max(40, Math.abs(x2 - x1) * 0.48);
+                cx1 = x1 + curve * dir; cy1 = y1;
+                cx2 = x2 - curve * dir; cy2 = y2;
+                if (bend) { cy1 += bend; cy2 += bend; }
+            } else {
+                const dir = dy >= 0 ? 1 : -1;
+                x1 = src.x; y1 = src.y + (src.h / 2) * dir;
+                x2 = dst.x; y2 = dst.y - (dst.h / 2) * dir;
+                const curve = Math.max(35, Math.abs(y2 - y1) * 0.48);
+                cx1 = x1; cy1 = y1 + curve * dir;
+                cx2 = x2; cy2 = y2 - curve * dir;
+                if (bend) { cx1 += bend; cx2 += bend; }
+            }
+            return `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+        }
+
+        /* Inspector */
+        function renderInspector(node, diag) {
+            if (!node) {
+                inspector.innerHTML = `
+      <div>
+        <div class="insp-badge ai">STAGE INSPECTOR</div>
+        <h4 class="insp-title">${diag.title}</h4>
+        <p class="insp-desc" style="color:#94a3b8;">
+          Click any node in the diagram to highlight its upstream and downstream data lineage
+          and read a plain-English explanation of what that stage does.
+        </p>
+        <div class="insp-stats"><span>Stages</span><span>${diag.nodes.length}</span></div>
+        <div class="insp-stats"><span>Data Flows</span><span>${diag.edges.length}</span></div>
+        <div class="insp-stats"><span>Status</span><span style="color:#34d399;">Production</span></div>
+      </div>
+      <div class="insp-footer"><span>Lineage tracing: active</span></div>
+    `;
+                return;
+            }
+            const c = CAT[node.cat] || CAT.ingest;
+            inspector.innerHTML = `
+    <div>
+      <div class="insp-badge ${c.cls}">${CAT_LABEL[node.cat] || node.cat}</div>
+      <h4 class="insp-title">${node.t}</h4>
+      <p class="insp-sub">${node.s}</p>
+      <p class="insp-desc">${node.d}</p>
+      <div class="insp-label">Tech stack</div>
+      <div class="tech-tags">
+        ${node.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+      </div>
+    </div>
+    <div class="insp-footer">
+      <span>Lineage tracing: active</span>
+      <button class="clear-btn" id="clear-btn">Clear selection</button>
+    </div>
+  `;
+            const cb = document.getElementById('clear-btn');
+            if (cb) cb.addEventListener('click', () => selectNode(null));
+        }
+
+        /* Selection */
+        function selectNode(id) {
+            selectedId = id;
+            const diag = DIAGRAMS[currentKey];
+            const allNodes = nodesLayer.querySelectorAll('.fc-node');
+            const allEdges = edgesLayer.querySelectorAll('.fc-edge');
+
+            if (!id) {
+                allNodes.forEach(n => n.classList.remove('dimmed', 'selected'));
+                allEdges.forEach(e => {
+                    e.classList.remove('dimmed', 'highlighted');
+                    e.setAttribute('stroke', '#334155');
+                    e.setAttribute('marker-end', 'url(#arrow-default)');
+                });
+                renderInspector(null, diag);
+                return;
+            }
+
+            const connected = new Set([id]);
+            const connEdges = new Set();
+
+            let q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (u === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(v)) { connected.add(v); q.push(v); }
+                    }
+                });
+            }
+            q = [id];
+            while (q.length) {
+                const cur = q.shift();
+                diag.edges.forEach(([u, v], idx) => {
+                    if (v === cur) {
+                        connEdges.add(idx);
+                        if (!connected.has(u)) { connected.add(u); q.push(u); }
+                    }
+                });
+            }
+
+            allNodes.forEach(el => {
+                el.classList.toggle('selected', el.dataset.id === id);
+                el.classList.toggle('dimmed', !connected.has(el.dataset.id));
+            });
+            allEdges.forEach(el => {
+                const idx = Number(el.dataset.idx);
+                const active = connEdges.has(idx);
+                el.classList.toggle('highlighted', active);
+                el.classList.toggle('dimmed', !active);
+                el.setAttribute('stroke', active ? '#22d3ee' : '#334155');
+                el.setAttribute('marker-end', active ? 'url(#arrow-cyan)' : 'url(#arrow-default)');
+            });
+
+            const node = diag.nodes.find(n => n.id === id);
+            renderInspector(node, diag);
+        }
+
+        /* Render diagram */
+        function renderDiagram(key) {
+            currentKey = key;
+            const diag = DIAGRAMS[key];
+            selectedId = null;
+            panX = 0; panY = 0; scale = 1;
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+
+            document.getElementById('stage-title').textContent = diag.title;
+            document.getElementById('stage-badge').textContent = diag.badge;
+            document.getElementById('stage-sub').textContent = diag.sub;
+
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.key === key);
+            });
+
+            edgesLayer.innerHTML = '';
+            packLayer.innerHTML = '';
+            nodesLayer.innerHTML = '';
+            packets = [];
+
+            const map = Object.fromEntries(diag.nodes.map(n => [n.id, n]));
+
+            diag.edges.forEach((edge, idx) => {
+                const [uId, vId, bend] = edge;
+                const src = map[uId], dst = map[vId];
+                if (!src || !dst) return;
+
+                const d = edgePath(src, dst, bend);
+                const path = document.createElementNS(NS, 'path');
+                path.setAttribute('d', d);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#334155');
+                path.setAttribute('stroke-width', '1.8');
+                path.setAttribute('stroke-dasharray', '5 4');
+                path.setAttribute('marker-end', 'url(#arrow-default)');
+                path.setAttribute('class', 'fc-edge');
+                path.dataset.idx = idx;
+                edgesLayer.appendChild(path);
+
+                const len = path.getTotalLength();
+                const c = CAT[src.cat] || CAT.ingest;
+                const dots = [];
+                const count = 2;
+                for (let i = 0; i < count; i++) {
+                    const circle = document.createElementNS(NS, 'circle');
+                    circle.setAttribute('r', '3.5');
+                    circle.setAttribute('fill', c.dot);
+                    circle.setAttribute('filter', c.filter);
+                    packLayer.appendChild(circle);
+                    dots.push({ circle, offset: i / count });
+                }
+                packets.push({ path, length: len, dots });
+            });
+
+            diag.nodes.forEach(node => {
+                const c = CAT[node.cat] || CAT.ingest;
+                const g = document.createElementNS(NS, 'g');
+                g.setAttribute('class', 'fc-node');
+                g.dataset.id = node.id;
+
+                const rect = document.createElementNS(NS, 'rect');
+                rect.setAttribute('x', node.x - node.w / 2);
+                rect.setAttribute('y', node.y - node.h / 2);
+                rect.setAttribute('width', node.w);
+                rect.setAttribute('height', node.h);
+                rect.setAttribute('rx', '12');
+                rect.setAttribute('fill', c.fill);
+                rect.setAttribute('stroke', c.stroke);
+                rect.setAttribute('stroke-width', '1.3');
+                rect.setAttribute('class', 'fc-node-rect');
+                g.appendChild(rect);
+
+                const bar = document.createElementNS(NS, 'rect');
+                bar.setAttribute('x', node.x - node.w / 2 + 12);
+                bar.setAttribute('y', node.y - node.h / 2);
+                bar.setAttribute('width', node.w - 24);
+                bar.setAttribute('height', '2.5');
+                bar.setAttribute('rx', '1');
+                bar.setAttribute('fill', c.stroke);
+                g.appendChild(bar);
+
+                const t1 = document.createElementNS(NS, 'text');
+                t1.setAttribute('x', node.x);
+                t1.setAttribute('y', node.y - 5);
+                t1.setAttribute('text-anchor', 'middle');
+                t1.setAttribute('fill', '#f8fafc');
+                t1.setAttribute('font-family', 'Space Grotesk, sans-serif');
+                t1.setAttribute('font-size', '11.5');
+                t1.setAttribute('font-weight', '600');
+                t1.textContent = node.t;
+                g.appendChild(t1);
+
+                const t2 = document.createElementNS(NS, 'text');
+                t2.setAttribute('x', node.x);
+                t2.setAttribute('y', node.y + 13);
+                t2.setAttribute('text-anchor', 'middle');
+                t2.setAttribute('fill', '#94a3b8');
+                t2.setAttribute('font-family', 'JetBrains Mono, monospace');
+                t2.setAttribute('font-size', '9');
+                t2.textContent = node.s;
+                g.appendChild(t2);
+
+                g.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectNode(selectedId === node.id ? null : node.id);
+                });
+
+                nodesLayer.appendChild(g);
+            });
+
+            renderInspector(null, diag);
+        }
+
+        /* Animation */
+        function animate(now) {
+            const dt = (now - lastTime) / 1000;
+            lastTime = now;
+
+            if (isPlaying) {
+                const speedPerSec = 0.28 * speed;
+                for (const p of packets) {
+                    for (const d of p.dots) {
+                        d.offset = (d.offset + speedPerSec * dt) % 1;
+                        const pt = p.path.getPointAtLength(d.offset * p.length);
+                        d.circle.setAttribute('cx', pt.x);
+                        d.circle.setAttribute('cy', pt.y);
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        /* Controls */
+        document.getElementById('btn-play').addEventListener('click', (e) => {
+            isPlaying = !isPlaying;
+            e.currentTarget.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+        });
+
+        document.querySelectorAll('#speed-group button').forEach(b => {
+            b.addEventListener('click', () => {
+                speed = Number(b.dataset.speed);
+                document.querySelectorAll('#speed-group button').forEach(x =>
+                    x.classList.toggle('active', x === b));
+            });
+        });
+
+        function updateTransform() {
+            viewport.setAttribute('transform', `translate(${panX},${panY}) scale(${scale})`);
+        }
+        document.getElementById('btn-zoom-in').addEventListener('click', () => {
+            scale = Math.min(2.2, scale + 0.18); updateTransform();
+        });
+        document.getElementById('btn-zoom-out').addEventListener('click', () => {
+            scale = Math.max(0.55, scale - 0.18); updateTransform();
+        });
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            panX = 0; panY = 0; scale = 1; updateTransform(); selectNode(null);
+        });
+
+        /* Pan */
+        stageEl.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            dragging = true;
+            dragStartX = e.clientX - panX;
+            dragStartY = e.clientY - panY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            panX = e.clientX - dragStartX;
+            panY = e.clientY - dragStartY;
+            updateTransform();
+        });
+        window.addEventListener('mouseup', () => { dragging = false; });
+
+        stageEl.addEventListener('click', (e) => {
+            if (!e.target.closest('.fc-node') && selectedId) selectNode(null);
+        });
+
+        /* Touch pan */
+        let touchStartX = 0, touchStartY = 0, touchPanX = 0, touchPanY = 0;
+        stageEl.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            touchStartX = t.clientX; touchStartY = t.clientY;
+            touchPanX = panX; touchPanY = panY;
+        }, { passive: true });
+        stageEl.addEventListener('touchmove', (e) => {
+            if (e.target.closest('.fc-node')) return;
+            const t = e.touches[0];
+            panX = touchPanX + (t.clientX - touchStartX);
+            panY = touchPanY + (t.clientY - touchStartY);
+            updateTransform();
+        }, { passive: true });
+
+        /* Init */
+        window.addEventListener('load', () => {
+            renderDiagram('sqlrel');
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+
+</html>
